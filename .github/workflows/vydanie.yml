@@ -50,6 +50,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git log -1 --format=%B > poznamky.txt
+          git log -1 --format=%B | grep -viE "^(Co-Authored-By|Claude-Session):" > poznamky.txt
           gh release create "v$VERZIA" ilyo-taekwondo.zip verzia.json \
             --target "$GITHUB_SHA" --title "Verzia $VERZIA" --notes-file poznamky.txt --latest
