@@ -1,0 +1,152 @@
+# Návod: web ŠKP ILYO Taekwondo Košice vo WordPresse
+
+Téma **ilyo-taekwondo.zip** obsahuje celý dizajn webu. Všetok obsah (novinky, oznamy, turnaje, tréneri, tréningové skupiny, texty na úvode, kontakty) sa upravuje cez administráciu WordPressu, bez zásahu do kódu.
+
+## 1. Hosting a inštalácia
+
+1. Objednajte si webhosting s WordPressom (napr. Websupport, WebHouse, Active24 a pod.). Stačí najlacnejší balík s PHP 8 a MySQL. Väčšina hostingov ponúka inštaláciu WordPressu jedným klikom.
+2. Prihláste sa do administrácie: `vasa-domena.sk/wp-admin`.
+3. **Vzhľad → Témy → Pridať novú → Nahrať tému**, vyberte `ilyo-taekwondo.zip` a kliknite na **Inštalovať**, potom **Aktivovať**.
+4. **Nastavenia → Trvalé odkazy** → zvoľte **Názov príspevku** → **Uložiť**. (Kvôli pekným adresám ako `/turnaje/`.)
+
+Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a turnaj Jastreb OPEN 2026, aby web nebol prázdny. Všetko sa dá upraviť alebo zmazať.
+
+## 2. Čo kde nájdete v administrácii
+
+| Položka v menu vľavo | Čo tam je | Kde sa zobrazí |
+|---|---|---|
+| **Príspevky** | Novinky (články, správy z turnajov) | Úvod: sekcia Novinky (3 najnovšie) |
+| **Oznamy** | Krátke oznamy (zmena tréningu, prázdniny…) | Úvod: sekcia Oznamy, stránka `/oznamy/` |
+| **Turnaje** | Termíny turnajov a výsledky s medailami | Úvod: sekcia Turnaje, stránka `/turnaje/` |
+| **Tréneri** | Trénerský tím | Úvod: sekcia Tréneri |
+| **Tréningové skupiny** | Rozvrh tréningov | Úvod: sekcia Tréningy |
+| **Médiá** | Fotky | Úvod: Galéria (posledných 5 nahratých fotiek) |
+| **Vzhľad → Prispôsobiť → ILYO – obsah stránky** | Texty úvodu, čísla, kontakty, mapa, päta | Celý web |
+
+## 3. Pridanie novinky
+
+1. **Príspevky → Pridať nový**.
+2. Napíšte nadpis a text. Fotky vložíte tlačidlom **+** → Obrázok.
+3. Vpravo **Obrázok príspevku** – fotka, ktorá sa ukáže na karte novinky.
+4. Voliteľne vpravo **Úryvok** – krátky text na kartu (inak sa zoberie začiatok článku).
+5. **Publikovať**.
+
+## 4. Pridanie oznamu
+
+1. **Oznamy → Pridať nový**, nadpis a krátky text.
+2. V poli **Zobrazovať do (vrátane)** zadajte dátum. Po tomto dni oznam z úvodu sám zmizne. Ak pole necháte prázdne, oznam sa zobrazuje stále.
+3. **Odkaz** (voliteľné) – napr. na prihlášku alebo dokument.
+4. Na úvode sa zobrazujú najviac 3 platné oznamy.
+
+## 5. Turnaje a výsledky
+
+1. **Turnaje → Pridať nový**, nadpis = názov turnaja.
+2. Vyplňte **Dátum turnaja** (a **Posledný deň**, ak je viacdňový), **Čas**, **Miesto**, **Uzávierka prihlášok** a **Odkaz na propozície / web turnaja**.
+3. Najbližší budúci turnaj sa na úvode zobrazí veľký, s odpočítavaním.
+4. Po turnaji doplňte do toho istého turnaja počet medailí (**Výsledky – zlaté / strieborné / bronzové medaily**) a do textu výsledky. Turnaj sa automaticky presunie medzi **Výsledky**.
+5. **Obrázok príspevku** (vpravo) sa použije ako fotka turnaja.
+
+## 6. Tréneri
+
+1. **Tréneri → Pridať nového**, nadpis = meno (napr. „Ing. Pavel Ižarik“).
+2. Polia: **Technický stupeň** (napr. „7. dan WT“), **Trénerská kvalifikácia** (napr. „3. kv. stupeň“), zaškrtávacie pole **Hlavný tréner**.
+3. Fotka = **Obrázok príspevku** vpravo. Bez fotky sa ukážu iniciály.
+4. Poradie určuje vpravo pole **Poradie** vpravo (menšie číslo = skôr). Hlavný tréner je vždy prvý.
+
+## 7. Tréningové skupiny (rozvrh)
+
+1. **Tréningové skupiny → Pridať novú**, nadpis = názov skupiny.
+2. Polia: **Vek** (veľké číslo na dlaždici, napr. „4–6“, „18+“; slovo „rokov“ sa doplní samo), **Dni a časy** (každý deň na nový riadok, najprv deň a potom čas, napr. „Utorok 16:35 – 17:25“, „Piatok – zápas 17:40 – 19:00“), **Krátky popis**, **Farebný prúžok** a **Zvýraznenie dlaždice**. Farba dlaždice sa pri známych skupinách (Prípravka, Žiaci, Kadeti, Juniori a seniori, Fitness, Para) určí sama podľa týždenného rozvrhu.
+3. Poradie: pole **Poradie** vpravo.
+
+## 7a. Týždenný rozvrh tréningov
+
+V sekcii Tréningy je tlačidlo **Týždenný rozvrh tréningov**. Otvorí prehľad celého týždňa (bez mien trénerov), na mobile ako zoznam po dňoch, a dá sa aj vytlačiť.
+
+Upravíte ho v **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Týždenný rozvrh**:
+
+- **Podnadpis**: napr. „Týždeň 48 · 23. 11. – 29. 11. 2026“.
+- **Tréningy v týždni**: jeden tréning na riadok v tvare `deň | od-do | skupina | poznámka`. Príklad:
+  `Po | 15:30-16:30 | Kadeti`
+  `Po | 17:30-18:30 | Jun / Sen – zápas | individuálny tréning`
+- Dni píšte skratkami Po, Ut, St, Št, Pi, So, Ne. Poznámka je nepovinná.
+- Farba sa určí automaticky podľa názvu skupiny (Para, Kadeti, Prípravka 1, Prípravka 2, Žiaci, Juniori/Seniori, zápas, Fitness). Rovnaké farby majú aj dlaždice skupín na úvode.
+- Mená trénerov do rozvrhu nepíšte, na webe sa nezobrazujú.
+
+## 7b. Poplatky (cenník)
+
+Téma sama vytvorí stránku **Poplatky** (adresa `/poplatky/`) a pridá ju do hlavného menu aj do päty.
+
+Všetky sumy a texty upravíte v **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Poplatky (cenník)**:
+
+- **Nadpis stránky a názov v menu**: napr. „Poplatky“, „Cenník“ alebo „Členské príspevky“.
+- **Platnosť cenníka**: napr. „Platné od 1. januára 2027“.
+- **Platba – názov účtu a IBAN**: zobrazia sa v rámčeku „Ako zaplatiť“ s tlačidlom Kopírovať.
+- **Mesačný poplatok, minimálny poplatok, individuálny tréning**: suma, text a čo napísať do poznámky k platbe.
+- **Rodinná zľava**: jeden riadok = `popis | suma`, napr. `2 členovia rodiny | 100 €`.
+- **Ročné poplatky**: jeden riadok = `suma | skratka | popis | kto platí`.
+- **Skúšky**: jeden riadok = `suma | stupeň | opasky`.
+- Ak sumu necháte prázdnu, daná časť sa na stránke nezobrazí.
+- Ak si hlavné menu skladáte sami, odkaz sa pridá automaticky. Vypnete to políčkom **Pridať odkaz do hlavného menu automaticky**.
+- Ďalší text (napr. o príspevku od zamestnávateľa) môžete napísať priamo do stránky **Stránky → Poplatky**, zobrazí sa pod cenníkom.
+
+## 8. Texty úvodu, kontakty, mapa
+
+**Vzhľad → Prispôsobiť → ILYO – obsah stránky**. Vpravo hneď vidíte náhľad zmien, uložíte tlačidlom **Publikovať**.
+
+- **Úvod (hero)**: nadpis, text, hlavná fotka, štítky, čísla (roky, členovia…), tlačidlá.
+- **Hlavička**: veľký text vedľa loga (predvolene „ŠKP *Košice*“) a malý text pod ním.
+- Téma obsahuje klubové fotky (tréning detí, zápasový tréning, Para taekwondo, kop). Zobrazujú sa na úvode, v Para sekcii a v galérii, kým nenahráte vlastné. Vlastnú hlavnú fotku a fotku Para zmeníte tu v Prispôsobiť, galéria sa naplní z Médií.
+- **Tréningy / Ako začať / Para taekwondo**: texty sekcií.
+- **Kontakt**: telefón, e-mail, telocvičňa, sídlo, adresa pre mapu Google.
+- **Päta**: názov klubu, fakturačné údaje, partneri.
+- Slovo v hviezdičkách, napr. `*Košice*`, sa zobrazí červenou farbou.
+
+## 9. Menu
+
+**Vzhľad → Menu**. Téma má tri miesta: **Hlavné menu** (hore), **Päta – Pre členov** a **Päta – Klub**. Kým menu nevytvoríte, zobrazuje sa predvolené menu odkazujúce na sekcie úvodu.
+
+## 10. Galéria
+
+Galéria na úvode ukazuje posledných 5 fotiek nahratých do **Médiá**. Odkaz „Celá galéria“ (napr. na Facebook alebo Google Fotky) sa nastavuje v Prispôsobiť.
+
+## 11. Prechod z Wixu (doména ilyo-tkd.com)
+
+1. Najprv postavte a naplňte nový web na hostingu (na dočasnej adrese od hostingu).
+2. Keď je hotový, u registrátora domény zmeňte **DNS záznamy** (A záznam alebo nameservery) na hodnoty od nového hostingu. Ak je doména kúpená cez Wix, dá sa z Wixu presunúť (transfer) k inému registrátorovi.
+3. Prepnutie trvá zvyčajne pár hodín, najviac 48 hodín. Wix predplatné zrušte až potom, keď nový web beží na doméne.
+4. Na hostingu zapnite bezplatný **SSL certifikát** (https).
+
+## 12. Odporúčané doplnky (pluginy)
+
+- **UpdraftPlus** – automatické zálohy.
+- **Wordfence** alebo obdobný – bezpečnosť.
+- Pravidelne aktualizujte WordPress a pluginy (**Nástenka → Aktualizácie**).
+
+Téma nepotrebuje žiadny plugin na fungovanie.
+
+## 13. Aktualizácia témy (od verzie 1.10)
+
+Novú verziu témy už nemusíte sťahovať ani nahrávať ručne. Keď je pripravená, WordPress ju sám ponúkne:
+
+1. **Nástenka → Aktualizácie** (alebo **Vzhľad → Témy**). Pri téme **ILYO Taekwondo Košice** sa zobrazí, že je dostupná nová verzia.
+2. Zaškrtnite tému a kliknite na **Aktualizovať témy**. Hotovo, obsah webu ani nastavenia sa nezmenia.
+
+WordPress kontroluje nové verzie približne dvakrát denne. Ak viete, že nová verzia práve vyšla, kliknite v **Nástenka → Aktualizácie** na **Skontrolovať znova**.
+
+Nové verzie sa vydávajú na GitHube v repozitári `ilyokosice-hash/ilyo-taekwondo` (záložka Releases). Tam je aj zoznam zmien a zip každej verzie, ak by ste niekedy potrebovali vrátiť staršiu.
+
+## Kalendár a rebríček z klubovej evidencie (od verzie 1.8)
+
+Stránka **Celý kalendár** (`/turnaje/`) ukáže ročný kalendár akcií a stránka **Výsledky** (`/vysledky/`) bodový rebríček ILYO Ranking. Na úvodnej stránke pribudne pás **Najlepší športovci** (top 3 v zápase a v poomsae). Tému netreba kvôli tomu znova nahrávať, obnovujú sa len dáta:
+
+1. V klubovej evidencii otvor **Turnaje** alebo **Rebríček** a klikni na **Kopírovať pre web**. Skopíruje sa kalendár aj rebríček naraz.
+2. Vo WordPresse otvor v ľavom menu **Z evidencie**, vlož text do políčka a klikni na **Uložiť**.
+
+Na web ide len dátum, názov, miesto a typ akcie, školské prázdniny a z rebríčka mená, body, medaily a turnaje. Deti a juniori sú uvedení len menom a iniciálou priezviska, dospelí celým menom. Dátumy narodenia, kontakty ani para klasifikácia sa neprenášajú.
+
+Odkaz **Výsledky** sa do hlavného menu pridá sám hneď za Kalendár, keď je rebríček vložený. Kým kalendár nie je vložený, stránka Kalendár ukazuje akcie pridané vo WordPresse cez **Kalendár** ako doteraz.
+
+## Para taekwondo (od verzie 1.9)
+
+Blok Para taekwondo už nie je na úvodnej stránke. Má vlastnú stránku **Para taekwondo** (`/para-taekwondo/`), ktorá sa vytvorí sama. Otvorí sa kliknutím na kartu Para v Tréningoch alebo na tréning Para v týždennom rozvrhu. Citát, text a fotku upravíš vo **Vzhľad › Prispôsobiť › Para taekwondo**, ďalší text, fotky či videá priamo v **Stránky › Para taekwondo**. Do hlavného menu sa nepridáva, ak ju tam chceš, pridaj ju vo **Vzhľad › Menu**.

@@ -1,0 +1,40 @@
+/* Ročný kalendár akcií (stránka Kalendár) */
+#ilyo-kal{--k-vp:#fbd5d6;--k-ms:#ffd84d;--k-li:#c8d8fb;--k-rg:#e7eefc;--k-in:#cdeee8;--k-sk:#eadcc6;--k-su:#e6ddf8;--k-ta:#e1f0c8;--k-kl:#fde2b8;--k-sc:#2b3445;padding-bottom:30px}
+.kal-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.kal-y{display:flex;align-items:center;gap:14px}
+.kal-y b{font-family:Oswald,sans-serif;font-size:44px;line-height:1;min-width:110px;text-align:center}
+.kal-y button{width:44px;height:44px;border-radius:50%;border:2px solid var(--fg);background:transparent;color:var(--fg);font-size:22px;line-height:1;cursor:pointer;transition:.2s}
+.kal-y button:hover:not(:disabled){background:var(--red);border-color:var(--red);color:#fff}
+.kal-y button:disabled{opacity:.2;cursor:default}
+.kal-next{display:grid;gap:2px;padding:12px 20px 12px 18px;border-left:4px solid var(--red);background:var(--tile);border-radius:0 14px 14px 0;max-width:520px}
+.kal-next span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:600}
+.kal-next b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:20px;font-weight:600;line-height:1.15}
+.kal-next em{font-style:normal;font-size:13px;color:var(--muted)}
+.kal-lg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.kal-lg span{font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;color:#15171c}
+.kal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.kal-m{padding:18px 18px 16px}
+.kal-m:hover{transform:none;box-shadow:none}
+.kal-m.now{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.kal-m.pa{opacity:.6}
+.kal-m h3{font-size:22px;margin-bottom:10px}
+.kal-d{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px}
+.kal-d i{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);padding-bottom:4px}
+.kd{padding:5px 0;border-radius:8px;font-variant-numeric:tabular-nums}
+.kd.we{color:var(--muted)}
+.kd.ev{font-weight:700;color:#15171c}
+.kd.ev.k-sc{color:#fff}
+.kd.td{box-shadow:inset 0 0 0 2px var(--red);font-weight:700}
+.kd[data-split]{background:linear-gradient(135deg,var(--k1) 50%,var(--k2) 50%)!important;color:#15171c!important}
+.kal-l{list-style:none;display:grid;gap:6px;margin-top:12px}
+.kal-l li{display:grid;grid-template-columns:auto 1fr;column-gap:10px;padding:7px 10px;border-radius:10px;font-size:13px;line-height:1.3;color:#15171c}
+.kal-l li span{font-family:Oswald,sans-serif;font-weight:600;font-size:14px;white-space:nowrap}
+.kal-l li b{font-weight:600}
+.kal-l li small{grid-column:2;font-size:12px;opacity:.75}
+.kal-l li.pa{opacity:.55}
+.kal-l li.k-sc{color:#fff}
+.k-vp{background:var(--k-vp)}.k-ms{background:var(--k-ms)}.k-li{background:var(--k-li)}.k-rg{background:var(--k-rg)}.k-in{background:var(--k-in)}.k-sk{background:var(--k-sk)}.k-su{background:var(--k-su)}.k-ta{background:var(--k-ta)}.k-kl{background:var(--k-kl)}.k-sc{background:var(--k-sc);color:#fff!important}
+.k-pr{background:repeating-linear-gradient(135deg,var(--ph1) 0 3px,transparent 3px 7px)}
+.kal-lg .k-pr{color:var(--muted);border:1px solid var(--line)}
+.onl{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.65) 0 3px,transparent 3px 7px)}
+@media(max-width:700px){.kal-y b{font-size:36px;min-width:90px}.kal-next{max-width:none;width:100%}.kal-grid{grid-template-columns:1fr}}

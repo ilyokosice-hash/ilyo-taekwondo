@@ -1,0 +1,51 @@
+/* Rebríček športovcov (stránka Výsledky) */
+#ilyo-rk{padding-bottom:40px}
+.rk-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.rk-disc{display:inline-flex;background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:4px}
+.rk-disc button{font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:600;font-size:16px;border:0;background:transparent;color:var(--fg);padding:9px 20px;border-radius:999px;cursor:pointer;transition:.2s}
+.rk-disc button.on{background:var(--red);color:#fff}
+.rk-tot{color:var(--muted);font-size:14px}.rk-tot b{color:var(--fg);font-family:Oswald,sans-serif;font-size:20px}
+.rk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.rk-chips button{font:600 13px Inter,sans-serif;border:1px solid var(--line);background:var(--tile);color:var(--fg);border-radius:999px;padding:7px 13px;cursor:pointer}
+.rk-chips button small{margin-left:6px;color:var(--muted);font-weight:500}
+.rk-chips button.on{background:var(--fg);border-color:var(--fg);color:#fff}.rk-chips button.on small{color:rgba(255,255,255,.7)}
+.rk-gh{font-size:24px;margin:26px 0 10px}.rk-gh small{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);font-weight:500}
+.rk-tw{overflow-x:auto;background:var(--tile);border:1px solid var(--line);border-radius:18px}
+.rk-t{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.rk-t th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+.rk-t tr.grp th{padding-bottom:0;border:0;text-align:center}
+.rk-t td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.rk-t tbody tr:last-child td{border-bottom:0}
+.rk-t .n{text-align:center;font-variant-numeric:tabular-nums;width:46px}
+.rk-t .ge{background:rgba(224,18,27,.045)}
+.rk-t .sep{border-left:1px solid var(--line)}
+.rk-t .rk{font-family:Oswald,sans-serif;font-size:18px;color:var(--muted)}
+.rk-t .pts{font-family:Oswald,sans-serif;font-size:18px;font-weight:600;width:70px}
+.rk-t .nm button{font:600 15px Inter,sans-serif;border:0;background:none;color:var(--fg);cursor:pointer;padding:0;text-align:left}
+.rk-t .nm button:after{content:" ›";color:var(--muted);transition:.2s;display:inline-block}
+.rk-row{cursor:pointer}.rk-row:hover td{background:rgba(29,78,216,.04)}
+.rk-row.open .nm button:after{transform:rotate(90deg)}
+.rk-t .rk span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%}
+.rk-row.t1 .rk span{background:#e0b100;color:#fff}.rk-row.t2 .rk span{background:#9aa3ae;color:#fff}.rk-row.t3 .rk span{background:#c27a3d;color:#fff}
+.rk-dt td{background:var(--bg);padding:6px 12px 12px}
+.rk-det{display:grid;gap:4px}
+.rk-dr{display:grid;grid-template-columns:60px 1fr auto 70px;gap:10px;font-size:13px;padding:6px 8px;border-radius:8px;background:var(--tile)}
+.rk-dd{color:var(--muted);font-variant-numeric:tabular-nums}.rk-dp{text-align:right;font-weight:600}
+.rk-notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:80px}
+.rk-notes .tile{padding:20px 22px;font-size:14px;color:var(--muted)}.rk-notes .tile:hover{transform:none;box-shadow:none}
+.rk-notes h3{font-size:20px;color:var(--fg);margin-bottom:8px}
+.rk-notes a{color:var(--red);text-decoration:underline}
+.rk-mm{display:none}
+@media(max-width:700px){.rk-t{min-width:0}.rk-t tr.grp,.rk-t th:nth-child(n+4):nth-child(-n+9),.rk-t td:nth-child(n+4):nth-child(-n+9){display:none}.rk-t .sep{border-left:0}.rk-mm{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:pre}.rk-t .n{width:40px}.rk-t td,.rk-t th{padding:9px 5px}}
+@media(max-width:800px){.rk-notes{grid-template-columns:1fr}.rk-dr{grid-template-columns:48px 1fr;}.rk-dm,.rk-dp{grid-column:2;text-align:left}}
+/* pás na úvodnej stránke */
+.rk-strip{padding:60px 0}
+.rk-top{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rk-top .tile{padding:20px 22px}.rk-top .tile:hover{transform:none}
+.rk-top h3{font-size:22px;margin-bottom:12px}
+.rk-top ol{list-style:none;display:grid;gap:8px}
+.rk-top li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;font-weight:600}
+.rk-top li i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:Oswald,sans-serif;color:#fff;background:#c27a3d}
+.rk-top li:nth-child(1) i{background:#e0b100}.rk-top li:nth-child(2) i{background:#9aa3ae}
+.rk-top li b{font-family:Oswald,sans-serif;font-size:18px}.rk-top li b small{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);font-weight:500}
+@media(max-width:800px){.rk-top{grid-template-columns:1fr}}

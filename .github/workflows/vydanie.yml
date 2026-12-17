@@ -1,0 +1,43 @@
+name: Vydanie novej verzie témy
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skontrolovať, že verzia v téme sedí so značkou
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          CSS=$(grep -m1 -E '^Version:' ilyo-taekwondo/style.css | awk '{print $2}' | tr -d '\r')
+          PHP=$(grep -m1 "ILYO_VER'" ilyo-taekwondo/functions.php | sed -E "s/.*'([0-9.]+)'.*/\1/")
+          echo "Značka: $TAG, style.css: $CSS, functions.php: $PHP"
+          if [ "$TAG" != "$CSS" ] || [ "$TAG" != "$PHP" ]; then
+            echo "::error::Verzia v style.css ($CSS) alebo ILYO_VER ($PHP) nesedí so značkou v$TAG"
+            exit 1
+          fi
+          echo "VERZIA=$TAG" >> "$GITHUB_ENV"
+
+      - name: Zabaliť tému
+        run: |
+          php -l ilyo-taekwondo/functions.php
+          find ilyo-taekwondo -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          zip -rq ilyo-taekwondo.zip ilyo-taekwondo -x '*.DS_Store'
+          echo "{\"version\":\"$VERZIA\"}" > verzia.json
+
+      - name: Vytvoriť vydanie (release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES=$(git tag -l --format='%(contents)' "$GITHUB_REF_NAME")
+          [ -z "$NOTES" ] && NOTES="Verzia $VERZIA"
+          gh release create "$GITHUB_REF_NAME" ilyo-taekwondo.zip verzia.json \
+            --title "Verzia $VERZIA" --notes "$NOTES" --latest
