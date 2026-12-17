@@ -14,13 +14,8 @@ Aby to fungovalo, repozitár musí byť **verejný** (téma neobsahuje žiadne h
 2. Zvýšte číslo verzie na **dvoch** miestach (musia byť rovnaké):
    - `ilyo-taekwondo/style.css` → riadok `Version: 1.10.1`
    - `ilyo-taekwondo/functions.php` → `define( 'ILYO_VER', '1.10.1' );`
-3. Commit a push do `main`.
-4. Vytvorte značku s popisom zmien a pushnite ju:
-   ```
-   git tag -a v1.10.1 -m "Čo je nové: ..."
-   git push origin v1.10.1
-   ```
-5. GitHub Action **Vydanie novej verzie témy** skontroluje, že verzia sedí so značkou, zabalí `ilyo-taekwondo.zip` a `verzia.json` a vytvorí vydanie.
+3. Commitnite a pushnite do `main`. Správa commitu sa stane popisom vydania, napíšte do nej po slovensky, čo je nové.
+4. GitHub Action **Vydanie novej verzie témy** skontroluje verziu, zabalí `ilyo-taekwondo.zip` a `verzia.json` a vytvorí vydanie `v1.10.1`. Značku (tag) netreba vytvárať ručne. Ak vydanie s tou verziou už existuje, nespraví nič.
 
 Web si novú verziu všimne do 12 hodín. Hneď ju uvidíte po kliknutí na **Nástenka › Aktualizácie › Skontrolovať znova**.
 
