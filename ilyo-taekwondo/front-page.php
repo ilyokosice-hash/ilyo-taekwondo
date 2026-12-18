@@ -72,9 +72,7 @@ $first = $next ? array_shift( $next ) : null;
 	<div class="sh"><div><span class="kick">Súťaže a akcie</span><h2>Kalendár</h2></div><a class="more" href="<?php echo esc_url( $kal ); ?>">Celý kalendár →</a></div>
 	<div class="tgrid">
 		<?php if ( $first ) : $fd = ilyo_meta( 'datum', $first->ID ); ?>
-		<div class="tile next<?php echo has_post_thumbnail( $first ) ? ' has-img' : ''; ?>">
-			<?php if ( has_post_thumbnail( $first ) ) : ?><a class="nimg" href="<?php echo esc_url( get_permalink( $first ) ); ?>" tabindex="-1" aria-hidden="true"><?php echo get_the_post_thumbnail( $first, 'large', array( 'alt' => '', 'loading' => 'lazy' ) ); // phpcs:ignore ?></a><?php endif; ?>
-			<span class="lbl">Najbližšia akcia</span><h3><?php echo esc_html( get_the_title( $first ) ); ?></h3><div><?php echo esc_html( ilyo_meta( 'miesto', $first->ID ) ); ?></div>
+		<div class="tile next"><span class="lbl">Najbližšia akcia</span><h3><?php echo esc_html( get_the_title( $first ) ); ?></h3><div><?php echo esc_html( ilyo_meta( 'miesto', $first->ID ) ); ?></div>
 			<div class="row">
 				<div><b><?php echo esc_html( ilyo_date( $fd ) ); ?></b><?php echo esc_html( ilyo_day_name( $fd ) ); ?></div>
 				<?php if ( ilyo_meta( 'cas', $first->ID ) ) : ?><div><b><?php echo esc_html( ilyo_meta( 'cas', $first->ID ) ); ?></b>program</div><?php endif; ?>
