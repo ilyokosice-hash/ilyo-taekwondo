@@ -64,40 +64,32 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .post h3{font-size:22px;margin:8px 0}.post p{font-size:14px;color:var(--muted)}
 .tag{color:#fff;display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:3px 9px;border-radius:99px;background:var(--blue);margin-right:6px}.tag.r{background:var(--red)}
 @media(max-width:900px){.news{grid-template-columns:1fr}}
-/* tournaments – kalendár na úvode (návrh A, plagát) */
-.kfeat{display:grid;grid-template-columns:1.15fr 1fr;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.kimg{position:relative;display:block;min-height:380px;background:#121729}
-.kimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.kimg.foto img{object-fit:cover}
-.kbadge{display:inline-block;background:var(--red);color:#fff;font-family:Oswald;text-transform:uppercase;letter-spacing:.12em;font-size:13px;padding:7px 14px;border-radius:99px}
-.kimg .kbadge{position:absolute;left:18px;top:18px}
-.kinfo{padding:34px 34px 30px;display:flex;flex-direction:column}
-.kdate{display:flex;align-items:center;gap:16px;margin-bottom:18px}
-.kcal,.kmini{width:74px;border-radius:14px;overflow:hidden;text-align:center;background:#fff;color:#15171c;flex:none}
-.kcal i,.kmini i{display:block;font-style:normal;background:var(--red);color:#fff;font-family:Oswald;text-transform:uppercase;font-size:13px;letter-spacing:.12em;padding:3px 0}
-.kcal b{display:block;font-family:Oswald;font-size:36px;line-height:1.15}
-.kdate strong{display:block;font-family:Oswald;font-size:20px;text-transform:uppercase;font-weight:600;line-height:1.2}
-.kdate small{display:block;color:var(--muted);font-size:14px}
-.kinfo h3{font-size:clamp(30px,3.4vw,44px);margin-bottom:8px}
-.kempty .kinfo h3{margin-top:16px}
-.kplace{color:var(--muted);margin-bottom:20px}
-.kfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
-.kfacts div{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted)}
-.kfacts b{display:block;font-family:Oswald;font-size:24px;color:#fff;line-height:1.1}
-.kfacts .hot{background:var(--red);border-color:var(--red);color:rgba(255,255,255,.9)}
-.kacts{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
-.kacts .btn.o{color:#fff;border-color:rgba(255,255,255,.4)}
-.kacts .btn.w{background:#fff;color:#15171c}
-.kups{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.kuc{display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.2s}
-.kuc:hover{background:rgba(255,255,255,.09)}
-.kuc img{width:120px;height:76px;object-fit:cover;border-radius:12px;flex:none}
-.kmini{width:64px}.kmini b{display:block;font-family:Oswald;font-size:28px;line-height:1.2}
-.kuc small{color:#ff5a61;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.kuc b{display:block;font-family:Oswald;text-transform:uppercase;font-size:19px;line-height:1.15;font-weight:600}
-.kuc span{font-size:13px;color:var(--muted)}
-.kuc.empty{justify-content:center;color:var(--muted);font-size:14px;border-style:dashed;min-height:100px}
-@media(max-width:900px){.kfeat,.kups{grid-template-columns:1fr}.kimg{min-height:0;aspect-ratio:16/10}.kinfo{padding:24px}.kfacts b{font-size:20px}.kuc.empty{min-height:0;padding:18px}}
+/* tournaments – kalendár na úvode (vstupenky) */
+.tix{display:flex;flex-direction:column;gap:14px}
+.tk{display:grid;grid-template-columns:150px 1fr auto;background:#f5f6f9;color:#15171c;border-radius:18px;position:relative;transition:.2s}
+a.tk:hover{background:#fff;transform:translateY(-2px)}
+.tk .stub{background:#e9ecf1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;border-right:2px dashed #cfd4dd;position:relative;border-radius:18px 0 0 18px}
+.tk .stub:before,.tk .stub:after{content:"";position:absolute;right:-13px;width:24px;height:24px;border-radius:50%;background:#0c1220}
+.tk .stub:before{top:-12px}.tk .stub:after{bottom:-12px}
+.tk .stub small{font-family:Oswald;text-transform:uppercase;letter-spacing:.16em;font-size:13px;color:#5b6270}
+.tk .stub b{font-family:Oswald;font-size:56px;line-height:1}
+.tk .stub em{font-style:normal;font-family:Oswald;text-transform:uppercase;font-size:15px;letter-spacing:.08em}
+.tk .tbody{padding:20px 26px;display:flex;flex-direction:column;justify-content:center}
+.tk .tbody small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.tk h3{font-size:26px;margin:4px 0}
+.tk .m{font-size:14px;color:#5b6270}
+.tk .meta{display:flex;gap:28px;margin-top:12px;flex-wrap:wrap;font-size:13px;color:#5b6270}
+.tk .meta b{font-family:Oswald;font-size:22px;color:#15171c;display:block;line-height:1.1}
+.tk .act{display:flex;align-items:center;gap:10px;padding:20px 26px}
+.tk .act .btn.o{color:#15171c;border-color:#d5d9e1}
+.tk .go{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:2px solid #dfe3ea;font-size:20px}
+a.tk:hover .go{border-color:var(--red);color:var(--red)}
+.tk.top{background:#fff;min-height:190px}
+.tk.top .stub{background:var(--red);color:#fff;border-right-color:rgba(255,255,255,.55)}
+.tk.top .stub small{color:rgba(255,255,255,.85)}
+.tk.top h3{font-size:clamp(28px,3.2vw,40px)}
+.tk.top h3 a:hover{color:var(--red)}
+@media(max-width:900px){.tk{grid-template-columns:96px 1fr}.tk .stub b{font-size:40px}.tk .stub em{font-size:12px}.tk .tbody{padding:16px}.tk h3{font-size:20px}.tk.top h3{font-size:24px}.tk .act{grid-column:1/-1;padding:14px 16px 16px;border-top:2px dashed #cfd4dd}.tk.top .stub{border-radius:18px 0 0 0}a.tk .act{display:none}.tk .stub:before,.tk .stub:after{display:none}.tk .meta{gap:16px}.tk .meta b{font-size:18px}}
 .list{padding:22px}
 .list h4{font-family:Oswald;text-transform:uppercase;font-size:18px;margin-bottom:10px}
 .list li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
