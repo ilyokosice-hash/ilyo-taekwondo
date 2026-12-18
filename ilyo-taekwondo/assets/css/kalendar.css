@@ -38,3 +38,7 @@
 .kal-lg .k-pr{color:var(--muted);border:1px solid var(--line)}
 .onl{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.65) 0 3px,transparent 3px 7px)}
 @media(max-width:700px){.kal-y b{font-size:36px;min-width:90px}.kal-next{max-width:none;width:100%}.kal-grid{grid-template-columns:1fr}}
+
+/* Prihlásiť sa na akciu (od v1.14) */
+.kal-l li .kal-p{grid-column:2;justify-self:start;margin-top:4px;font-family:Oswald,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.02em;border-bottom:2px solid currentColor;line-height:1.2}
+.kal-l li .kal-p:hover{opacity:.75}

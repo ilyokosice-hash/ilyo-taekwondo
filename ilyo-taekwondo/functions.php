@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ILYO_VER', '1.13.2' );
+define( 'ILYO_VER', '1.14.0' );
 define( 'ILYO_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/helpers.php';
@@ -15,6 +15,7 @@ require_once __DIR__ . '/inc/poplatky.php';
 require_once __DIR__ . '/inc/kalendar.php';
 require_once __DIR__ . '/inc/para.php';
 require_once __DIR__ . '/inc/prihlaska.php';
+require_once __DIR__ . '/inc/prihlaska-akcia.php';
 require_once __DIR__ . '/inc/seed.php';
 require_once __DIR__ . '/inc/aktualizacie.php';
 
@@ -41,7 +42,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_post_type_archive( 'turnaj' ) && function_exists( 'ilyo_kal_data' ) && ilyo_kal_data() ) {
 		wp_enqueue_style( 'ilyo-kalendar', ILYO_URI . '/assets/css/kalendar.css', array( 'ilyo-main' ), ILYO_VER );
 		wp_enqueue_script( 'ilyo-kalendar', ILYO_URI . '/assets/js/kalendar.js', array(), ILYO_VER, true );
-		wp_add_inline_script( 'ilyo-kalendar', 'window.ILYO_KAL=' . wp_json_encode( ilyo_kal_data() ) . ';', 'before' );
+		wp_add_inline_script( 'ilyo-kalendar', 'window.ILYO_KAL=' . wp_json_encode( ilyo_kal_data() + array( 'prih' => function_exists( 'ilyo_pa_url' ) ? ilyo_pa_url() : '' ) ) . ';', 'before' );
 	}
 	if ( is_front_page() ) {
 		wp_enqueue_style( 'ilyo-rozvrh', ILYO_URI . '/assets/css/rozvrh.css', array( 'ilyo-main' ), ILYO_VER );
