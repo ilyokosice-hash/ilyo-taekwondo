@@ -183,3 +183,10 @@ Každá tréningová skupina má vlastnú stránku (napr. `/trening/kadeti/`). O
 - Texty a adresu, kam chodia prihlášky, zmeníte vo **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Prihláška nových členov**.
 - Ak e-maily z webu nechodia (alebo padajú do spamu), nainštalujte plugin **WP Mail SMTP** a nastavte ho na e-mailovú schránku klubu. Prihlášky sú vždy uložené aj v menu Prihlášky.
 - Odporúčame mať vyplnenú stránku **Ochrana osobných údajov** (Nastavenia → Súkromie). Odkaz na ňu sa pri súhlase zobrazí automaticky.
+
+## Prihláška na akciu (od verzie 1.14)
+
+- Stránka **Prihláška na akciu** (`/prihlaska-na-akciu/`) sa vytvorí sama. Formulár: akcia, meno a priezvisko športovca, e-mail, telefón a súhlas so spracovaním osobných údajov.
+- V zozname akcií sú všetky nadchádzajúce akcie z kalendára (z evidencie aj z menu Kalendár). Akcie z menu Kalendár zmiznú po uzávierke prihlášok.
+- V kalendári je pri každej nadchádzajúcej akcii odkaz **Prihlásiť sa →** a na stránke akcie tlačidlo **Prihlásiť sa na akciu**. Akcia sa vo formulári vyberie sama.
+- Prihlášky nájdete v administrácii v **Prihlášky → Na akcie**. Tam ich môžete filtrovať podľa akcie a stiahnuť do Excelu. Každá prihláška príde aj e-mailom (na rovnakú adresu ako prihlášky nových členov) a športovec dostane potvrdenie.
