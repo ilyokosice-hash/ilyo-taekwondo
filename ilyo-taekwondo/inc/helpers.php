@@ -27,6 +27,27 @@ function ilyo_mesiac_skratka( $ymd ) {
 	return $t ? $m[ (int) date( 'n', $t ) - 1 ] : '';
 }
 
+/** Rozsah dátumov, napr. „9. – 10. 1. 2027“. */
+function ilyo_rozsah( $od, $do = '' ) {
+	$a = strtotime( (string) $od );
+	$b = $do ? strtotime( (string) $do ) : 0;
+	if ( ! $a ) { return ''; }
+	if ( ! $b || $b <= $a ) { return ilyo_date( $od ); }
+	if ( date( 'Y-m', $a ) === date( 'Y-m', $b ) ) { return date( 'j', $a ) . '. – ' . ilyo_date( $do ); }
+	if ( date( 'Y', $a ) === date( 'Y', $b ) ) { return ilyo_date( $od, false ) . ' – ' . ilyo_date( $do ); }
+	return ilyo_date( $od ) . ' – ' . ilyo_date( $do );
+}
+
+/** Koľko dní zostáva, napr. „o 3 dni“, „o 22 dní“, „zajtra“. */
+function ilyo_za_dni( $ymd ) {
+	$t = strtotime( (string) $ymd );
+	if ( ! $t ) { return ''; }
+	$n = (int) round( ( $t - strtotime( current_time( 'Y-m-d' ) ) ) / DAY_IN_SECONDS );
+	if ( $n <= 0 ) { return 'dnes'; }
+	if ( 1 === $n ) { return 'zajtra'; }
+	return 'o ' . $n . ( $n < 5 ? ' dni' : ' dní' );
+}
+
 function ilyo_day_name( $ymd ) {
 	$dni = array( 'nedeľa', 'pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota' );
 	$t = strtotime( $ymd );
