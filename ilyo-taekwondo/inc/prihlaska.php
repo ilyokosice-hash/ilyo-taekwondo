@@ -148,7 +148,7 @@ add_filter( 'manage_prihlaska_posts_columns', function ( $c ) {
 	return array( 'cb' => $c['cb'], 'title' => 'Meno a priezvisko', 'ilyo_kat' => 'Kategória', 'ilyo_nar' => 'Narodenie (vek)', 'ilyo_kontakt' => 'Kontakt', 'date' => 'Prijatá' );
 } );
 add_action( 'manage_prihlaska_posts_custom_column', function ( $col, $id ) {
-	if ( 'ilyo_kat' === $col ) { echo esc_html( ilyo_meta( 'kategoria', $id ) ); }
+	if ( 'ilyo_kat' === $col ) { echo esc_html( ilyo_meta( 'kategoria', $id ) ); if ( ilyo_meta( 'spam', $id ) ) { echo '<br><small style="color:#b32d2e">skontrolovať – možný spam</small>'; } }
 	if ( 'ilyo_nar' === $col ) { echo esc_html( ilyo_date( ilyo_meta( 'narodenie', $id ) ) . ' (' . ilyo_meta( 'vek', $id ) . ')' ); }
 	if ( 'ilyo_kontakt' === $col ) {
 		foreach ( array( 'email' => '', 'zz_email' => 'zák. zástupca: ', 'telefon' => '' ) as $k => $pre ) {
@@ -172,6 +172,8 @@ add_action( 'add_meta_boxes_prihlaska', function () {
 			echo '<tr><th style="width:240px">' . esc_html( $label ) . '</th><td>' . nl2br( esc_html( $v ) ) . '</td></tr>';
 		}
 		echo '<tr><th>Prijatá</th><td>' . esc_html( get_the_date( 'j. n. Y H:i', $post ) ) . '</td></tr>';
+		if ( ilyo_meta( 'mail', $post->ID ) ) { echo '<tr><th>E-maily</th><td>' . nl2br( esc_html( ilyo_meta( 'mail', $post->ID ) ) ) . '</td></tr>'; }
+		if ( ilyo_meta( 'spam', $post->ID ) ) { echo '<tr><th>Kontrola</th><td>Prihláška bola odoslaná nezvyčajne (veľmi rýchlo alebo automatickým vyplnením). Skontrolujte, či je skutočná.</td></tr>'; }
 		echo '</tbody></table>';
 		echo '<p><a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=prihlaska' ) ) . '">← Späť na všetky prihlášky</a> ';
 		echo '<a class="button-link-delete" style="margin-left:12px" href="' . esc_url( get_delete_post_link( $post->ID ) ) . '">Presunúť do koša</a></p>';
@@ -294,7 +296,10 @@ add_action( 'template_redirect', function () {
 	// Ochrana proti robotom: skryté pole musí zostať prázdne a od zobrazenia musia prejsť aspoň 3 sekundy.
 	$tok = $in( 'ilyo_t' );
 	$t   = (int) strtok( $tok, '.' );
-	$bot = '' !== $in( 'web' ) || ! $t || ilyo_prih_token( $t ) !== $tok || time() - $t < 3;
+	// Neplatný (podvrhnutý) údaj = robot, prihlášku zahodíme. Vyplnené skryté pole alebo príliš rýchle odoslanie
+	// prihlášku neodmietne (mohol to spôsobiť automatický doplňovač v prehliadači), len ju označí na kontrolu.
+	$bot  = ! $t || ilyo_prih_token( $t ) !== $tok;
+	$spam = '' !== $in( 'ilyo_hp' ) || '' !== $in( 'web' ) || time() - $t < 3;
 	if ( $bot ) {
 		wp_safe_redirect( add_query_arg( 'odoslane', 1, get_permalink( $id ) ) . '#formular', 303 );
 		exit;
@@ -336,7 +341,13 @@ add_action( 'template_redirect', function () {
 	$d['suhlas'] = 'áno, ' . wp_date( 'j. n. Y H:i' );
 	$meta        = array();
 	foreach ( array_keys( ilyo_prih_labels() ) as $k ) { $meta[ 'ilyo_' . $k ] = $d[ $k ]; }
-	wp_insert_post( array( 'post_type' => 'prihlaska', 'post_status' => 'publish', 'post_title' => $d['meno'], 'meta_input' => $meta ) );
+	if ( $spam ) { $meta['ilyo_spam'] = 1; }
+	$pid = wp_insert_post( array( 'post_type' => 'prihlaska', 'post_status' => 'publish', 'post_title' => $d['meno'], 'meta_input' => $meta ) );
+
+	// Zapamätať si, či WordPress e-mail odoslal (zobrazí sa pri prihláške v administrácii).
+	$chyby = array();
+	$zachyt = function ( $err ) use ( &$chyby ) { $chyby[] = $err->get_error_message(); };
+	add_action( 'wp_mail_failed', $zachyt );
 
 	// E-mail klubu.
 	$komu = ilyo_mod( 'prih_email' ) ? ilyo_mod( 'prih_email' ) : ilyo_mod( 'email' );
@@ -347,21 +358,28 @@ add_action( 'template_redirect', function () {
 		$v = 'narodenie' === $k ? ilyo_date( $d[ $k ] ) : $d[ $k ];
 		if ( '' !== (string) $v ) { $riadky .= $label . ': ' . $v . "\n"; }
 	}
+	$stav = array();
+	if ( ! $komu ) { $stav[] = 'klubu: chýba e-mailová adresa (Prispôsobiť › Prihláška nových členov alebo Kontakt)'; }
 	if ( $komu ) {
-		wp_mail(
+		$ok = wp_mail(
 			$komu,
-			'Nová prihláška: ' . $d['meno'] . ' (' . $d['kategoria'] . ')',
+			( $spam ? '[skontrolovať] ' : '' ) . 'Nová prihláška: ' . $d['meno'] . ' (' . $d['kategoria'] . ')',
 			"Na webe prišla nová prihláška.\n\n" . $riadky . "\nVšetky prihlášky: " . admin_url( 'edit.php?post_type=prihlaska' ),
 			array( 'Reply-To: ' . $odpoved )
 		);
+		$stav[] = 'klubu (' . implode( ', ', $komu ) . '): ' . ( $ok ? 'odoslaný' : 'NEODOSLANÝ' );
 	}
 
-	// Potvrdenie prihlásenému (a zákonnému zástupcovi).
-	$potvrdit = array_unique( array_filter( array( $d['email'], $d['zz_email'] ) ) );
+	// Potvrdenie prihlásenému (a zákonnému zástupcovi); pri podozrení na spam nie.
+	$potvrdit = $spam ? array() : array_values( array_unique( array_filter( array( $d['email'], $d['zz_email'] ) ) ) );
 	if ( $potvrdit ) {
 		$hlavicky = $komu ? array( 'Reply-To: ' . reset( $komu ) ) : array();
-		wp_mail( $potvrdit, 'Prihláška do ŠKP ILYO Taekwondo Košice', ilyo_mod( 'prih_mail' ) . "\n\nVaše údaje:\n" . $riadky, $hlavicky );
+		$ok = wp_mail( $potvrdit, 'Prihláška do ŠKP ILYO Taekwondo Košice', ilyo_mod( 'prih_mail' ) . "\n\nVaše údaje:\n" . $riadky, $hlavicky );
+		$stav[] = 'potvrdenie (' . implode( ', ', $potvrdit ) . '): ' . ( $ok ? 'odoslané' : 'NEODOSLANÉ' );
 	}
+	remove_action( 'wp_mail_failed', $zachyt );
+	if ( $chyby ) { $stav[] = 'chyba: ' . implode( ' | ', array_unique( $chyby ) ); }
+	if ( $pid && ! is_wp_error( $pid ) ) { update_post_meta( $pid, 'ilyo_mail', implode( "\n", $stav ) ); }
 
 	wp_safe_redirect( add_query_arg( 'odoslane', 1, get_permalink( $id ) ) . '#formular', 303 );
 	exit;

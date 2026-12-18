@@ -36,7 +36,7 @@ while ( have_posts() ) : the_post(); ?>
 			<form method="post" action="<?php echo esc_url( get_permalink() ); ?>#formular" novalidate>
 				<input type="hidden" name="ilyo_prihlaska" value="1">
 				<input type="hidden" name="ilyo_t" value="<?php echo esc_attr( ! empty( $st['token'] ) ? $st['token'] : ilyo_prih_token( $t ) ); ?>">
-				<div class="pf-hp" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+				<div class="pf-hp" aria-hidden="true"><label>Nechajte prázdne <input type="text" name="ilyo_hp" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true"></label></div>
 
 				<div class="pf-row">
 					<label class="pf-f pf-wide"><span>Meno a priezvisko člena *</span>
