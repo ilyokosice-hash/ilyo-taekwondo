@@ -23,7 +23,7 @@ while ( have_posts() ) : the_post();
 		<div class="tile kq">
 			<?php if ( $vek ) : ?><div class="age"><?php echo esc_html( $vek ); ?><?php echo $num ? '<small> rokov</small>' : ''; ?></div><?php endif; ?>
 			<?php if ( ilyo_meta( 'popis' ) ) : ?><p class="lead"><?php echo esc_html( ilyo_meta( 'popis' ) ); ?></p><?php endif; ?>
-			<?php if ( ilyo_meta( 'casy' ) ) : ?><h4>Kedy trénujeme</h4><?php echo ilyo_casy_html( ilyo_meta( 'casy' ) ); // phpcs:ignore ?><?php endif; ?>
+			<?php $casy = ilyo_skupina_casy( get_the_ID() ); if ( $casy ) : ?><h4>Kedy trénujeme</h4><?php echo ilyo_casy_html( $casy ); // phpcs:ignore ?><?php endif; ?>
 			<?php if ( ilyo_mod( 'tr_addr' ) ) : ?><p class="where">📍 <?php echo esc_html( ilyo_mod( 'tr_addr' ) ); ?></p><?php endif; ?>
 			<div class="actions">
 				<?php $prih = function_exists( 'ilyo_prihlaska_url' ) ? ilyo_prihlaska_url( get_the_ID() ) : ''; ?>
