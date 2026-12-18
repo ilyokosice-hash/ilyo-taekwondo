@@ -64,7 +64,6 @@ $news_url = ilyo_mod( 'url_novinky' ) ? ilyo_mod( 'url_novinky' ) : ( get_option
 
 <?php // TURNAJE
 $next = get_posts( array( 'post_type' => 'turnaj', 'numberposts' => 3, 'meta_key' => 'ilyo_datum', 'orderby' => 'meta_value', 'order' => 'ASC', 'meta_query' => array( array( 'key' => 'ilyo_datum', 'value' => $today, 'compare' => '>=', 'type' => 'DATE' ) ) ) );
-$past = get_posts( array( 'post_type' => 'turnaj', 'numberposts' => 3, 'meta_key' => 'ilyo_datum', 'orderby' => 'meta_value', 'order' => 'DESC', 'meta_query' => array( array( 'key' => 'ilyo_datum', 'value' => $today, 'compare' => '<', 'type' => 'DATE' ) ) ) );
 $kal  = ilyo_mod( 'url_kalendar' ) ? ilyo_mod( 'url_kalendar' ) : get_post_type_archive_link( 'turnaj' );
 $first = $next ? array_shift( $next ) : null;
 ?>
@@ -102,8 +101,7 @@ $first = $next ? array_shift( $next ) : null;
 	<?php else : ?>
 	<div class="kfeat kempty"><div class="kinfo"><span class="kbadge">Najbližšia akcia</span><h3>Pripravujeme</h3><div class="kplace">Termíny ďalších akcií čoskoro doplníme.</div></div></div>
 	<?php endif; ?>
-	<div class="krow">
-		<div class="kups">
+	<div class="kups">
 			<?php foreach ( $next as $t ) : $td = ilyo_meta( 'datum', $t->ID ); $tim = has_post_thumbnail( $t ) ? wp_get_attachment_image_url( get_post_thumbnail_id( $t ), 'medium' ) : ''; ?>
 			<a class="kuc" href="<?php echo esc_url( get_permalink( $t ) ); ?>">
 				<?php if ( $tim ) : ?><img src="<?php echo esc_url( $tim ); ?>" alt="" loading="lazy"><?php else : ?><span class="kmini"><i><?php echo esc_html( ilyo_mesiac_skratka( $td ) ); ?></i><b><?php echo esc_html( $td ? date( 'j', strtotime( $td ) ) : '' ); ?></b></span><?php endif; ?>
@@ -111,12 +109,6 @@ $first = $next ? array_shift( $next ) : null;
 			</a>
 			<?php endforeach; ?>
 			<?php if ( count( $next ) < 2 ) : ?><div class="kuc empty">Ďalšie akcie čoskoro doplníme</div><?php endif; ?>
-		</div>
-		<div class="kpast"><h4>Posledné akcie</h4>
-			<?php if ( $past ) : foreach ( $past as $t ) : ?>
-			<a href="<?php echo esc_url( get_permalink( $t ) ); ?>"><span class="n"><?php echo esc_html( get_the_title( $t ) ); ?></span><?php echo ilyo_medals( $t->ID ); // phpcs:ignore ?><span class="d"><?php echo esc_html( ilyo_date( ilyo_meta( 'datum', $t->ID ), false ) ); ?></span></a>
-			<?php endforeach; else : ?><p>Tu sa zobrazia akcie, ktoré už prebehli.</p><?php endif; ?>
-		</div>
 	</div>
 </div></section>
 
