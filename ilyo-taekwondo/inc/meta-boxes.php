@@ -38,7 +38,7 @@ function ilyo_fields() {
 			'title'  => 'Údaje o skupine',
 			'fields' => array(
 				'vek'    => array( 'label' => 'Vek (veľké číslo na dlaždici)', 'type' => 'text', 'placeholder' => 'napr. 4–6, 18+, Para' ),
-				'casy'   => array( 'label' => 'Dni a časy', 'type' => 'textarea', 'placeholder' => "Utorok 16:35 – 17:25\nŠtvrtok 16:35 – 17:25", 'help' => 'Ak je skupina v Týždennom rozvrhu (Prispôsobiť), časy na webe sa berú automaticky odtiaľ a toto pole sa nepoužije. Inak: každý deň na nový riadok: najprv deň, potom čas. Napr. „Utorok 16:35 – 17:25“ alebo „Piatok 17:40 – 19:00“.' ),
+				'casy'   => array( 'label' => 'Dni a časy', 'type' => 'textarea', 'placeholder' => "Utorok 16:35 – 17:25\nŠtvrtok 16:35 – 17:25", 'help' => 'Tieto časy sa ukážu na karte skupiny aj v týždennom rozvrhu. Každý deň na nový riadok: najprv deň, potom čas. Napr. „Utorok 16:35 – 17:25“ alebo „Piatok 17:40 – 19:00“.' ),
 				'popis'  => array( 'label' => 'Krátky popis', 'type' => 'text', 'placeholder' => 'napr. Hravý rozvoj pohybu a koordinácie.' ),
 				'opasok' => array( 'label' => 'Farebný prúžok (farba opasku)', 'type' => 'select', 'options' => ilyo_belt_colors() ),
 				'styl'   => array( 'label' => 'Zvýraznenie dlaždice', 'type' => 'select', 'options' => array( '' => 'Biela (bežná)', 'r' => 'Červená', 'b' => 'Modrá' ) ),

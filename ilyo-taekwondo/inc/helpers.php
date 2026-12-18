@@ -136,32 +136,75 @@ function ilyo_cat_key( $name ) {
 }
 
 /**
- * Dni a časy na karte kategórie. Berú sa z týždenného rozvrhu (Prispôsobiť),
- * aby karty vždy sedeli s rozvrhom; ak kategória v rozvrhu nie je, použije sa pole „Dni a časy“.
+ * Dni a časy na karte kategórie: pole „Dni a časy“ pri kategórii.
+ * Ak je prázdne, použijú sa časy tejto skupiny z týždenného rozvrhu v Prispôsobiť.
  */
 function ilyo_skupina_casy( $post ) {
 	$post = get_post( $post );
 	if ( ! $post ) { return ''; }
-	$dni  = array( 'Po' => 'Pondelok', 'Ut' => 'Utorok', 'St' => 'Streda', 'Št' => 'Štvrtok', 'Pi' => 'Piatok', 'So' => 'Sobota', 'Ne' => 'Nedeľa' );
-	$key  = ilyo_cat_key( $post->post_title );
-	$out  = array();
-	foreach ( ilyo_rozvrh_rows() as $r ) {
+	$vlastne = trim( (string) ilyo_meta( 'casy', $post->ID ) );
+	if ( '' !== $vlastne ) { return $vlastne; }
+	$dni = array_flip( ilyo_dni() );
+	$key = ilyo_cat_key( $post->post_title );
+	$out = array();
+	foreach ( ilyo_rozvrh_rows_mod() as $r ) {
 		if ( ilyo_cat_key( $r[3] ) !== $key ) { continue; }
 		$out[] = $dni[ $r[0] ] . ( '' !== $r[4] ? ' – ' . $r[4] : '' ) . ' ' . $r[1] . ' – ' . $r[2];
 	}
-	return $out ? implode( "\n", $out ) : ilyo_meta( 'casy', $post->ID );
+	return implode( "\n", $out );
 }
 
-/** Týždenný rozvrh z Prispôsobiť → pole riadkov pre JS. */
-function ilyo_rozvrh_rows() {
+/** Celé názvy dní → skratky v rozvrhu. */
+function ilyo_dni() {
+	return array( 'Pondelok' => 'Po', 'Utorok' => 'Ut', 'Streda' => 'St', 'Štvrtok' => 'Št', 'Piatok' => 'Pi', 'Sobota' => 'So', 'Nedeľa' => 'Ne' );
+}
+
+/** Pole „Dni a časy“ (napr. „Pondelok – individuálny tréning 17:30 – 18:30“) → riadky rozvrhu. */
+function ilyo_casy_rows( $txt, $label ) {
 	$rows = array();
-	$days = array( 'Po', 'Ut', 'St', 'Št', 'Pi', 'So', 'Ne' );
+	$dni  = array();
+	foreach ( ilyo_dni() as $cele => $skr ) { $dni[ mb_strtolower( $cele ) ] = $skr; $dni[ mb_strtolower( $skr ) ] = $skr; }
+	foreach ( preg_split( '/\r\n|\r|\n/', (string) $txt ) as $l ) {
+		if ( ! preg_match( '/^\s*(\pL+)\.?\s*(?:[–-]\s*(.*?))?\s+(\d{1,2})[:.,](\d{2})\s*[–-]\s*(\d{1,2})[:.,](\d{2})\s*$/u', $l, $m ) ) { continue; }
+		$d = mb_strtolower( $m[1] );
+		if ( ! isset( $dni[ $d ] ) ) { continue; }
+		$rows[] = array( $dni[ $d ], $m[3] . ':' . $m[4], $m[5] . ':' . $m[6], $label, trim( $m[2] ) );
+	}
+	return $rows;
+}
+
+/** Týždenný rozvrh tak, ako je zapísaný v Prispôsobiť. */
+function ilyo_rozvrh_rows_mod() {
+	$rows = array();
+	$days = array_values( ilyo_dni() );
 	foreach ( preg_split( '/\r\n|\r|\n/', (string) ilyo_mod( 'rozvrh' ) ) as $line ) {
 		$p = array_map( 'trim', explode( '|', $line ) );
 		if ( count( $p ) < 3 || ! in_array( $p[0], $days, true ) ) { continue; }
 		if ( ! preg_match( '/^(\d{1,2})[:.,](\d{2})\s*[-–]\s*(\d{1,2})[:.,](\d{2})$/u', $p[1], $m ) ) { continue; }
 		$rows[] = array( $p[0], $m[1] . ':' . $m[2], $m[3] . ':' . $m[4], $p[2], isset( $p[3] ) ? $p[3] : '' );
 	}
+	return $rows;
+}
+
+/**
+ * Týždenný rozvrh pre JS. Časy sa berú z kategórií (pole „Dni a časy“), takže ich stačí
+ * upraviť na jednom mieste. Z rozvrhu v Prispôsobiť ostanú iba skupiny, ktoré v kategórii časy nemajú.
+ */
+function ilyo_rozvrh_rows() {
+	$rows = array();
+	$maju = array();
+	foreach ( get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ) as $s ) {
+		$r = ilyo_casy_rows( ilyo_meta( 'casy', $s->ID ), get_the_title( $s ) );
+		if ( $r ) { $rows = array_merge( $rows, $r ); $maju[ ilyo_cat_key( $s->post_title ) ] = 1; }
+	}
+	foreach ( ilyo_rozvrh_rows_mod() as $r ) {
+		if ( empty( $maju[ ilyo_cat_key( $r[3] ) ] ) ) { $rows[] = $r; }
+	}
+	$poradie = array_flip( array_values( ilyo_dni() ) );
+	usort( $rows, function ( $a, $b ) use ( $poradie ) {
+		$c = $poradie[ $a[0] ] - $poradie[ $b[0] ];
+		return $c ? $c : strcmp( str_pad( $a[1], 5, '0', STR_PAD_LEFT ), str_pad( $b[1], 5, '0', STR_PAD_LEFT ) );
+	} );
 	return $rows;
 }
 
