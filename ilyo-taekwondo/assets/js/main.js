@@ -72,7 +72,7 @@
 		en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
 	}, { threshold: .1 }) : null;
 	document.querySelectorAll('.belt').forEach(function (e) { io ? io.observe(e) : e.classList.add('in'); });
-	var els = document.querySelectorAll('.sh,.tile,.k,.coach,.gal a,.kt>*,.ozn');
+	var els = document.querySelectorAll('.sh,.tile,.k,.coach,.gal a,.kg>*,.ozn');
 	els.forEach(function (e, i) {
 		if (reduce || !io) return;
 		e.classList.add('rv'); e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e);

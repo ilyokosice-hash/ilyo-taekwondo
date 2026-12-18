@@ -144,7 +144,7 @@ if ( $kt || is_customize_preview() ) : $ktn = $kt ? count( $kt ) : 6; ?>
 <section id="telocvicna" style="overflow:hidden">
 	<div class="wrap">
 		<div class="sh"><div><span class="kick"><?php echo esc_html( ilyo_mod( 'kt_kick' ) ); ?></span><h2><?php echo esc_html( ilyo_mod( 'kt_title' ) ); ?></h2></div><p><?php echo esc_html( ilyo_mod( 'kt_text' ) ); ?></p></div>
-		<div class="kt" data-n="<?php echo (int) $ktn; ?>" data-lb>
+		<div class="kg" data-n="<?php echo (int) $ktn; ?>" data-lb>
 			<?php if ( $kt ) : foreach ( $kt as $i => $f ) : ?>
 			<a href="<?php echo esc_url( $f['full'] ); ?>" data-cap="<?php echo esc_attr( $f['cap'] ); ?>"><img src="<?php echo esc_url( 0 === $i ? $f['full'] : $f['src'] ); ?>"<?php echo $f['srcset'] ? ' srcset="' . esc_attr( $f['srcset'] ) . '" sizes="' . ( 0 === $i ? '(max-width:700px) 100vw, 66vw' : '(max-width:700px) 50vw, 33vw' ) . '"' : ''; ?> alt="<?php echo esc_attr( $f['alt'] ); ?>" loading="lazy"><?php if ( $f['cap'] ) : ?><span><?php echo esc_html( $f['cap'] ); ?></span><?php endif; ?></a>
 			<?php endforeach; else : for ( $i = 1; $i <= 6; $i++ ) : ?>
@@ -205,7 +205,7 @@ $gurl = ilyo_mod( 'gal_url' );
 	<div class="wrap"><div class="sh"><div><span class="kick">Kontakt</span><h2>Príďte za nami</h2></div></div>
 		<div class="cgrid">
 			<div class="tile info">
-				<?php if ( ilyo_mod( 'gym' ) ) : ?><div><b>Telocvičňa</b><?php echo esc_html( ilyo_mod( 'gym' ) ); ?><?php if ( $kt ) : ?><br><a class="kt-link" href="#telocvicna">Pozrieť fotky telocvične →</a><?php endif; ?></div><?php endif; ?>
+				<?php if ( ilyo_mod( 'gym' ) ) : ?><div><b>Telocvičňa</b><?php echo esc_html( ilyo_mod( 'gym' ) ); ?><?php if ( $kt ) : ?><br><a class="kg-link" href="#telocvicna">Pozrieť fotky telocvične →</a><?php endif; ?></div><?php endif; ?>
 				<?php if ( ilyo_mod( 'phone' ) ) : ?><div><b><?php echo esc_html( ilyo_mod( 'coach_name' ) ? 'Hlavný tréner' : 'Telefón' ); ?></b><?php echo esc_html( ilyo_mod( 'coach_name' ) ); ?> · <a href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>"><?php echo esc_html( ilyo_mod( 'phone' ) ); ?></a></div><?php endif; ?>
 				<?php if ( ilyo_mod( 'email' ) ) : ?><div><b>E-mail</b><a href="mailto:<?php echo esc_attr( ilyo_mod( 'email' ) ); ?>"><?php echo esc_html( ilyo_mod( 'email' ) ); ?></a></div><?php endif; ?>
 				<?php if ( ilyo_mod( 'seat' ) ) : ?><div><b>Sídlo klubu</b><?php echo esc_html( ilyo_mod( 'seat' ) ); ?></div><?php endif; ?>
