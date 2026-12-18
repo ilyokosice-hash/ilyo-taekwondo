@@ -136,6 +136,7 @@ $skupiny = get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'ord
 	<div class="wrap">
 		<div class="sh"><div><span class="kick">Nábor</span><h2>Ako začať</h2></div><p><?php echo esc_html( ilyo_mod( 'step_intro' ) ); ?></p></div>
 		<div class="steps"><?php for ( $i = 1; $i <= 3; $i++ ) : ?><div class="step tile"><h3><?php echo esc_html( ilyo_mod( "step{$i}_t" ) ); ?></h3><p><?php echo esc_html( ilyo_mod( "step{$i}_p" ) ); ?></p></div><?php endfor; ?></div>
+		<?php if ( function_exists( 'ilyo_prihlaska_url' ) && ilyo_prihlaska_url() ) : ?><div class="actions zacat-prih"><a class="btn" href="<?php echo esc_url( ilyo_prihlaska_url() ); ?>">Vyplniť prihlášku online</a></div><?php endif; ?>
 	</div>
 </section>
 

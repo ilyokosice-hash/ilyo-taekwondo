@@ -53,7 +53,7 @@ function ilyo_defaults() {
 		'sponsors_t' => 'Podporovatelia 2025',
 		'url_novinky' => '',
 		'url_kalendar' => '',
-	) + ilyo_poplatky_defaults();
+	) + ilyo_poplatky_defaults() + ilyo_prih_defaults();
 }
 
 /** Polia sekcie Kde trénujeme: nadpisy a 6 fotiek s popisom. */
@@ -125,6 +125,7 @@ add_action( 'customize_register', function ( $wp ) {
 			'para_img'   => array( 'Fotka', 'image' ),
 		) ),
 		'ilyo_pop' => array( 'Poplatky (cenník)', ilyo_poplatky_fields() ),
+		'ilyo_prih' => array( 'Prihláška nových členov', ilyo_prih_fields() ),
 		'ilyo_gal' => array( 'Galéria', array(
 			'gal_url' => array( 'Odkaz „Všetky albumy“', 'text', 'Galéria na úvode ukazuje 5 posledných fotiek z Médií.' ),
 		) ),

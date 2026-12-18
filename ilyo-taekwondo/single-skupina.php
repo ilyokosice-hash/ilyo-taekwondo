@@ -26,7 +26,9 @@ while ( have_posts() ) : the_post();
 			<?php if ( ilyo_meta( 'casy' ) ) : ?><h4>Kedy trénujeme</h4><?php echo ilyo_casy_html( ilyo_meta( 'casy' ) ); // phpcs:ignore ?><?php endif; ?>
 			<?php if ( ilyo_mod( 'tr_addr' ) ) : ?><p class="where">📍 <?php echo esc_html( ilyo_mod( 'tr_addr' ) ); ?></p><?php endif; ?>
 			<div class="actions">
-				<?php if ( $phone ) : ?><a class="btn" href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', $phone ) ); ?>">Prihlásiť sa · <?php echo esc_html( $phone ); ?></a><?php else : ?><a class="btn" href="<?php echo esc_url( home_url( '/#kontakt' ) ); ?>">Prihlásiť sa</a><?php endif; ?>
+				<?php $prih = function_exists( 'ilyo_prihlaska_url' ) ? ilyo_prihlaska_url( get_the_ID() ) : ''; ?>
+				<?php if ( $prih ) : ?><a class="btn" href="<?php echo esc_url( $prih ); ?>">Prihlásiť sa</a><?php endif; ?>
+				<?php if ( $phone ) : ?><a class="btn<?php echo $prih ? ' o' : ''; ?>" href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', $phone ) ); ?>"><?php echo $prih ? 'Zavolať' : 'Prihlásiť sa'; ?> · <?php echo esc_html( $phone ); ?></a><?php elseif ( ! $prih ) : ?><a class="btn" href="<?php echo esc_url( home_url( '/#kontakt' ) ); ?>">Prihlásiť sa</a><?php endif; ?>
 				<a class="btn o" href="<?php echo esc_url( home_url( '/#treningy' ) ); ?>">Celý rozvrh</a>
 			</div>
 		</div>
