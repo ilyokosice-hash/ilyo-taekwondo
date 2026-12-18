@@ -104,6 +104,7 @@ $first = $next ? array_shift( $next ) : null;
 <?php echo $belt; // phpcs:ignore ?>
 
 <?php // TRÉNINGY
+$kt      = ilyo_kt_photos();
 $skupiny = get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
 ?>
 <section id="treningy" style="overflow:hidden">
@@ -125,7 +126,7 @@ $skupiny = get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'ord
 			</a>
 			<?php endforeach; ?>
 		</div>
-		<?php if ( ilyo_mod( 'tr_addr' ) ) : ?><p class="addr">📍 <?php echo esc_html( ilyo_mod( 'tr_addr' ) ); ?><?php if ( $rz ) : ?> · <a href="#rozvrh" data-rozvrh>Celý týždenný rozvrh →</a><?php endif; ?></p><?php endif; ?>
+		<?php if ( ilyo_mod( 'tr_addr' ) ) : ?><p class="addr">📍 <?php echo esc_html( ilyo_mod( 'tr_addr' ) ); ?><?php if ( $rz ) : ?> · <a href="#rozvrh" data-rozvrh>Celý týždenný rozvrh →</a><?php endif; ?><?php if ( $kt ) : ?> · <a href="#telocvicna">Fotky telocvične →</a><?php endif; ?></p><?php endif; ?>
 	</div>
 </section>
 
@@ -137,6 +138,22 @@ $skupiny = get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'ord
 		<div class="steps"><?php for ( $i = 1; $i <= 3; $i++ ) : ?><div class="step tile"><h3><?php echo esc_html( ilyo_mod( "step{$i}_t" ) ); ?></h3><p><?php echo esc_html( ilyo_mod( "step{$i}_p" ) ); ?></p></div><?php endfor; ?></div>
 	</div>
 </section>
+
+<?php // KDE TRÉNUJEME – fotky telocvične (Vzhľad › Prispôsobiť › Kde trénujeme)
+if ( $kt || is_customize_preview() ) : $ktn = $kt ? count( $kt ) : 6; ?>
+<section id="telocvicna" style="overflow:hidden">
+	<div class="wrap">
+		<div class="sh"><div><span class="kick"><?php echo esc_html( ilyo_mod( 'kt_kick' ) ); ?></span><h2><?php echo esc_html( ilyo_mod( 'kt_title' ) ); ?></h2></div><p><?php echo esc_html( ilyo_mod( 'kt_text' ) ); ?></p></div>
+		<div class="kt" data-n="<?php echo (int) $ktn; ?>" data-lb>
+			<?php if ( $kt ) : foreach ( $kt as $i => $f ) : ?>
+			<a href="<?php echo esc_url( $f['full'] ); ?>" data-cap="<?php echo esc_attr( $f['cap'] ); ?>"><img src="<?php echo esc_url( 0 === $i ? $f['full'] : $f['src'] ); ?>"<?php echo $f['srcset'] ? ' srcset="' . esc_attr( $f['srcset'] ) . '" sizes="' . ( 0 === $i ? '(max-width:700px) 100vw, 66vw' : '(max-width:700px) 50vw, 33vw' ) . '"' : ''; ?> alt="<?php echo esc_attr( $f['alt'] ); ?>" loading="lazy"><?php if ( $f['cap'] ) : ?><span><?php echo esc_html( $f['cap'] ); ?></span><?php endif; ?></a>
+			<?php endforeach; else : for ( $i = 1; $i <= 6; $i++ ) : ?>
+			<div class="ph">Fotka <?php echo (int) $i; ?><small>nahrajte ju vľavo v sekcii Kde trénujeme</small></div>
+			<?php endfor; endif; ?>
+		</div>
+	</div>
+</section>
+<?php endif; ?>
 
 <?php // TRÉNERI
 $coaches = get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
@@ -164,7 +181,7 @@ $gurl = ilyo_mod( 'gal_url' );
 <section style="overflow:hidden">
 	<div class="fig" data-p=".08" style="left:-80px;top:-40px;width:min(420px,65vw);--c:#e0121b;--o:.07" aria-hidden="true"></div>
 	<div class="wrap"><div class="sh"><div><span class="kick">Albumy</span><h2>Galéria</h2></div><?php if ( $gurl ) : ?><a class="more" href="<?php echo esc_url( $gurl ); ?>">Všetky albumy →</a><?php endif; ?></div>
-		<div class="gal">
+		<div class="gal" data-lb>
 			<?php for ( $i = 0; $i < 5; $i++ ) :
 				if ( isset( $imgs[ $i ] ) ) {
 					$full = wp_get_attachment_image_url( $imgs[ $i ]->ID, 'large' );
@@ -188,7 +205,7 @@ $gurl = ilyo_mod( 'gal_url' );
 	<div class="wrap"><div class="sh"><div><span class="kick">Kontakt</span><h2>Príďte za nami</h2></div></div>
 		<div class="cgrid">
 			<div class="tile info">
-				<?php if ( ilyo_mod( 'gym' ) ) : ?><div><b>Telocvičňa</b><?php echo esc_html( ilyo_mod( 'gym' ) ); ?></div><?php endif; ?>
+				<?php if ( ilyo_mod( 'gym' ) ) : ?><div><b>Telocvičňa</b><?php echo esc_html( ilyo_mod( 'gym' ) ); ?><?php if ( $kt ) : ?><br><a class="kt-link" href="#telocvicna">Pozrieť fotky telocvične →</a><?php endif; ?></div><?php endif; ?>
 				<?php if ( ilyo_mod( 'phone' ) ) : ?><div><b><?php echo esc_html( ilyo_mod( 'coach_name' ) ? 'Hlavný tréner' : 'Telefón' ); ?></b><?php echo esc_html( ilyo_mod( 'coach_name' ) ); ?> · <a href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>"><?php echo esc_html( ilyo_mod( 'phone' ) ); ?></a></div><?php endif; ?>
 				<?php if ( ilyo_mod( 'email' ) ) : ?><div><b>E-mail</b><a href="mailto:<?php echo esc_attr( ilyo_mod( 'email' ) ); ?>"><?php echo esc_html( ilyo_mod( 'email' ) ); ?></a></div><?php endif; ?>
 				<?php if ( ilyo_mod( 'seat' ) ) : ?><div><b>Sídlo klubu</b><?php echo esc_html( ilyo_mod( 'seat' ) ); ?></div><?php endif; ?>

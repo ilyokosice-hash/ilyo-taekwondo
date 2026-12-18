@@ -21,6 +21,7 @@ Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a
 | **Tréneri** | Trénerský tím | Úvod: sekcia Tréneri |
 | **Tréningové skupiny** | Rozvrh tréningov | Úvod: sekcia Tréningy |
 | **Médiá** | Fotky | Úvod: Galéria (posledných 5 nahratých fotiek) |
+| **Prispôsobiť → Kde trénujeme** | Fotky telocvične (max. 6) | Úvod: sekcia Kde trénujeme |
 | **Vzhľad → Prispôsobiť → ILYO – obsah stránky** | Texty úvodu, čísla, kontakty, mapa, päta | Celý web |
 
 ## 3. Pridanie novinky
@@ -109,6 +110,18 @@ Všetky sumy a texty upravíte v **Vzhľad → Prispôsobiť → ILYO – obsah 
 ## 10. Galéria
 
 Galéria na úvode ukazuje posledných 5 fotiek nahratých do **Médiá**. Odkaz „Celá galéria“ (napr. na Facebook alebo Google Fotky) sa nastavuje v Prispôsobiť.
+
+## 10a. Kde trénujeme (fotky telocvične, od verzie 1.11)
+
+Na úvode, hneď pod sekciou **Ako začať**, je galéria **Kde trénujeme** s najviac 6 fotkami telocvične, šatní a vybavenia. Po kliknutí sa fotka zväčší a dá sa listovať šípkami (na mobile potiahnutím prstom). Na sekciu vedú odkazy **Fotky telocvične →** pod tréningami a **Pozrieť fotky telocvične →** v Kontakte.
+
+1. **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Kde trénujeme (fotky telocvične)**.
+2. Pri **Fotka 1** kliknite na **Vybrať obrázok**, nahrajte fotku (alebo vyberte z Médií) a potvrďte.
+3. Do **Fotka 1 – popis** napíšte krátky popis, napr. „Tatami“ alebo „Šatne“. Môže ostať prázdny.
+4. Rovnako Fotka 2 až 6. Prvá fotka je najväčšia, dajte tam celkový pohľad na telocvičňu.
+5. Vpravo hneď vidíte náhľad. Kliknite na **Publikovať**.
+
+Tipy: fotky na šírku, aspoň 1200 px, fotené za denného svetla bez ľudí alebo s deťmi, ktorých rodičia súhlasia. Najlepšie vyzerá 3 alebo 6 fotiek. Fotku vymeníte tlačidlom **Zmeniť obrázok**, odstránite tlačidlom **Odstrániť**. Kým nie je nahratá žiadna fotka, sekcia sa na webe nezobrazuje.
 
 ## 11. Prechod z Wixu (doména ilyo-tkd.com)
 
