@@ -47,6 +47,15 @@
 	document.body.appendChild(dlg);
 	// Para taekwondo: klik na tréning Para v rozvrhu otvorí stránku Para taekwondo
 	if (D.para && /^https?:\/\//.test(D.para)) Array.prototype.forEach.call(dlg.querySelectorAll('.rz-ev,.rz-li'), function (x) { if (/para/i.test(x.textContent)) { x.style.cursor = 'pointer'; x.title = 'Para taekwondo'; x.addEventListener('click', function () { location.href = D.para; }); } });
+	// Ostatné skupiny: klik na tréning v rozvrhu otvorí stránku danej skupiny
+	var LN = (D.links || []).filter(function (l) { return l[1] && /^https?:\/\//.test(l[1]) && !/para/i.test(l[0]); });
+	if (LN.length) Array.prototype.forEach.call(dlg.querySelectorAll('.rz-ev,.rz-li'), function (x) {
+		var b = x.querySelector('b'); if (!b || /para/i.test(b.textContent)) return;
+		var n = b.textContent.trim().toLowerCase(), hit = null;
+		LN.forEach(function (l) { var t = l[0].trim().toLowerCase(); if (!hit && (t === n)) hit = l; });
+		LN.forEach(function (l) { var t = l[0].trim().toLowerCase(); if (!hit && (t.indexOf(n) === 0 || n.indexOf(t) === 0)) hit = l; });
+		if (hit) { x.style.cursor = 'pointer'; x.title = hit[0]; x.addEventListener('click', function () { location.href = hit[1]; }); }
+	});
 	var last;
 	function open(e) { if (e) e.preventDefault(); last = document.activeElement; dlg.hidden = false; document.documentElement.classList.add('rz-open'); dlg.querySelector('.rz-x').focus(); }
 	function close() { dlg.hidden = true; document.documentElement.classList.remove('rz-open'); if (last) last.focus(); }

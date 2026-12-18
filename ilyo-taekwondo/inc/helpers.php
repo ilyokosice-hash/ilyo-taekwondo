@@ -78,6 +78,25 @@ function ilyo_cat_colors( $name ) {
 	return null;
 }
 
+/** Odkaz na stránku tréningovej skupiny (Para vedie na stránku Para taekwondo). */
+function ilyo_skupina_url( $post ) {
+	$post = get_post( $post );
+	if ( ! $post ) { return ''; }
+	if ( preg_match( '/para/iu', $post->post_title ) && function_exists( 'ilyo_para_url' ) && ilyo_para_url() ) { return ilyo_para_url(); }
+	return get_permalink( $post );
+}
+
+/** Fotka pre stránku skupiny: obrázok príspevku, inak klubová fotka podľa kategórie. */
+function ilyo_skupina_foto( $post ) {
+	$post = get_post( $post );
+	if ( has_post_thumbnail( $post ) ) { return wp_get_attachment_image_url( get_post_thumbnail_id( $post ), 'large' ); }
+	$n   = function_exists( 'mb_strtolower' ) ? mb_strtolower( $post->post_title ) : strtolower( $post->post_title );
+	$map = array( 'para' => 'para', 'prípravka' => 'deti-trening', 'žiac' => 'deti-detail', 'kadet' => 'kop', 'zápas' => 'sparing', 'jun' => 'sparing', 'senior' => 'sparing', 'fitness' => 'kop' );
+	$f   = 'deti-trening';
+	foreach ( $map as $k => $v ) { if ( false !== strpos( $n, $k ) ) { $f = $v; break; } }
+	return get_template_directory_uri() . '/assets/img/foto/' . $f . '.webp';
+}
+
 /** Dni a časy skupiny → zoznam „deň – čas“ (každý riadok jeden deň). */
 function ilyo_casy_html( $txt ) {
 	$lines = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $txt ) ) );

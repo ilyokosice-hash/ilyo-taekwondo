@@ -33,12 +33,19 @@ add_action( 'init', function () {
 	register_post_type( 'skupina', $base + array(
 		'labels'       => ilyo_labels( 'Tréningové skupiny', 'Skupina', 'novú skupinu' ),
 		'menu_icon'    => 'dashicons-calendar-alt',
-		'supports'     => array( 'title', 'page-attributes' ),
+		'supports'     => array( 'title', 'editor', 'thumbnail', 'page-attributes' ),
 		'has_archive'  => false,
-		'publicly_queryable' => false,
-		'rewrite'      => false,
+		'rewrite'      => array( 'slug' => 'trening', 'with_front' => false ),
 	) );
 } );
+
+/* Po zmene adries (nová verzia témy) raz obnoviť trvalé odkazy, aby fungovali /trening/… */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_rewrite_ver' ) !== ILYO_VER ) {
+		flush_rewrite_rules( false );
+		update_option( 'ilyo_rewrite_ver', ILYO_VER );
+	}
+}, 99 );
 
 function ilyo_labels( $plural, $singular, $new ) {
 	return array(
@@ -104,5 +111,13 @@ add_action( 'pre_get_posts', function ( $q ) {
 	if ( is_admin() && $q->is_main_query() && in_array( $q->get( 'post_type' ), array( 'trener', 'skupina' ), true ) && ! $q->get( 'orderby' ) ) {
 		$q->set( 'orderby', 'menu_order' );
 		$q->set( 'order', 'ASC' );
+	}
+} );
+
+/* Stránka skupiny Para presmeruje na samostatnú stránku Para taekwondo */
+add_action( 'template_redirect', function () {
+	if ( is_singular( 'skupina' ) ) {
+		$u = ilyo_skupina_url( get_queried_object() );
+		if ( $u && get_permalink( get_queried_object() ) !== $u ) { wp_safe_redirect( $u, 302 ); exit; }
 	}
 } );
