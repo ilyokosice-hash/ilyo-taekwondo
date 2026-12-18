@@ -135,7 +135,7 @@ $skupiny = get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'ord
 			<?php $cc = ilyo_cat_colors( get_the_title( $s ) ); if ( $cc ) { $st = ''; $sty = '--bc:' . $cc[0] . ';--kb:' . $cc[1]; } else { $sty = $bc ? '--bc:' . $bc : ''; } ?>
 			<a class="k <?php echo esc_attr( $st ); ?>" href="<?php echo esc_url( ilyo_skupina_url( $s ) ); ?>"<?php echo $sty ? ' style="' . esc_attr( $sty ) . '"' : ''; ?>>
 				<div class="age"><?php echo esc_html( $vek ); ?><?php echo $num ? '<small> rokov</small>' : ''; ?></div>
-				<div><b><?php echo esc_html( get_the_title( $s ) ); ?></b><?php echo ilyo_casy_html( ilyo_meta( 'casy', $s->ID ) ); // phpcs:ignore ?><em><?php echo esc_html( ilyo_meta( 'popis', $s->ID ) ); ?></em></div>
+				<div><b><?php echo esc_html( get_the_title( $s ) ); ?></b><?php echo ilyo_casy_html( ilyo_skupina_casy( $s ) ); // phpcs:ignore ?><em><?php echo esc_html( ilyo_meta( 'popis', $s->ID ) ); ?></em></div>
 			</a>
 			<?php endforeach; ?>
 		</div>

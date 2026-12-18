@@ -119,6 +119,39 @@ function ilyo_casy_html( $txt ) {
 	return $out . '</ul>';
 }
 
+/**
+ * Kľúč kategórie podľa názvu, aby sa „Juniori/Seniori TKD“ z rozvrhu spárovalo
+ * s kategóriou „Juniori a seniori“, „Seniori & Fitness“ s „Fitness TKD“ a pod.
+ */
+function ilyo_cat_key( $name ) {
+	$n = function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name );
+	if ( false !== strpos( $n, 'para' ) ) { return 'para'; }
+	if ( false !== strpos( $n, 'zápas' ) ) { return 'zapas'; }
+	if ( false !== strpos( $n, 'fitness' ) ) { return 'fitness'; }
+	if ( false !== strpos( $n, 'kadet' ) ) { return 'kadeti'; }
+	if ( preg_match( '/prípravka\s*(\d)/u', $n, $m ) ) { return 'pripravka' . $m[1]; }
+	if ( false !== strpos( $n, 'žiac' ) ) { return 'ziaci'; }
+	if ( preg_match( '/jun|senior/u', $n ) ) { return 'juniori'; }
+	return trim( $n );
+}
+
+/**
+ * Dni a časy na karte kategórie. Berú sa z týždenného rozvrhu (Prispôsobiť),
+ * aby karty vždy sedeli s rozvrhom; ak kategória v rozvrhu nie je, použije sa pole „Dni a časy“.
+ */
+function ilyo_skupina_casy( $post ) {
+	$post = get_post( $post );
+	if ( ! $post ) { return ''; }
+	$dni  = array( 'Po' => 'Pondelok', 'Ut' => 'Utorok', 'St' => 'Streda', 'Št' => 'Štvrtok', 'Pi' => 'Piatok', 'So' => 'Sobota', 'Ne' => 'Nedeľa' );
+	$key  = ilyo_cat_key( $post->post_title );
+	$out  = array();
+	foreach ( ilyo_rozvrh_rows() as $r ) {
+		if ( ilyo_cat_key( $r[3] ) !== $key ) { continue; }
+		$out[] = $dni[ $r[0] ] . ( '' !== $r[4] ? ' – ' . $r[4] : '' ) . ' ' . $r[1] . ' – ' . $r[2];
+	}
+	return $out ? implode( "\n", $out ) : ilyo_meta( 'casy', $post->ID );
+}
+
 /** Týždenný rozvrh z Prispôsobiť → pole riadkov pre JS. */
 function ilyo_rozvrh_rows() {
 	$rows = array();
