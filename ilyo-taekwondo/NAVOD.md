@@ -187,6 +187,6 @@ Každá tréningová skupina má vlastnú stránku (napr. `/trening/kadeti/`). O
 ## Prihláška na akciu (od verzie 1.14)
 
 - Stránka **Prihláška na akciu** (`/prihlaska-na-akciu/`) sa vytvorí sama. Formulár: akcia, meno a priezvisko športovca, e-mail, telefón a súhlas so spracovaním osobných údajov.
-- V zozname akcií sú všetky nadchádzajúce akcie z kalendára (z evidencie aj z menu Kalendár). Akcie z menu Kalendár zmiznú po uzávierke prihlášok.
+- Formulár sa otvára vždy pre jednu konkrétnu akciu (z kalendára alebo zo stránky akcie). Prihlásiť sa dá len na nadchádzajúce akcie; akcie z menu Kalendár sa po uzávierke prihlášok zatvoria.
 - V kalendári je pri každej nadchádzajúcej akcii odkaz **Prihlásiť sa →** a na stránke akcie tlačidlo **Prihlásiť sa na akciu**. Akcia sa vo formulári vyberie sama.
 - Prihlášky nájdete v administrácii v **Prihlášky → Na akcie**. Tam ich môžete filtrovať podľa akcie a stiahnuť do Excelu. Každá prihláška príde aj e-mailom (na rovnakú adresu ako prihlášky nových členov) a športovec dostane potvrdenie.

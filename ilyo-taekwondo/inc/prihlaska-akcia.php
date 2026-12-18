@@ -213,7 +213,7 @@ add_action( 'template_redirect', function () {
 
 	$akcia = null;
 	foreach ( ilyo_pa_akcie() as $a ) { if ( $a['k'] === $d['akcia_k'] ) { $akcia = $a; } }
-	if ( ! $akcia ) { $e['akcia'] = 'Vyberte akciu.'; }
+	if ( ! $akcia ) { $e['akcia'] = 'Na túto akciu sa už nedá prihlásiť.'; }
 	if ( mb_strlen( $d['meno'] ) < 3 || ! preg_match( '/\S+\s+\S+/u', $d['meno'] ) ) { $e['meno'] = 'Napíšte meno aj priezvisko športovca.'; }
 	if ( ! is_email( $d['email'] ) ) { $e['email'] = 'Zadajte e-mail v správnom tvare.'; }
 	$cislic = strlen( preg_replace( '/\D/', '', $d['telefon'] ) );
@@ -259,6 +259,6 @@ add_action( 'template_redirect', function () {
 	if ( $chyby ) { $stav[] = 'chyba: ' . implode( ' | ', array_unique( $chyby ) ); }
 	if ( $pid && ! is_wp_error( $pid ) ) { update_post_meta( $pid, 'ilyo_mail', implode( "\n", $stav ) ); }
 
-	wp_safe_redirect( add_query_arg( array( 'odoslane' => 1, 'akcia' => rawurlencode( $akcia['n'] ) ), get_permalink( $id ) ) . '#formular', 303 );
+	wp_safe_redirect( add_query_arg( array( 'odoslane' => 1, 'akcia' => rawurlencode( $akcia['n'] ), 'd' => $akcia['d'] ), get_permalink( $id ) ) . '#formular', 303 );
 	exit;
 } );
