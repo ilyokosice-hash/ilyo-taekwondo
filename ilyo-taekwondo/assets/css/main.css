@@ -357,3 +357,7 @@ body.lb-open{overflow:hidden}
 .kat-ine a:hover{transform:translateY(-3px);box-shadow:0 10px 24px -16px rgba(15,20,40,.4)}
 .kat-ine b{font-family:Oswald;text-transform:uppercase;font-size:16px}.kat-ine span{font-size:13px;color:var(--muted)}
 @media(max-width:800px){.kq{padding:26px}.kat .photo{min-height:240px;order:-1}}
+
+/* Prihláška nových členov: tlačidlá (od v1.13), formulár je v prihlaska.css */
+.zacat-prih{margin-top:26px;justify-content:center}
+.pq .actions{margin-top:22px}
