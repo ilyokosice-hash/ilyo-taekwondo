@@ -107,7 +107,7 @@ add_action( 'customize_register', function ( $wp ) {
 		) ),
 		'ilyo_rozvrh' => array( 'Týždenný rozvrh', array(
 			'rozvrh_title' => array( 'Podnadpis (napr. týždeň a dátumy)', 'text' ),
-			'rozvrh'       => array( 'Tréningy v týždni', 'textarea', 'Jeden tréning na riadok: deň | od-do | skupina | poznámka (nepovinné). Dni: Po, Ut, St, Št, Pi, So, Ne. Príklad: Po | 15:30-16:30 | Kadeti. Farba sa určí podľa názvu skupiny. Mená trénerov sem nepíšte.' ),
+			'rozvrh'       => array( 'Tréningy v týždni', 'textarea', 'Jeden tréning na riadok: deň | od-do | skupina | poznámka (nepovinné). Dni: Po, Ut, St, Št, Pi, So, Ne. Príklad: Po | 15:30-16:30 | Kadeti. Farba sa určí podľa názvu skupiny. Mená trénerov sem nepíšte. Skupiny, ktoré majú vyplnené Dni a časy v Tréningových skupinách, sa berú odtiaľ a ich riadky tu sa nepoužijú.' ),
 			'rozvrh_note'  => array( 'Poznámka pod rozvrhom', 'text' ),
 		) ),
 		'ilyo_steps' => array( 'Ako začať', array(

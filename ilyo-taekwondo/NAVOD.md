@@ -57,14 +57,14 @@ Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a
 ## 7. Tréningové skupiny (rozvrh)
 
 1. **Tréningové skupiny → Pridať novú**, nadpis = názov skupiny.
-2. Polia: **Vek** (veľké číslo na dlaždici, napr. „4–6“, „18+“; slovo „rokov“ sa doplní samo), **Dni a časy** (ak je skupina v týždennom rozvrhu, časy na karte sa berú automaticky z rozvrhu a toto pole sa nepoužije; inak každý deň na nový riadok, najprv deň a potom čas, napr. „Utorok 16:35 – 17:25“, „Pondelok – individuálny tréning 17:30 – 18:30“), **Krátky popis**, **Farebný prúžok** a **Zvýraznenie dlaždice**. Farba dlaždice sa pri známych skupinách (Prípravka, Žiaci, Kadeti, Juniori a seniori, Juniori / seniori – zápas, Fitness, Para) určí sama podľa týždenného rozvrhu.
+2. Polia: **Vek** (veľké číslo na dlaždici, napr. „4–6“, „18+“; slovo „rokov“ sa doplní samo), **Dni a časy** (zobrazia sa na karte skupiny aj v týždennom rozvrhu, netreba ich meniť na dvoch miestach; každý deň na nový riadok, najprv deň a potom čas, napr. „Utorok 16:35 – 17:25“, „Pondelok – individuálny tréning 17:30 – 18:30“), **Krátky popis**, **Farebný prúžok** a **Zvýraznenie dlaždice**. Farba dlaždice sa pri známych skupinách (Prípravka, Žiaci, Kadeti, Juniori a seniori, Juniori / seniori – zápas, Fitness, Para) určí sama podľa týždenného rozvrhu.
 3. Poradie: pole **Poradie** vpravo.
 
 ## 7a. Týždenný rozvrh tréningov
 
 V sekcii Tréningy je tlačidlo **Týždenný rozvrh tréningov**. Otvorí prehľad celého týždňa (bez mien trénerov), na mobile ako zoznam po dňoch, a dá sa aj vytlačiť.
 
-Upravíte ho v **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Týždenný rozvrh**:
+Časy sa berú z **Tréningových skupín** (pole Dni a časy), takže stačí upraviť ich tam. Pre skupiny bez vyplnených časov sa použije zápis v **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Týždenný rozvrh**:
 
 - **Podnadpis**: napr. „Týždeň 48 · 23. 11. – 29. 11. 2026“.
 - **Tréningy v týždni**: jeden tréning na riadok v tvare `deň | od-do | skupina | poznámka`. Príklad:
