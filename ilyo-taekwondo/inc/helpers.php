@@ -20,6 +20,13 @@ function ilyo_date( $ymd, $with_year = true ) {
 	return $with_year ? date_i18n( 'j. n. Y', $t ) : date_i18n( 'j. n.', $t );
 }
 
+/** Skratka mesiaca, napr. „Jan“. */
+function ilyo_mesiac_skratka( $ymd ) {
+	$m = array( 'Jan', 'Feb', 'Mar', 'Apr', 'Máj', 'Jún', 'Júl', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec' );
+	$t = strtotime( (string) $ymd );
+	return $t ? $m[ (int) date( 'n', $t ) - 1 ] : '';
+}
+
 function ilyo_day_name( $ymd ) {
 	$dni = array( 'nedeľa', 'pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota' );
 	$t = strtotime( $ymd );
