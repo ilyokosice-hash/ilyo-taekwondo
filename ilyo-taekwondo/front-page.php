@@ -70,31 +70,52 @@ $first = $next ? array_shift( $next ) : null;
 ?>
 <section id="turnaje" class="dark"><div class="glow"></div><div class="wrap">
 	<div class="sh"><div><span class="kick">Súťaže a akcie</span><h2>Kalendár</h2></div><a class="more" href="<?php echo esc_url( $kal ); ?>">Celý kalendár →</a></div>
-	<div class="tgrid">
-		<?php if ( $first ) : $fd = ilyo_meta( 'datum', $first->ID ); ?>
-		<div class="tile next"><span class="lbl">Najbližšia akcia</span><h3><?php echo esc_html( get_the_title( $first ) ); ?></h3><div><?php echo esc_html( ilyo_meta( 'miesto', $first->ID ) ); ?></div>
-			<div class="row">
-				<div><b><?php echo esc_html( ilyo_date( $fd ) ); ?></b><?php echo esc_html( ilyo_day_name( $fd ) ); ?></div>
+	<?php if ( $first ) :
+		$fd  = ilyo_meta( 'datum', $first->ID );
+		$fd2 = ilyo_meta( 'datum_do', $first->ID );
+		$fuz = ilyo_meta( 'uzavierka', $first->ID );
+		$fpu = ( $fd && ( ! $fuz || $fuz >= $today ) && function_exists( 'ilyo_pa_url' ) ) ? ilyo_pa_url( get_the_title( $first ), $fd ) : '';
+		$fim = has_post_thumbnail( $first ) ? wp_get_attachment_image_url( get_post_thumbnail_id( $first ), 'large' ) : '';
+		$fdt = ilyo_day_name( $fd ) . ' ' . ilyo_date( $fd ) . ( $fd2 && $fd2 !== $fd ? ' – ' . ilyo_date( $fd2 ) : '' );
+		?>
+	<div class="kfeat">
+		<a class="kimg<?php echo $fim ? '' : ' foto'; ?>" href="<?php echo esc_url( get_permalink( $first ) ); ?>">
+			<img src="<?php echo esc_url( $fim ? $fim : get_template_directory_uri() . '/assets/img/foto/sparing.webp' ); ?>" alt="" loading="lazy">
+			<span class="kbadge">Najbližšia akcia</span>
+		</a>
+		<div class="kinfo">
+			<div class="kdate"><div class="kcal"><i><?php echo esc_html( ilyo_mesiac_skratka( $fd ) ); ?></i><b><?php echo esc_html( $fd ? date( 'j', strtotime( $fd ) ) : '' ); ?></b></div>
+				<div><strong><?php echo esc_html( $fdt ); ?></strong><?php if ( ilyo_meta( 'cas', $first->ID ) ) : ?><small>začiatok o <?php echo esc_html( ilyo_meta( 'cas', $first->ID ) ); ?></small><?php endif; ?></div></div>
+			<h3><?php echo esc_html( get_the_title( $first ) ); ?></h3>
+			<?php if ( ilyo_meta( 'miesto', $first->ID ) ) : ?><div class="kplace"><?php echo esc_html( ilyo_meta( 'miesto', $first->ID ) ); ?></div><?php endif; ?>
+			<div class="kfacts">
+				<div class="hot"><b data-countdown="<?php echo esc_attr( $fd ); ?>">–</b>dní do štartu</div>
+				<?php if ( $fuz ) : ?><div><b><?php echo esc_html( ilyo_date( $fuz, false ) ); ?></b>uzávierka</div><?php endif; ?>
 				<?php if ( ilyo_meta( 'cas', $first->ID ) ) : ?><div><b><?php echo esc_html( ilyo_meta( 'cas', $first->ID ) ); ?></b>program</div><?php endif; ?>
-				<?php if ( ilyo_meta( 'uzavierka', $first->ID ) ) : ?><div><b><?php echo esc_html( ilyo_date( ilyo_meta( 'uzavierka', $first->ID ), false ) ); ?></b>uzávierka prihlášok</div><?php endif; ?>
-				<div><b data-countdown="<?php echo esc_attr( $fd ); ?>">–</b>dní do štartu</div>
 			</div>
-			<a class="btn" href="<?php echo esc_url( get_permalink( $first ) ); ?>">Detail akcie</a>
+			<div class="kacts">
+				<?php if ( $fpu ) : ?><a class="btn" href="<?php echo esc_url( $fpu ); ?>">Prihlásiť sa</a><?php endif; ?>
+				<a class="btn<?php echo $fpu ? ' o' : ' w'; ?>" href="<?php echo esc_url( get_permalink( $first ) ); ?>">Detail akcie</a>
+			</div>
 		</div>
-		<?php else : ?>
-		<div class="tile next"><span class="lbl">Najbližšia akcia</span><h3>Pripravujeme</h3><p style="opacity:.9">Termíny ďalších akcií čoskoro doplníme.</p></div>
-		<?php endif; ?>
-		<div class="side">
-			<div class="tile list"><h4>Ďalšie akcie</h4><ul>
-				<?php if ( $next ) : foreach ( $next as $t ) : ?>
-				<li><span><?php echo esc_html( ilyo_date( ilyo_meta( 'datum', $t->ID ) ) ); ?></span><a href="<?php echo esc_url( get_permalink( $t ) ); ?>"><?php echo esc_html( get_the_title( $t ) ); ?></a></li>
-				<?php endforeach; else : ?><li class="ph"><span>Zatiaľ žiadne ďalšie akcie.</span></li><?php endif; ?>
-			</ul></div>
-			<div class="tile list"><h4>Posledné akcie</h4><ul>
-				<?php if ( $past ) : foreach ( $past as $t ) : ?>
-				<li><a href="<?php echo esc_url( get_permalink( $t ) ); ?>"><?php echo esc_html( get_the_title( $t ) ); ?><br><span class="res"><?php echo esc_html( ilyo_date( ilyo_meta( 'datum', $t->ID ) ) ); ?></span></a><?php echo ilyo_medals( $t->ID ); // phpcs:ignore ?></li>
-				<?php endforeach; else : ?><li class="ph"><span>Tu sa zobrazia akcie, ktoré už prebehli.</span></li><?php endif; ?>
-			</ul></div>
+	</div>
+	<?php else : ?>
+	<div class="kfeat kempty"><div class="kinfo"><span class="kbadge">Najbližšia akcia</span><h3>Pripravujeme</h3><div class="kplace">Termíny ďalších akcií čoskoro doplníme.</div></div></div>
+	<?php endif; ?>
+	<div class="krow">
+		<div class="kups">
+			<?php foreach ( $next as $t ) : $td = ilyo_meta( 'datum', $t->ID ); $tim = has_post_thumbnail( $t ) ? wp_get_attachment_image_url( get_post_thumbnail_id( $t ), 'medium' ) : ''; ?>
+			<a class="kuc" href="<?php echo esc_url( get_permalink( $t ) ); ?>">
+				<?php if ( $tim ) : ?><img src="<?php echo esc_url( $tim ); ?>" alt="" loading="lazy"><?php else : ?><span class="kmini"><i><?php echo esc_html( ilyo_mesiac_skratka( $td ) ); ?></i><b><?php echo esc_html( $td ? date( 'j', strtotime( $td ) ) : '' ); ?></b></span><?php endif; ?>
+				<div><small><?php echo esc_html( ilyo_date( $td ) . ' · ' . ilyo_day_name( $td ) ); ?></small><b><?php echo esc_html( get_the_title( $t ) ); ?></b><?php if ( ilyo_meta( 'miesto', $t->ID ) ) : ?><span><?php echo esc_html( ilyo_meta( 'miesto', $t->ID ) ); ?></span><?php endif; ?></div>
+			</a>
+			<?php endforeach; ?>
+			<?php if ( count( $next ) < 2 ) : ?><div class="kuc empty">Ďalšie akcie čoskoro doplníme</div><?php endif; ?>
+		</div>
+		<div class="kpast"><h4>Posledné akcie</h4>
+			<?php if ( $past ) : foreach ( $past as $t ) : ?>
+			<a href="<?php echo esc_url( get_permalink( $t ) ); ?>"><span class="n"><?php echo esc_html( get_the_title( $t ) ); ?></span><?php echo ilyo_medals( $t->ID ); // phpcs:ignore ?><span class="d"><?php echo esc_html( ilyo_date( ilyo_meta( 'datum', $t->ID ), false ) ); ?></span></a>
+			<?php endforeach; else : ?><p>Tu sa zobrazia akcie, ktoré už prebehli.</p><?php endif; ?>
 		</div>
 	</div>
 </div></section>
