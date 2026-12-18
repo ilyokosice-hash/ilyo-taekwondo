@@ -88,8 +88,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .kacts{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
 .kacts .btn.o{color:#fff;border-color:rgba(255,255,255,.4)}
 .kacts .btn.w{background:#fff;color:#15171c}
-.krow{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}
-.kups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kups{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
 .kuc{display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:.2s}
 .kuc:hover{background:rgba(255,255,255,.09)}
 .kuc img{width:120px;height:76px;object-fit:cover;border-radius:12px;flex:none}
@@ -98,14 +97,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .kuc b{display:block;font-family:Oswald;text-transform:uppercase;font-size:19px;line-height:1.15;font-weight:600}
 .kuc span{font-size:13px;color:var(--muted)}
 .kuc.empty{justify-content:center;color:var(--muted);font-size:14px;border-style:dashed;min-height:100px}
-.kpast{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
-.kpast h4{font-family:Oswald;text-transform:uppercase;font-size:14px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
-.kpast a{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0}
-.kpast a .n{flex:1}.kpast a:hover .n{color:#ff5a61}
-.kpast a .d{color:var(--muted)}
-.kpast .med i{width:22px;height:22px;font-size:11px}
-.kpast p{font-size:14px;color:var(--muted)}
-@media(max-width:900px){.kfeat,.krow,.kups{grid-template-columns:1fr}.kimg{min-height:0;aspect-ratio:16/10}.kinfo{padding:24px}.kfacts b{font-size:20px}.kuc.empty{min-height:0;padding:18px}}
+@media(max-width:900px){.kfeat,.kups{grid-template-columns:1fr}.kimg{min-height:0;aspect-ratio:16/10}.kinfo{padding:24px}.kfacts b{font-size:20px}.kuc.empty{min-height:0;padding:18px}}
 .list{padding:22px}
 .list h4{font-family:Oswald;text-transform:uppercase;font-size:18px;margin-bottom:10px}
 .list li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
