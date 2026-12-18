@@ -54,6 +54,7 @@
 		var n = b.textContent.trim().toLowerCase(), hit = null;
 		LN.forEach(function (l) { var t = l[0].trim().toLowerCase(); if (!hit && (t === n)) hit = l; });
 		LN.forEach(function (l) { var t = l[0].trim().toLowerCase(); if (!hit && (t.indexOf(n) === 0 || n.indexOf(t) === 0)) hit = l; });
+		if (/zápas/.test(n)) LN.forEach(function (l) { if (!hit && /zápas/.test(l[0].toLowerCase())) hit = l; });
 		if (hit) { x.style.cursor = 'pointer'; x.title = hit[0]; x.addEventListener('click', function () { location.href = hit[1]; }); }
 	});
 	var last;
