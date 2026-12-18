@@ -333,3 +333,27 @@ footer ul{list-style:none;display:grid;gap:6px}footer a:hover{color:#fff}
 .lb .x{top:16px;right:16px}.lb .pv{left:14px;top:50%;margin-top:-24px}.lb .nx{right:14px;top:50%;margin-top:-24px}
 @media(max-width:700px){.lb{padding:64px 10px 24px}.lb .pv,.lb .nx{top:auto;bottom:16px;margin:0}.lb img{max-height:calc(100vh - 190px)}}
 body.lb-open{overflow:hidden}
+/* ===== Stránka tréningovej kategórie (od v1.12) ===== */
+.kat-page{padding-bottom:60px}
+.kat-page .content{margin-top:40px}
+.kq,.kq:hover{padding:34px;border:0;color:#fff;border-top:8px solid var(--bc);background:#111827 radial-gradient(circle at 100% 0,color-mix(in srgb,var(--bc) 32%,transparent),transparent 60%);transform:none;box-shadow:none}
+.kq .age{font-family:Oswald;font-size:clamp(54px,6vw,76px);line-height:1}
+.kq .age small{font-family:Inter,sans-serif;font-weight:600;font-size:17px;color:var(--kb);letter-spacing:.02em}
+.kq .lead{font-size:17px;opacity:.92;margin:12px 0 22px}
+.kq h4{font-family:Oswald;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--kb);margin-bottom:6px}
+.kq .kt{list-style:none;margin:0 0 18px;padding:0}
+.kq .kt li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}
+.kq .kt li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.kq .kt b{font-weight:700;font-size:15px;color:var(--kb)}
+.kq .kt span{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.kq .where{font-size:14px;opacity:.75;margin-bottom:20px}
+.kq .actions{display:flex;flex-wrap:wrap;gap:10px}
+.kq .btn.o{color:#fff;border-color:rgba(255,255,255,.4)}
+.kat .photo{aspect-ratio:auto;min-height:340px}
+.kat-ine{margin-top:50px}
+.kat-ine h4{font-family:Oswald;text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:var(--muted);margin-bottom:12px}
+.kat-ine>div{display:flex;flex-wrap:wrap;gap:10px}
+.kat-ine a{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:12px;background:var(--tile);border:1px solid var(--line);border-left:5px solid var(--bc,var(--red));transition:.2s}
+.kat-ine a:hover{transform:translateY(-3px);box-shadow:0 10px 24px -16px rgba(15,20,40,.4)}
+.kat-ine b{font-family:Oswald;text-transform:uppercase;font-size:16px}.kat-ine span{font-size:13px;color:var(--muted)}
+@media(max-width:800px){.kq{padding:26px}.kat .photo{min-height:240px;order:-1}}

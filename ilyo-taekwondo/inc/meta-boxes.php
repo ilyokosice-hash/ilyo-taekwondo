@@ -43,7 +43,7 @@ function ilyo_fields() {
 				'opasok' => array( 'label' => 'Farebný prúžok (farba opasku)', 'type' => 'select', 'options' => ilyo_belt_colors() ),
 				'styl'   => array( 'label' => 'Zvýraznenie dlaždice', 'type' => 'select', 'options' => array( '' => 'Biela (bežná)', 'r' => 'Červená', 'b' => 'Modrá' ) ),
 			),
-			'note'   => 'Poradie dlaždíc nastavíte v poli „Poradie“ vpravo (menšie číslo = skôr).',
+			'note'   => 'Každá skupina má vlastnú stránku, ktorá sa otvorí kliknutím na jej kartu v Tréningoch. Dlhší text, fotky či videá pre túto stránku napíšte do editora vyššie, hlavnú fotku nastavte cez „Obrázok príspevku“ vpravo (bez nej sa použije klubová fotka). Poradie dlaždíc nastavíte v poli „Poradie“ vpravo (menšie číslo = skôr).',
 		),
 	);
 }

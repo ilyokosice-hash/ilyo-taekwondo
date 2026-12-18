@@ -113,14 +113,14 @@ $skupiny = get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'ord
 		<div class="sh"><div><span class="kick">Kategórie a rozvrh</span><h2><?php echo esc_html( ilyo_mod( 'tr_title' ) ); ?></h2></div><p><?php echo esc_html( ilyo_mod( 'tr_text' ) ); ?></p></div>
 		<?php $rz = ilyo_rozvrh_rows(); if ( $rz ) : ?>
 		<div class="rz-cta"><button type="button" class="rz-btn" data-rozvrh>Týždenný rozvrh tréningov</button><span>Presné časy všetkých skupín na tento týždeň</span></div>
-		<script type="application/json" id="ilyo-rozvrh-data"><?php echo wp_json_encode( array( 'title' => ilyo_mod( 'rozvrh_title' ), 'note' => ilyo_mod( 'rozvrh_note' ), 'rows' => $rz, 'para' => function_exists( 'ilyo_para_url' ) ? ilyo_para_url() : '' ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); ?></script>
+		<script type="application/json" id="ilyo-rozvrh-data"><?php echo wp_json_encode( array( 'title' => ilyo_mod( 'rozvrh_title' ), 'note' => ilyo_mod( 'rozvrh_note' ), 'rows' => $rz, 'para' => function_exists( 'ilyo_para_url' ) ? ilyo_para_url() : '', 'links' => array_map( function ( $x ) { return array( get_the_title( $x ), ilyo_skupina_url( $x ) ); }, $skupiny ) ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); ?></script>
 		<?php endif; ?>
 		<div class="grid">
 			<?php foreach ( $skupiny as $s ) :
 				$vek = ilyo_meta( 'vek', $s->ID ); $st = ilyo_meta( 'styl', $s->ID ); $bc = ilyo_meta( 'opasok', $s->ID );
 				$num = preg_match( '/^\d+(\s*[–-]\s*\d+|\s*\+)$/u', $vek ); ?>
 			<?php $cc = ilyo_cat_colors( get_the_title( $s ) ); if ( $cc ) { $st = ''; $sty = '--bc:' . $cc[0] . ';--kb:' . $cc[1]; } else { $sty = $bc ? '--bc:' . $bc : ''; } ?>
-			<a class="k <?php echo esc_attr( $st ); ?>" href="<?php echo esc_url( ( function_exists( 'ilyo_para_url' ) && ilyo_para_url() && preg_match( '/para/i', get_the_title( $s ) ) ) ? ilyo_para_url() : '#kontakt' ); ?>"<?php echo $sty ? ' style="' . esc_attr( $sty ) . '"' : ''; ?>>
+			<a class="k <?php echo esc_attr( $st ); ?>" href="<?php echo esc_url( ilyo_skupina_url( $s ) ); ?>"<?php echo $sty ? ' style="' . esc_attr( $sty ) . '"' : ''; ?>>
 				<div class="age"><?php echo esc_html( $vek ); ?><?php echo $num ? '<small> rokov</small>' : ''; ?></div>
 				<div><b><?php echo esc_html( get_the_title( $s ) ); ?></b><?php echo ilyo_casy_html( ilyo_meta( 'casy', $s->ID ) ); // phpcs:ignore ?><em><?php echo esc_html( ilyo_meta( 'popis', $s->ID ) ); ?></em></div>
 			</a>

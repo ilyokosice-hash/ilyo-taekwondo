@@ -163,3 +163,12 @@ Odkaz **Výsledky** sa do hlavného menu pridá sám hneď za Kalendár, keď je
 ## Para taekwondo (od verzie 1.9)
 
 Blok Para taekwondo už nie je na úvodnej stránke. Má vlastnú stránku **Para taekwondo** (`/para-taekwondo/`), ktorá sa vytvorí sama. Otvorí sa kliknutím na kartu Para v Tréningoch alebo na tréning Para v týždennom rozvrhu. Citát, text a fotku upravíš vo **Vzhľad › Prispôsobiť › Para taekwondo**, ďalší text, fotky či videá priamo v **Stránky › Para taekwondo**. Do hlavného menu sa nepridáva, ak ju tam chceš, pridaj ju vo **Vzhľad › Menu**.
+
+## Stránky tréningových kategórií (od verzie 1.12)
+
+Každá tréningová skupina má vlastnú stránku (napr. `/trening/kadeti/`). Otvorí sa kliknutím na kartu kategórie v sekcii Tréningy na úvode alebo na tréning v týždennom rozvrhu. Na stránke je vek, krátky popis, dni a časy, adresa, tlačidlo na prihlásenie (telefón trénera), fotka a odkazy na ďalšie kategórie.
+
+- Údaje (vek, časy, popis) sa berú z **Tréningové skupiny › názov skupiny**, takže sa netreba o nič starať.
+- Dlhší text, fotky či videá pre stránku napíš do editora v tej istej skupine.
+- Vlastnú fotku nastav cez **Obrázok príspevku** vpravo. Bez nej sa použije klubová fotka.
+- Karta Para naďalej otvára samostatnú stránku **Para taekwondo**.
