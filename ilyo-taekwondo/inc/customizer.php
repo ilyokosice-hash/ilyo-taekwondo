@@ -37,6 +37,9 @@ function ilyo_defaults() {
 		'rozvrh'       => "Po | 13:30-14:20 | Para TKD\nPo | 15:30-16:30 | Kadeti\nPo | 16:35-17:25 | Prípravka 2\nPo | 17:30-18:30 | Juniori/Seniori TKD\nPo | 17:30-18:30 | Jun / Sen – zápas | individuálny tréning\nUt | 16:35-17:25 | Prípravka 1\nUt | 17:30-18:30 | Žiaci\nUt | 18:35-19:35 | Juniori/Seniori TKD\nUt | 18:35-19:35 | Jun / Sen – zápas\nSt | 15:30-16:30 | Kadeti\nSt | 16:35-17:25 | Prípravka 2\nSt | 17:30-18:30 | Juniori/Seniori TKD\nSt | 17:30-18:45 | Jun / Sen – zápas\nSt | 18:45-19:45 | Seniori & Fitness\nŠt | 15:20-16:10 | Para TKD\nŠt | 16:35-17:25 | Prípravka 1\nŠt | 17:30-18:30 | Žiaci\nŠt | 18:35-19:35 | Juniori/Seniori TKD\nŠt | 18:35-19:35 | Jun / Sen – zápas\nPi | 15:30-16:30 | Kadeti\nPi | 16:35-17:35 | Žiaci\nPi | 17:40-19:00 | Jun / Sen – zápas",
 		'para_img'   => get_template_directory_uri() . '/assets/img/foto/para.webp',
 		'gal_url'    => '',
+		'kt_kick'    => 'Telocvičňa',
+		'kt_title'   => 'Kde trénujeme',
+		'kt_text'    => 'Vlastná telocvičňa s tatami na Popradskej 1 v Košiciach. Pozrite sa, kde budete vy alebo vaše dieťa trénovať.',
 		'phone'      => '+421 902 901 640',
 		'email'      => 'ilyo.kosice@gmail.com',
 		'gym'        => 'Popradská 1, Košice (oproti Orlenu)',
@@ -51,6 +54,20 @@ function ilyo_defaults() {
 		'url_novinky' => '',
 		'url_kalendar' => '',
 	) + ilyo_poplatky_defaults();
+}
+
+/** Polia sekcie Kde trénujeme: nadpisy a 6 fotiek s popisom. */
+function ilyo_kt_fields() {
+	$f = array(
+		'kt_kick'  => array( 'Malý nadpis', 'text' ),
+		'kt_title' => array( 'Nadpis', 'text' ),
+		'kt_text'  => array( 'Text pod nadpisom', 'textarea', 'Sekcia sa na webe ukáže, keď nahráte aspoň jednu fotku. Najlepšie vyzerá 3 alebo 6 fotiek, prvá je najväčšia.' ),
+	);
+	for ( $i = 1; $i <= 6; $i++ ) {
+		$f[ "kt{$i}_img" ] = array( "Fotka {$i}", 'image', 1 === $i ? 'Fotky na šírku, aspoň 1200 px. Napr. celá telocvičňa, tatami, šatne, vybavenie, vchod.' : '' );
+		$f[ "kt{$i}_t" ]   = array( "Fotka {$i} – popis", 'text', 1 === $i ? 'Krátky popis, napr. „Tatami 200 m²“. Môže ostať prázdny.' : '' );
+	}
+	return $f;
 }
 
 add_action( 'customize_register', function ( $wp ) {
@@ -99,6 +116,7 @@ add_action( 'customize_register', function ( $wp ) {
 			'step2_t' => array( 'Krok 2 – nadpis', 'text' ), 'step2_p' => array( 'Krok 2 – text', 'textarea' ),
 			'step3_t' => array( 'Krok 3 – nadpis', 'text' ), 'step3_p' => array( 'Krok 3 – text', 'textarea' ),
 		) ),
+		'ilyo_kt' => array( 'Kde trénujeme (fotky telocvične)', ilyo_kt_fields() ),
 		'ilyo_para' => array( 'Para taekwondo', array(
 			'para_kick'  => array( 'Malý nadpis', 'text' ),
 			'para_quote' => array( 'Citát', 'text' ),

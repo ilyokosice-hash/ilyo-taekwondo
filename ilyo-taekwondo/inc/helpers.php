@@ -161,3 +161,26 @@ function ilyo_medals( $post_id ) {
 	if ( ! $g && ! $s && ! $b ) { return ''; }
 	return '<div class="med" title="zlato / striebro / bronz"><i class="g">' . $g . '</i><i class="s">' . $s . '</i><i class="bz">' . $b . '</i></div>';
 }
+
+/**
+ * Fotky telocvične zo sekcie Kde trénujeme (len vyplnené).
+ *
+ * @return array Zoznam [ 'full' => url, 'src' => url, 'srcset' => string, 'alt' => text ].
+ */
+function ilyo_kt_photos() {
+	$out = array();
+	for ( $i = 1; $i <= 6; $i++ ) {
+		$url = ilyo_mod( "kt{$i}_img" );
+		if ( ! $url ) { continue; }
+		$cap = trim( (string) ilyo_mod( "kt{$i}_t" ) );
+		$id  = attachment_url_to_postid( $url );
+		$out[] = array(
+			'full'   => $id ? wp_get_attachment_image_url( $id, 'large' ) : $url,
+			'src'    => $id ? wp_get_attachment_image_url( $id, 'ilyo-card' ) : $url,
+			'srcset' => $id ? (string) wp_get_attachment_image_srcset( $id, 'large' ) : '',
+			'cap'    => $cap,
+			'alt'    => $cap ? $cap : 'Telocvičňa klubu, fotka ' . $i,
+		);
+	}
+	return $out;
+}
