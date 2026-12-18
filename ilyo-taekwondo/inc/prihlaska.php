@@ -186,6 +186,50 @@ add_action( 'restrict_manage_posts', function ( $pt ) {
 	if ( 'prihlaska' !== $pt ) { return; }
 	echo '<a class="button" style="margin-left:6px" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=ilyo_prih_csv' ), 'ilyo_prih_csv' ) ) . '">Stiahnuť všetky (Excel / CSV)</a>';
 } );
+
+/**
+ * Kopírovať pre evidenciu: skopíruje prihlášky ako text, ktorý sa vloží v klubovej evidencii
+ * (Športovci › Prihlášky z webu). Evidencia sama spozná, kto v nej už je.
+ */
+function ilyo_prih_export_text() {
+	$posts = get_posts( array( 'post_type' => 'prihlaska', 'numberposts' => 300, 'post_status' => 'publish', 'orderby' => 'date', 'order' => 'DESC' ) );
+	$out   = array();
+	foreach ( $posts as $p ) {
+		$out[] = array(
+			'id'        => 'web' . $p->ID,
+			'prijata'   => get_the_date( 'Y-m-d', $p ),
+			'meno'      => (string) ilyo_meta( 'meno', $p->ID ),
+			'narodenie' => (string) ilyo_meta( 'narodenie', $p->ID ),
+			'kategoria' => (string) ilyo_meta( 'kategoria', $p->ID ),
+			'email'     => (string) ilyo_meta( 'email', $p->ID ),
+			'telefon'   => (string) ilyo_meta( 'telefon', $p->ID ),
+			'zz_email'  => (string) ilyo_meta( 'zz_email', $p->ID ),
+			'poznamka'  => (string) ilyo_meta( 'poznamka', $p->ID ),
+		);
+	}
+	return 'ILYO-PRIHLASKY ' . wp_json_encode( array( 'v' => 1, 'prihlasky' => $out ), JSON_UNESCAPED_UNICODE );
+}
+add_action( 'restrict_manage_posts', function ( $pt ) {
+	if ( 'prihlaska' !== $pt || ! current_user_can( 'edit_pages' ) ) { return; }
+	echo '<button type="button" class="button button-primary" id="ilyo-prih-copy" style="margin-left:6px" title="Skopíruje prihlášky na vloženie do klubovej evidencie">Kopírovať pre evidenciu</button>';
+	echo '<textarea id="ilyo-prih-data" readonly hidden style="position:absolute;left:-9999px">' . esc_textarea( ilyo_prih_export_text() ) . '</textarea>';
+}, 11 );
+add_action( 'admin_footer-edit.php', function () {
+	if ( 'prihlaska' !== get_current_screen()->post_type ) { return; }
+	?>
+	<script>
+	(function () {
+		var b = document.getElementById('ilyo-prih-copy'), t = document.getElementById('ilyo-prih-data');
+		if (!b || !t) { return; }
+		function ok() { b.textContent = 'Skopírované ✓ – v evidencii otvor Športovci › Prihlášky z webu a vlož'; setTimeout(function () { b.textContent = 'Kopírovať pre evidenciu'; }, 6000); }
+		function zalozne() { t.hidden = false; t.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} t.hidden = true; if (r) { ok(); } else { window.prompt('Skopírujte tento text (Ctrl+C / Cmd+C):', t.value); } }
+		b.addEventListener('click', function () {
+			if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t.value).then(ok, zalozne); } else { zalozne(); }
+		});
+	})();
+	</script>
+	<?php
+} );
 add_action( 'admin_post_ilyo_prih_csv', function () {
 	if ( ! current_user_can( 'edit_pages' ) ) { wp_die( 'Nemáte oprávnenie.' ); }
 	check_admin_referer( 'ilyo_prih_csv' );
