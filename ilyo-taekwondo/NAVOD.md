@@ -179,6 +179,7 @@ Každá tréningová skupina má vlastnú stránku (napr. `/trening/kadeti/`). O
 - Ak má člen menej ako 18 rokov (podľa dátumu narodenia), formulár si vypýta **e-mail zákonného zástupcu** (povinný) a e-mail člena je nepovinný.
 - Odkaz na prihlášku je na stránke každej kategórie (tlačidlo **Prihlásiť sa** – kategória sa vo formulári vyberie sama), na stránke Para taekwondo a v sekcii **Ako začať** na úvode.
 - Každá prihláška príde e-mailom na adresu klubu a uloží sa v administrácii v menu **Prihlášky**. Tam je aj tlačidlo **Stiahnuť všetky (Excel / CSV)**. Prihlásený (aj zákonný zástupca) dostane potvrdenie e-mailom.
+- **Do klubovej evidencie** (od verzie 1.13.1): v menu Prihlášky klikni **Kopírovať pre evidenciu**. V evidencii otvor **Športovci → Prihlášky z webu**, vlož text a daj **Načítať**. Evidencia ukáže nových ľudí s navrhnutou kategóriou (kto už v nej je, je odškrtnutý). Skontroluj a klikni **Pridať do evidencie**.
 - Texty a adresu, kam chodia prihlášky, zmeníte vo **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Prihláška nových členov**.
 - Ak e-maily z webu nechodia (alebo padajú do spamu), nainštalujte plugin **WP Mail SMTP** a nastavte ho na e-mailovú schránku klubu. Prihlášky sú vždy uložené aj v menu Prihlášky.
 - Odporúčame mať vyplnenú stránku **Ochrana osobných údajov** (Nastavenia → Súkromie). Odkaz na ňu sa pri súhlase zobrazí automaticky.
