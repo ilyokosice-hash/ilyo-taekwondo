@@ -105,7 +105,7 @@ Všetky sumy a texty upravíte v **Vzhľad → Prispôsobiť → ILYO – obsah 
 
 ## 9. Menu
 
-**Vzhľad → Menu**. Téma má tri miesta: **Hlavné menu** (hore), **Päta – Pre členov** a **Päta – Klub**. Kým menu nevytvoríte, zobrazuje sa predvolené menu odkazujúce na sekcie úvodu.
+**Vzhľad → Menu**. Téma má tri miesta: **Hlavné menu** (hore), **Päta – Pre členov** a **Päta – Klub**. Kým menu nevytvoríte, zobrazuje sa predvolené menu (v päte: Kalendár akcií, Výsledky, Oznamy, Poplatky, Prihláška; O klube, Tréningy, Tréneri, Para taekwondo, Kontakt). Stĺpec Povinné zverejňovanie v päte sa plní sám podľa kategórií dokumentov.
 
 ## 10. Galéria
 
@@ -190,3 +190,17 @@ Každá tréningová skupina má vlastnú stránku (napr. `/trening/kadeti/`). O
 - Formulár sa otvára vždy pre jednu konkrétnu akciu (z kalendára alebo zo stránky akcie). Prihlásiť sa dá len na nadchádzajúce akcie; akcie z menu Kalendár sa po uzávierke prihlášok zatvoria.
 - V kalendári je pri každej nadchádzajúcej akcii odkaz **Prihlásiť sa →** a na stránke akcie tlačidlo **Prihlásiť sa na akciu**. Akcia sa vo formulári vyberie sama.
 - Prihlášky nájdete v administrácii v **Prihlášky → Na akcie**. Tam ich môžete filtrovať podľa akcie a stiahnuť do Excelu. Každá prihláška príde aj e-mailom (na rovnakú adresu ako prihlášky nových členov) a športovec dostane potvrdenie.
+
+## Povinné zverejňovanie (od verzie 1.16)
+
+Stránka **/povinne-zverejnovanie/** sa vytvorí sama a odkaz na ňu je v päte webu (stĺpec aj spodný riadok).
+
+**Pridanie dokumentu:** v ľavom menu administrácie **Povinné zverejňovanie → Pridať dokument**.
+1. Do **Názvu** napíšte, čo dokument je, napr. „Výročná správa 2025“.
+2. Kliknite **Nahrať / vybrať súbor** a nahrajte PDF (alebo Word, Excel). Ak je dokument zverejnený inde, stačí vložiť odkaz.
+3. Skontrolujte **Dátum zverejnenia** (podľa neho sa dokumenty radia, najnovšie hore) a prípadne doplňte krátku poznámku.
+4. Vpravo zaškrtnite **kategóriu** a kliknite **Publikovať**.
+
+**Kategórie** (Povinné zverejňovanie → Kategórie) sú pripravené: Stanovy a základné dokumenty, Výročné správy a účtovné závierky, Zápisnice z valného zhromaždenia, Verejné prostriedky – dotácie a granty, Zmluvy, objednávky a faktúry, Ostatné dokumenty. Môžete ich premenovať, zmazať aj pridať nové. Pole **Poradie** určuje, v akom poradí sa zobrazia (menšie číslo = vyššie). Na stránke a v päte sa ukážu len kategórie, v ktorých je aspoň jeden dokument.
+
+Úvodný text stránky zmeníte v **Stránky → Povinné zverejňovanie** (čo napíšete do editora, zobrazí sa pod nadpisom namiesto predvoleného textu).
