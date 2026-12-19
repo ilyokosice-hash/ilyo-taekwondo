@@ -90,6 +90,26 @@ a.tk:hover .go{border-color:var(--red);color:var(--red)}
 .tk.top h3{font-size:clamp(28px,3.2vw,40px)}
 .tk.top h3 a:hover{color:var(--red)}
 @media(max-width:900px){.tk{grid-template-columns:96px 1fr}.tk .stub b{font-size:40px}.tk .stub em{font-size:12px}.tk .tbody{padding:16px}.tk h3{font-size:20px}.tk.top h3{font-size:24px}.tk .act{grid-column:1/-1;padding:14px 16px 16px;border-top:2px dashed #cfd4dd}.tk.top .stub{border-radius:18px 0 0 0}a.tk .act{display:none}.tk .stub:before,.tk .stub:after{display:none}.tk .meta{gap:16px}.tk .meta b{font-size:18px}}
+/* kalendár na úvode: najbližšia akcia veľká na celú šírku, ďalšie dve menšie vedľa seba */
+.tix{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tk.top{grid-column:1/-1;grid-template-columns:160px 1fr minmax(0,40%);min-height:340px}
+.tk.top .stub b{font-size:84px}
+.tk.top .stub small,.tk.top .stub em{font-size:17px}
+.tk.top .tbody{padding:34px 36px}
+.tk.top .tbody small{font-size:13px}
+.tk.top h3{font-size:clamp(32px,3.6vw,48px);margin:8px 0 6px}
+.tk.top .m{font-size:16px}
+.tk.top .meta{gap:36px;margin-top:20px;font-size:14px}
+.tk.top .meta b{font-size:30px}
+.tk.top .act{padding:0;margin-top:24px;flex-wrap:wrap;border:0}
+.tk.top .timg{position:relative;display:block;background:#121729;border-radius:0 18px 18px 0;overflow:hidden}
+.tk.top .timg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tk:not(.top){grid-template-columns:110px 1fr auto}
+.tk:not(.top) .stub b{font-size:44px}
+.tk:not(.top) h3{font-size:22px}
+.tk:not(.top) .act{padding:16px 20px}
+.tix>.tk:nth-child(2):last-child{grid-column:1/-1}
+@media(max-width:900px){.tix{grid-template-columns:1fr}.tk.top{grid-template-columns:80px 1fr;min-height:0}.tk.top .tbody{padding:18px 16px}.tk.top .meta{gap:14px;flex-wrap:nowrap}.tk.top .act{gap:8px}.tk.top .act .btn{padding:11px 14px;font-size:14px}.tk.top .stub b{font-size:44px}.tk.top .stub small,.tk.top .stub em{font-size:12px}.tk.top h3{font-size:28px}.tk.top .meta{gap:18px}.tk.top .meta b{font-size:22px}.tk.top .act{margin-top:18px}.tk.top .timg{grid-column:1/-1;grid-row:1;aspect-ratio:16/10;border-radius:18px 18px 0 0}.tk.top .stub{border-radius:18px 0 0 18px}.tk.top:has(.timg) .stub{border-radius:0 0 0 18px}.tk:not(.top){grid-template-columns:96px 1fr}.tk:not(.top) .stub b{font-size:40px}.tk:not(.top) h3{font-size:20px}}
 .list{padding:22px}
 .list h4{font-family:Oswald;text-transform:uppercase;font-size:18px;margin-bottom:10px}
 .list li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
