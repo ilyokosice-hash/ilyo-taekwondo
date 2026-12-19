@@ -74,6 +74,7 @@ add_action( 'after_switch_theme', function () {
 		array( 'Lucia Gečanová', '1. Dan', '1. kv. stupeň Taekwondo WT', '' ),
 		array( 'Elisabeth Šuk', '1. Dan', '1. kv. stupeň Taekwondo WT', '' ),
 		array( 'Aurel Špak', '1. Dan', 'Licencia coach SATKD', '' ),
+		array( 'Jaroslav Liško', '', '', '' ),
 	);
 	if ( ! get_posts( array( 'post_type' => 'trener', 'numberposts' => 1, 'post_status' => 'any' ) ) ) {
 		foreach ( $treneri as $i => $t ) {

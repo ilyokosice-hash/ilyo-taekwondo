@@ -19,6 +19,7 @@ function ilyo_treneri_fotky() {
 		'kopcik'    => 'Kopčík',
 		'pernischova' => 'Pernischov',
 		'spak'      => 'Špak',
+		'lisko'     => 'Liško',
 	);
 }
 
@@ -37,6 +38,25 @@ function ilyo_treneri_je_nasa( $att, $subor ) {
 	$f = get_attached_file( $att );
 	return $f && 0 === strpos( basename( $f ), 'trener-' . $subor );
 }
+
+/*
+ * Jednorazovo (1.31.3): pridá trénera Jaroslava Liška, ak ešte nie je v zozname.
+ * Stupeň a kvalifikáciu doplňte v Tréneri → Jaroslav Liško.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_trener_lisko' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	update_option( 'ilyo_trener_lisko', 1 );
+	$tt = get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any' ) );
+	$max = 0;
+	foreach ( $tt as $t ) {
+		if ( false !== mb_stripos( $t->post_title, 'Liško' ) ) { return; }
+		$max = max( $max, (int) $t->menu_order );
+	}
+	wp_insert_post( array(
+		'post_type' => 'trener', 'post_status' => 'publish', 'post_title' => 'Jaroslav Liško', 'menu_order' => $max + 1,
+		'meta_input' => array( 'ilyo_dan' => '', 'ilyo_kvalifikacia' => '', 'ilyo_hlavny' => '' ),
+	) );
+}, 5 );
 
 /*
  * Pri otvorení administrácie nastaví trénerom pribalené fotky.
