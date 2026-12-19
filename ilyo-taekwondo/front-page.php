@@ -168,8 +168,8 @@ if ( $coaches ) : ?>
 		<div class="coaches">
 			<?php foreach ( $coaches as $c ) : $head = ilyo_meta( 'hlavny', $c->ID ); ?>
 			<div class="coach<?php echo $head ? ' head' : ''; ?>">
-				<div class="av"><?php echo has_post_thumbnail( $c ) ? get_the_post_thumbnail( $c, 'ilyo-avatar', array( 'alt' => '' ) ) : esc_html( ilyo_initials( get_the_title( $c ) ) ); // phpcs:ignore ?></div>
-				<div><b><?php echo esc_html( get_the_title( $c ) ); ?></b><?php if ( ilyo_meta( 'dan', $c->ID ) ) : ?><span class="dan"><?php echo esc_html( ilyo_meta( 'dan', $c->ID ) ); ?></span><?php endif; ?><small><?php echo esc_html( ilyo_meta( 'kvalifikacia', $c->ID ) ); ?></small></div>
+				<div class="av"><?php echo has_post_thumbnail( $c ) ? get_the_post_thumbnail( $c, 'large', array( 'alt' => esc_attr( get_the_title( $c ) ), 'loading' => 'lazy', 'sizes' => '(max-width: 900px) 50vw, 300px' ) ) : esc_html( ilyo_initials( get_the_title( $c ) ) ); // phpcs:ignore ?></div>
+				<div class="tx"><b><?php echo esc_html( get_the_title( $c ) ); ?></b><?php if ( ilyo_meta( 'dan', $c->ID ) ) : ?><span class="dan"><?php echo esc_html( ilyo_meta( 'dan', $c->ID ) ); ?></span><?php endif; ?><small><?php echo esc_html( ilyo_meta( 'kvalifikacia', $c->ID ) ); ?></small></div>
 			</div>
 			<?php endforeach; ?>
 		</div>

@@ -121,17 +121,17 @@ a.tk:hover .go{border-color:var(--red);color:var(--red)}
 .pq small{display:block;margin:12px 0 18px;opacity:.8}.pq p{opacity:.9;font-size:15px}
 .para .photo{aspect-ratio:auto;min-height:280px}
 @media(max-width:800px){.para{grid-template-columns:1fr}}
-/* coaches */
-.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.coach{display:flex;gap:14px;align-items:center;padding:18px;background:var(--tile);border:1px solid var(--line);border-radius:18px}
-.coach .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:Oswald;font-size:18px;background:#eef1f6;border:2px solid var(--blue)}
-.coach b{font-family:Oswald;text-transform:uppercase;font-size:17px;display:block;line-height:1.15}
-.coach .dan{display:inline-block;margin:4px 0 2px;font-size:11px;font-weight:600;background:#15171c;color:#fff;padding:1px 8px;border-radius:99px}
-.coach small{display:block;font-size:12px;color:var(--muted)}
-.coach.head{grid-column:span 2;background:linear-gradient(135deg,#fde8e9,#fff);border-color:rgba(224,18,27,.45)}
-.coach.head .av{width:72px;height:72px;border-color:var(--red);font-size:24px}.coach.head b{font-size:24px}.coach.head .dan{background:var(--red);color:#fff}
-@media(max-width:900px){.coaches{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.coaches{grid-template-columns:1fr}.coach.head{grid-column:span 1}}
+/* coaches – karty s fotkou hore (1.26) */
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.coach{background:var(--tile);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.coach .av{aspect-ratio:1;overflow:hidden;display:grid;place-items:center;background:linear-gradient(180deg,#1c2a4d,#0e1424);font-family:Oswald;font-size:46px;color:rgba(255,255,255,.85)}
+.coach .av img{width:100%;height:100%;object-fit:cover;display:block}
+.coach .tx{padding:14px 16px 18px}
+.coach b{font-family:Oswald;text-transform:uppercase;font-size:19px;display:block;line-height:1.15}
+.coach .dan{display:inline-block;margin:6px 0 3px;font-size:11px;font-weight:600;background:#15171c;color:#fff;padding:1px 8px;border-radius:99px}
+.coach small{display:block;font-size:12.5px;color:var(--muted)}
+.coach.head{border-color:rgba(224,18,27,.5);box-shadow:0 0 0 2px rgba(224,18,27,.25)}.coach.head .dan{background:var(--red);color:#fff}
+@media(max-width:900px){.coaches{grid-template-columns:1fr 1fr;gap:12px}.coach b{font-size:16px}.coach .tx{padding:12px 12px 14px}.coach .av{font-size:36px}}
 /* gallery */
 .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:160px 160px;gap:12px}
 .gal div{border-radius:16px;background:linear-gradient(135deg,var(--ph1),var(--ph2));border:1px solid var(--line)}
@@ -227,7 +227,7 @@ footer .fmore{color:#ff5a61;font-weight:600}footer .fmore:hover{color:#fff}
 .gal a{display:block;position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--ph1),var(--ph2));border:1px solid var(--line)}
 .gal a:first-child{grid-row:span 2}
 @media(max-width:700px){.gal a:first-child{grid-column:span 2;grid-row:auto}}
-.coach .av{overflow:hidden}.coach .av img{width:100%;height:100%;object-fit:cover}
+
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:18px}
 .map.has-map:before{display:none}
 .menu li{list-style:none}

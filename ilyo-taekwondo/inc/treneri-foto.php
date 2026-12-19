@@ -13,6 +13,7 @@ function ilyo_treneri_fotky() {
 		'izarik'    => 'Ižarik',
 		'elisabeth' => 'Elisabeth',
 		'lucia'     => 'Lucia',
+		'frgolec'   => 'Frgolec',
 	);
 }
 
