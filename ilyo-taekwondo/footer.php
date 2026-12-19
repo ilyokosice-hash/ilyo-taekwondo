@@ -5,7 +5,7 @@
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flogo"><img src="<?php echo esc_url( ILYO_URI . '/assets/img/logo-white.png' ); ?>" alt="ILYO Taekwondo" width="120" height="62"></a>
 		<div>
 			<?php $fn = explode( '|', ilyo_mod( 'foot_name' ) ); ?>
-			<div class="fname"><?php echo implode( '<br>', array_map( 'ilyo_accent', $fn ) ); // phpcs:ignore ?></div>
+			<div class="fname"><?php echo implode( '<br class="fbr"> ', array_map( 'ilyo_accent', array_map( 'trim', $fn ) ) ); // phpcs:ignore ?></div>
 			<?php if ( ilyo_mod( 'foot_about' ) ) : ?><p class="fabout"><?php echo esc_html( ilyo_mod( 'foot_about' ) ); ?></p><?php endif; ?>
 		</div>
 	</div>
