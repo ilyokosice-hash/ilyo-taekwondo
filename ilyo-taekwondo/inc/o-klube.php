@@ -55,7 +55,7 @@ function ilyo_oklube_obsah() {
 			array( '2018', 'začiatok tréningov para taekwonda pre športovcov s hendikepom' ),
 		) )
 		. $h( 'Hlavný tréner' )
-		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho pretekári 3 medaily a sám vyhral. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.' )
+		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. Danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho zverenci tri medaily a on sám zvíťazil vo svojej kategórii. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.' )
 		. $li( array(
 			array( '1991', 'začiatok trénovania taekwonda' ),
 			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
@@ -64,12 +64,12 @@ function ilyo_oklube_obsah() {
 			array( '2000 – 2008', 'tréner reprezentácie SR' ),
 			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
 			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
-			array( '2010', '5. dan taekwondo WT' ),
-			array( '2018', '6. dan taekwondo WT' ),
+			array( '2010', '5. Dan taekwondo WT' ),
+			array( '2018', '6. Dan taekwondo WT' ),
 			array( '2023', 'World Para Taekwondo Coach Course' ),
 			array( '2026', 'WT Kyorugi Coach Course' ),
 			array( '2026', 'WT Poomsae Coach Course' ),
-			array( '2026', '7. dan taekwondo WT' ),
+			array( '2026', '7. Dan taekwondo WT' ),
 		) )
 		. $h( 'Čo je taekwondo' )
 		. $p( '<strong>Tae</strong> znamená kop, <strong>kwon</strong> päsť a <strong>do</strong> cestu, metódu či filozofiu života. Taekwondo teda znamená „umenie kopu a úderu“, „umenie neozbrojeného boja“.' )
@@ -151,8 +151,8 @@ add_action( 'init', function () {
 	$li = function ( $r, $t ) { return '<!-- wp:list-item --><li><strong>' . $r . '</strong> – ' . $t . '</li><!-- /wp:list-item -->'; };
 	$k1 = 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea</li><!-- /wp:list-item -->';
 	$k2 = 'WT Poomsae Coach Course</li><!-- /wp:list-item -->';
-	if ( false !== strpos( $c, $k1 ) && false === strpos( $c, '5. dan taekwondo WT' ) ) { $c = str_replace( $k1, $k1 . $li( '2010', '5. dan taekwondo WT' ), $c ); }
-	if ( false !== strpos( $c, $k2 ) && false === strpos( $c, '7. dan taekwondo WT' ) ) { $c = str_replace( $k2, $k2 . $li( '2026', '7. dan taekwondo WT' ), $c ); }
+	if ( false !== strpos( $c, $k1 ) && false === stripos( $c, '5. dan taekwondo WT' ) ) { $c = str_replace( $k1, $k1 . $li( '2010', '5. dan taekwondo WT' ), $c ); }
+	if ( false !== strpos( $c, $k2 ) && false === stripos( $c, '7. dan taekwondo WT' ) ) { $c = str_replace( $k2, $k2 . $li( '2026', '7. dan taekwondo WT' ), $c ); }
 	if ( $c !== $o ) { wp_update_post( array( 'ID' => $id, 'post_content' => $c ) ); }
 	update_option( 'ilyo_oklube_v4_done', 1 );
 }, 22 );
@@ -164,11 +164,26 @@ add_action( 'init', function () {
 	if ( ! $id ) { return; }
 	$c = (string) get_post_field( 'post_content', $id );
 	$k = '5. dan taekwondo WT</li><!-- /wp:list-item -->';
-	if ( false !== strpos( $c, $k ) && false === strpos( $c, '6. dan taekwondo WT' ) ) {
+	if ( false !== strpos( $c, $k ) && false === stripos( $c, '6. dan taekwondo WT' ) ) {
 		wp_update_post( array( 'ID' => $id, 'post_content' => str_replace( $k, $k . '<!-- wp:list-item --><li><strong>2018</strong> – 6. dan taekwondo WT</li><!-- /wp:list-item -->', $c ) ) );
 	}
 	update_option( 'ilyo_oklube_v5_done', 1 );
 }, 23 );
+
+/* 1.29.5: „Dan“ s veľkým D a preštylizovaná veta o MSR 1995 (stránka O klube aj text na úvode). */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v6_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( $id ) {
+		$c = (string) get_post_field( 'post_content', $id );
+		$n = str_replace( 'získali jeho pretekári 3 medaily a sám vyhral.', 'získali jeho zverenci tri medaily a on sám zvíťazil vo svojej kategórii.', $c );
+		$n = preg_replace( '/(\d)\. dan/u', '$1. Dan', $n );
+		if ( $n !== $c ) { wp_update_post( array( 'ID' => $id, 'post_content' => $n ) ); }
+	}
+	$h = get_theme_mod( 'hero_text' );
+	if ( is_string( $h ) && preg_match( '/\d\. dan/u', $h ) ) { set_theme_mod( 'hero_text', preg_replace( '/(\d)\. dan/u', '$1. Dan', $h ) ); }
+	update_option( 'ilyo_oklube_v6_done', 1 );
+}, 24 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();

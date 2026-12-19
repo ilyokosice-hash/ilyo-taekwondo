@@ -10,7 +10,7 @@ function ilyo_defaults() {
 		'hero_badge'    => 'Taekwondo od roku 1993',
 		'hero_t1'       => 'Športový klub polície',
 		'hero_t2'       => 'ILYO Taekwondo Košice',
-		'hero_text'     => 'Trénujeme deti od 4 rokov, mládež, dospelých aj seniorov a od roku 2018 aj športovcov s hendikepom. Vedú nás kvalifikovaní tréneri na čele s Ing. Pavlom Ižarikom, 7. dan.',
+		'hero_text'     => 'Trénujeme deti od 4 rokov, mládež, dospelých aj seniorov a od roku 2018 aj športovcov s hendikepom. Vedú nás kvalifikovaní tréneri na čele s Ing. Pavlom Ižarikom, 7. Dan.',
 		'hero_img'      => get_template_directory_uri() . '/assets/img/foto/deti-trening.webp',
 		'hero_chip_t'   => 'Popradská 1, Košice',
 		'hero_chip_s'   => 'vlastná telocvičňa s tatami',
