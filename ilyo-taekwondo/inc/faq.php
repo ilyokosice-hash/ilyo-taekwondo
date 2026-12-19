@@ -44,6 +44,20 @@ add_action( 'pre_get_posts', function ( $q ) {
 	}
 } );
 
+/** Odpoveď na otázku o veku (upravená vo verzii 1.22.1). */
+const ILYO_FAQ_VEK = 'Naša najmladšia kategória sú deti od 4 do 6 rokov (Prípravka 1). Pri 4-ročných deťoch je dôležité, ako bude dieťa tréning zvládať. Preto je dobré vopred sa dohodnúť s trénerom a prebrať vek dieťaťa. Potom si dieťa vyskúša jeden tréning a tréner odporučí, či je na tréningy už spôsobilé.';
+
+/* Jednorazovo (1.22.1): ak je odpoveď o veku ešte pôvodná z 1.22.0, nahradí ju novou. */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_faq_vek_1221' ) ) { return; }
+	update_option( 'ilyo_faq_vek_1221', 1 );
+	foreach ( get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => 'any' ) ) as $q ) {
+		if ( 0 === strpos( $q->post_content, 'Deti prijímame už od 4 rokov do skupiny Prípravka 1.' ) ) {
+			wp_update_post( array( 'ID' => $q->ID, 'post_content' => ILYO_FAQ_VEK ) );
+		}
+	}
+}, 5 );
+
 /** Publikované otázky v nastavenom poradí. */
 function ilyo_faq() {
 	static $f = null;
@@ -119,7 +133,7 @@ add_action( 'admin_init', function () {
 	$zoznam = array(
 		array(
 			'Od koľkých rokov môže dieťa začať?',
-			'Deti prijímame už od 4 rokov do skupiny Prípravka 1. Trénujú u nás aj staršie deti, mládež, dospelí a seniori. Cvičenci sú rozdelení podľa veku aj technickej vyspelosti, takže začať sa dá v každom veku.',
+			ILYO_FAQ_VEK,
 		),
 		array(
 			'Je prvý tréning naozaj zadarmo?',
