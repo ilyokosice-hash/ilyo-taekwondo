@@ -55,7 +55,7 @@ Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a
 1. **Tréneri → Pridať nového**, nadpis = meno (napr. „Ing. Pavel Ižarik“).
 2. Polia: **Technický stupeň** (napr. „7. dan WT“), **Trénerská kvalifikácia** (napr. „3. kv. stupeň“), zaškrtávacie pole **Hlavný tréner**.
 3. Fotka = **Obrázok príspevku** vpravo. Na webe sa ukazuje ako veľká štvorcová fotka nad menom. Bez fotky sa ukážu iniciály na tmavomodrom pozadí. Najlepšie vyzerá štvorcová fotka s rovnakým tmavomodrým pozadím ako majú ostatní tréneri. Fotky trénerov sa nezobrazujú v Galérii na úvodnej stránke.
-   Od verzie 1.25 téma sama nastaví fotky trénerom Ižarik, Elisabeth a Lucia, od 1.26 aj Frgolcovi (pri prvom otvorení administrácie po aktualizácii, len raz).
+   Od verzie 1.25 téma sama nastaví fotky trénerom Ižarik, Elisabeth a Lucia, od 1.26 aj Frgolcovi, Sajkovi a Kopčíkovi (pri prvom otvorení administrácie po aktualizácii, len raz).
 4. Poradie určuje vpravo pole **Poradie** vpravo (menšie číslo = skôr). Hlavný tréner je vždy prvý.
 
 ## 7. Tréningové skupiny (rozvrh)

@@ -14,6 +14,8 @@ function ilyo_treneri_fotky() {
 		'elisabeth' => 'Elisabeth',
 		'lucia'     => 'Lucia',
 		'frgolec'   => 'Frgolec',
+		'sajko'     => 'Sajko',
+		'kopcik'    => 'Kopčík',
 	);
 }
 
