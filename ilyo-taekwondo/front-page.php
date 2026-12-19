@@ -143,7 +143,6 @@ $kal   = ilyo_mod( 'url_kalendar' ) ? ilyo_mod( 'url_kalendar' ) : get_post_type
 				</div>
 				<div class="act"><?php if ( $pu ) : ?><a class="btn" href="<?php echo esc_url( $pu ); ?>">Prihlásiť sa</a><?php endif; ?><a class="btn<?php echo $pu ? ' o' : ''; ?>" href="<?php echo esc_url( get_permalink( $t ) ); ?>">Detail akcie</a></div>
 			</div>
-			<?php if ( has_post_thumbnail( $t ) ) : ?><a class="timg" href="<?php echo esc_url( get_permalink( $t ) ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url( wp_get_attachment_image_url( get_post_thumbnail_id( $t ), 'large' ) ); ?>" alt="" loading="lazy"></a><?php endif; ?>
 		</div>
 		<?php else : ?>
 		<a class="tk" href="<?php echo esc_url( get_permalink( $t ) ); ?>"><?php echo $stub; // phpcs:ignore ?>
