@@ -201,6 +201,6 @@ Stránka **/povinne-zverejnovanie/** sa vytvorí sama a odkaz na ňu je v päte 
 3. Skontrolujte **Dátum zverejnenia** (podľa neho sa dokumenty radia, najnovšie hore) a prípadne doplňte krátku poznámku.
 4. Vpravo zaškrtnite **kategóriu** a kliknite **Publikovať**.
 
-**Kategórie** (Povinné zverejňovanie → Kategórie) sú pripravené: Stanovy a základné dokumenty, Výročné správy a účtovné závierky, Zápisnice z valného zhromaždenia, Verejné prostriedky – dotácie a granty, Zmluvy, objednávky a faktúry, Ostatné dokumenty. Môžete ich premenovať, zmazať aj pridať nové. Pole **Poradie** určuje, v akom poradí sa zobrazia (menšie číslo = vyššie). Na stránke a v päte sa ukážu len kategórie, v ktorých je aspoň jeden dokument.
+**Kategórie** (Povinné zverejňovanie → Kategórie) sú pripravené: Stanovy a základné dokumenty, Výročné správy a účtovné závierky, Zápisnice z valného zhromaždenia, Verejné prostriedky – dotácie a granty, MCRaŠ, Zmluvy, objednávky a faktúry, Zverejnenie faktúr a objednávok, Ostatné dokumenty. Môžete ich premenovať, zmazať aj pridať nové. Pole **Poradie** určuje, v akom poradí sa zobrazia (menšie číslo = vyššie). Na stránke a v päte sa ukážu len kategórie, v ktorých je aspoň jeden dokument.
 
 Úvodný text stránky zmeníte v **Stránky → Povinné zverejňovanie** (čo napíšete do editora, zobrazí sa pod nadpisom namiesto predvoleného textu).
