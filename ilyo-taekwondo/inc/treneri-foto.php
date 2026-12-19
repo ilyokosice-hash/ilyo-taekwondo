@@ -1,8 +1,9 @@
 <?php
 /**
  * Fotky trénerov pribalené v téme (jednotné pozadie).
- * Pri prvom otvorení administrácie po aktualizácii sa nahrajú do Médií
+ * Pri otvorení administrácie po aktualizácii sa nahrajú do Médií
  * a nastavia sa ako „Prezentačný obrázok“ príslušného trénera.
+ * Zmenená fotka v novej verzii témy nahradí starú (ak tréner nemá vlastnú).
  * Fotku potom môžete kedykoľvek zmeniť priamo v profile trénera.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -28,28 +29,57 @@ function ilyo_treneri_foto_ids() {
 	return array_values( array_unique( array_map( 'intval', $ids ) ) );
 }
 
+/** Je prílohou fotka, ktorú nahrala téma pre daný súbor? */
+function ilyo_treneri_je_nasa( $att, $subor ) {
+	if ( ! $att ) { return false; }
+	$f = get_attached_file( $att );
+	return $f && 0 === strpos( basename( $f ), 'trener-' . $subor );
+}
+
+/*
+ * Pri otvorení administrácie nastaví trénerom pribalené fotky.
+ * Ak sa fotka v téme zmení (nová verzia), vymení ju – ale len vtedy,
+ * keď tréner nemá vlastnú fotku nahratú ručne.
+ */
 add_action( 'admin_init', function () {
-	$hotove = (array) get_option( 'ilyo_treneri_foto', array() );
 	if ( ! current_user_can( 'upload_files' ) ) { return; }
+	$stav   = (array) get_option( 'ilyo_treneri_foto2', array() );
+	$zoznam = ilyo_treneri_fotky();
+	$zmena  = false;
+	foreach ( $zoznam as $subor => $meno ) {
+		$src = get_template_directory() . '/assets/img/treneri/' . $subor . '.jpg';
+		if ( ! file_exists( $src ) ) { continue; }
+		$md5 = md5_file( $src );
+		if ( isset( $stav[ $subor ]['md5'] ) && $stav[ $subor ]['md5'] === $md5 ) { continue; }
+		$zmena = true;
+		break;
+	}
+	if ( ! $zmena ) { return; }
 	$treneri = get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any' ) );
 	if ( ! $treneri ) { return; }
 	require_once ABSPATH . 'wp-admin/includes/image.php';
-	foreach ( ilyo_treneri_fotky() as $subor => $meno ) {
-		if ( in_array( $subor, $hotove, true ) ) { continue; }
+	foreach ( $zoznam as $subor => $meno ) {
 		$src = get_template_directory() . '/assets/img/treneri/' . $subor . '.jpg';
 		if ( ! file_exists( $src ) ) { continue; }
+		$md5 = md5_file( $src );
+		if ( isset( $stav[ $subor ]['md5'] ) && $stav[ $subor ]['md5'] === $md5 ) { continue; }
 		$trener = null;
 		foreach ( $treneri as $t ) {
 			if ( false !== mb_stripos( $t->post_title, $meno ) ) { $trener = $t; break; }
 		}
 		if ( ! $trener ) { continue; }
-		$hotove[] = $subor;
-		update_option( 'ilyo_treneri_foto', $hotove );
-		$up = wp_upload_bits( 'trener-' . $subor . '.jpg', null, file_get_contents( $src ) ); // phpcs:ignore
+		$stav[ $subor ] = array( 'md5' => $md5, 'att' => isset( $stav[ $subor ]['att'] ) ? $stav[ $subor ]['att'] : 0 );
+		update_option( 'ilyo_treneri_foto2', $stav );
+		$teraz = (int) get_post_thumbnail_id( $trener );
+		if ( $teraz && ! ilyo_treneri_je_nasa( $teraz, $subor ) ) { continue; } // vlastná fotka – nemeniť
+		$up = wp_upload_bits( 'trener-' . $subor . '-' . substr( $md5, 0, 6 ) . '.jpg', null, file_get_contents( $src ) ); // phpcs:ignore
 		if ( ! empty( $up['error'] ) ) { continue; }
 		$att = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg', 'post_title' => 'Tréner – ' . $trener->post_title, 'post_status' => 'inherit' ), $up['file'], $trener->ID );
 		if ( ! $att || is_wp_error( $att ) ) { continue; }
 		wp_update_attachment_metadata( $att, wp_generate_attachment_metadata( $att, $up['file'] ) );
 		set_post_thumbnail( $trener->ID, $att );
+		if ( $teraz ) { wp_delete_attachment( $teraz, true ); }
+		$stav[ $subor ]['att'] = (int) $att;
+		update_option( 'ilyo_treneri_foto2', $stav );
 	}
 } );
