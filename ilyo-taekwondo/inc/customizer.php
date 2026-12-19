@@ -40,6 +40,11 @@ function ilyo_defaults() {
 		'kt_kick'    => 'Telocvičňa',
 		'kt_title'   => 'Kde trénujeme',
 		'kt_text'    => 'Vlastná telocvičňa s tatami na Popradskej 1 v Košiciach. Pozrite sa, kde budete vy alebo vaše dieťa trénovať.',
+		'rec_kick'       => 'Napísali o nás',
+		'rec_title'      => 'Čo o nás hovoria rodičia a členovia',
+		'rec_hodnotenie' => '',
+		'rec_pocet'      => '',
+		'rec_url'        => '',
 		'faq_kick'   => 'Časté otázky',
 		'faq_title'  => 'Na čo sa rodičia pýtajú',
 		'faq_text'   => 'Odpovede na otázky, ktoré dostávame najčastejšie. Ak tu nenájdete, čo hľadáte, zavolajte nám.',
@@ -131,6 +136,13 @@ add_action( 'customize_register', function ( $wp ) {
 		'ilyo_prih' => array( 'Prihláška nových členov', ilyo_prih_fields() ),
 		'ilyo_gal' => array( 'Galéria', array(
 			'gal_url' => array( 'Odkaz „Všetky albumy“', 'text', 'Galéria na úvode ukazuje 5 posledných fotiek z Médií.' ),
+		) ),
+		'ilyo_rec' => array( 'Recenzie', array(
+			'rec_kick'       => array( 'Malý nadpis', 'text' ),
+			'rec_title'      => array( 'Nadpis', 'text' ),
+			'rec_hodnotenie' => array( 'Hodnotenie na Google', 'text', 'Priemer hviezdičiek z Google profilu klubu, napr. 4,9. Nechajte prázdne, ak ho nechcete ukázať.' ),
+			'rec_pocet'      => array( 'Počet recenzií na Google', 'text', 'Napr. 27. Číslo aj hodnotenie občas prepíšte podľa Google.' ),
+			'rec_url'        => array( 'Odkaz na recenzie na Google', 'text', 'Nechajte prázdne – použije sa profil klubu v Mapách Google. Samotné recenzie upravíte v menu Recenzie v administrácii. Sekcia sa na webe ukáže, keď pridáte aspoň jednu recenziu.' ),
 		) ),
 		'ilyo_faq' => array( 'Časté otázky', array(
 			'faq_kick'  => array( 'Malý nadpis', 'text' ),

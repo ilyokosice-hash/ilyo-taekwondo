@@ -204,6 +204,8 @@ $gurl = ilyo_mod( 'gal_url' );
 
 <?php if ( function_exists( 'ilyo_podpor_sekcia' ) ) { ilyo_podpor_sekcia(); } ?>
 
+<?php if ( function_exists( 'ilyo_rec_sekcia' ) ) { ilyo_rec_sekcia(); } ?>
+
 <?php if ( function_exists( 'ilyo_faq_sekcia' ) ) { ilyo_faq_sekcia(); } ?>
 
 <!-- KONTAKT -->
