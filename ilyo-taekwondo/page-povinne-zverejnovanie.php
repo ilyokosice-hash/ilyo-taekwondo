@@ -7,8 +7,6 @@ while ( have_posts() ) : the_post(); ?>
 	<h1><?php the_title(); ?></h1>
 	<?php if ( trim( get_the_content() ) ) : ?>
 		<div class="content dok-intro"><?php the_content(); ?></div>
-	<?php else : ?>
-		<p class="dok-lead">Dokumenty, ktoré Športový klub polície – ILYO Taekwondo Košice zverejňuje podľa zákona o športe a ako prijímateľ verejných prostriedkov.</p>
 	<?php endif; ?>
 </div></section>
 <div class="wrap dok-wrap">
