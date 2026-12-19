@@ -43,7 +43,7 @@
 		<?php if ( function_exists( 'ilyo_dok_url' ) && ilyo_dok_url() ) : ?>
 		<div><h4>Povinné zverejňovanie</h4>
 			<ul>
-				<?php foreach ( array_slice( ilyo_dok_kategorie(), 0, 5 ) as $t ) : ?>
+				<?php foreach ( array_slice( ilyo_dok_kategorie( false ), 0, 5 ) as $t ) : ?>
 					<li><a href="<?php echo esc_url( ilyo_dok_url() . '#k-' . $t->slug ); ?>"><?php echo esc_html( $t->name ); ?></a></li>
 				<?php endforeach; ?>
 				<li><a class="fmore" href="<?php echo esc_url( ilyo_dok_url() ); ?>">Všetky dokumenty →</a></li>
