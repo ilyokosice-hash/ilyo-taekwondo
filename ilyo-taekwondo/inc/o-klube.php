@@ -61,7 +61,6 @@ function ilyo_oklube_obsah() {
 			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
 			array( '1995', 'majster SR na 1. otvorených MSR v Bratislave' ),
 			array( '1997', '3. kvalifikačný stupeň Taekwondo WT' ),
-			array( '1998', 'II. trénerská trieda taekwondo' ),
 			array( '2000 – 2008', 'tréner reprezentácie SR' ),
 			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
 			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
@@ -198,6 +197,18 @@ add_action( 'init', function () {
 	}
 	update_option( 'ilyo_oklube_v7_done', 1 );
 }, 25 );
+
+/* 1.29.8: odstránený riadok 1998 – II. trénerská trieda z už vytvorenej stránky. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v8_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( $id ) {
+		$c = (string) get_post_field( 'post_content', $id );
+		$n = preg_replace( '#<!-- wp:list-item --><li><strong>1998</strong> – II\. trénerská trieda[^<]*</li><!-- /wp:list-item -->#u', '', $c );
+		if ( is_string( $n ) && $n !== $c ) { wp_update_post( array( 'ID' => $id, 'post_content' => $n ) ); }
+	}
+	update_option( 'ilyo_oklube_v8_done', 1 );
+}, 26 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
