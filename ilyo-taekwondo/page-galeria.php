@@ -6,6 +6,7 @@ $vsetky = ilyo_gal_fotky_ids( 0, true );
 $strany = max( 1, (int) ceil( count( $vsetky ) / $na_str ) );
 $str    = min( $strany, max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) ) );
 $fotky  = array_slice( $vsetky, ( $str - 1 ) * $na_str, $na_str );
+$albumy = 1 === $str ? ilyo_albumy() : array();
 while ( have_posts() ) : the_post(); ?>
 <section class="page-hero"><div class="wrap">
 	<span class="kick">Zo života klubu</span>
@@ -14,7 +15,23 @@ while ( have_posts() ) : the_post(); ?>
 </div></section>
 <div class="wrap gal-page">
 	<?php if ( trim( get_the_content() ) ) : ?><div class="content gal-intro"><?php the_content(); ?></div><?php endif; ?>
+	<?php if ( $albumy ) : ?>
+	<h2 class="gal-h">Albumy</h2>
+	<div class="albs">
+		<?php foreach ( $albumy as $a ) :
+			$af  = ilyo_album_fotky_ids( $a );
+			$cov = get_post_thumbnail_id( $a );
+			$cov = $cov ? $cov : ( $af ? $af[0] : 0 );
+			?>
+		<a class="alb" href="<?php echo esc_url( get_permalink( $a ) ); ?>">
+			<span class="alb-im"><?php if ( $cov ) { echo wp_get_attachment_image( $cov, 'ilyo-card', false, array( 'loading' => 'lazy', 'alt' => '' ) ); } // phpcs:ignore ?></span>
+			<span class="alb-tx"><b><?php echo esc_html( get_the_title( $a ) ); ?></b><small><?php echo esc_html( get_the_date( 'j. n. Y', $a ) . ( $af ? ' · ' . ilyo_pocet_fotiek( count( $af ) ) : '' ) ); ?></small></span>
+		</a>
+		<?php endforeach; ?>
+	</div>
+	<?php endif; ?>
 	<?php if ( $fotky ) : ?>
+	<?php if ( $albumy ) : ?><h2 class="gal-h">Všetky fotky</h2><?php endif; ?>
 	<div class="galp" data-lb>
 		<?php foreach ( $fotky as $id ) :
 			$cap = trim( (string) get_post_field( 'post_excerpt', $id ) );

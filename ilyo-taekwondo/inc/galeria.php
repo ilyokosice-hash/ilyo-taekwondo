@@ -121,3 +121,86 @@ function ilyo_gal_more_url() {
 	$id = ilyo_gal_page_id();
 	return $id ? get_permalink( $id ) : '';
 }
+
+/* ---- Albumy: články v kategórii „Albumy“ ---- */
+
+/** Kategória Albumy sa vytvorí sama (raz). */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_album_cat_done' ) ) { return; }
+	if ( ! term_exists( 'albumy', 'category' ) ) {
+		wp_insert_term( 'Albumy', 'category', array( 'slug' => 'albumy', 'description' => 'Fotoalbumy. Článok v tejto kategórii sa ukáže ako album na stránke Galéria.' ) );
+	}
+	update_option( 'ilyo_album_cat_done', 1 );
+}, 20 );
+
+/** Je článok album (kategória Albumy)? */
+function ilyo_je_album( $post = null ) {
+	$p = get_post( $post );
+	return $p && 'post' === $p->post_type && has_category( 'albumy', $p );
+}
+
+/** Zoznam albumov, od najnovšieho. */
+function ilyo_albumy() {
+	return get_posts( array( 'post_type' => 'post', 'category_name' => 'albumy', 'numberposts' => -1, 'post_status' => 'publish' ) );
+}
+
+/** ID obrázkov z blokov Galéria a Obrázok (aj vnorených). */
+function ilyo_album_block_ids( $blocks, &$ids ) {
+	foreach ( $blocks as $b ) {
+		if ( 'core/gallery' === $b['blockName'] && ! empty( $b['attrs']['ids'] ) ) {
+			$ids = array_merge( $ids, (array) $b['attrs']['ids'] );
+		}
+		if ( 'core/image' === $b['blockName'] && ! empty( $b['attrs']['id'] ) ) {
+			$ids[] = $b['attrs']['id'];
+		}
+		if ( ! empty( $b['innerBlocks'] ) ) { ilyo_album_block_ids( $b['innerBlocks'], $ids ); }
+	}
+}
+
+/**
+ * Fotky albumu: z bloku Galéria v článku, inak všetky fotky nahraté k článku.
+ *
+ * @return int[]
+ */
+function ilyo_album_fotky_ids( $post = null ) {
+	$p = get_post( $post );
+	if ( ! $p ) { return array(); }
+	$ids = array();
+	ilyo_album_block_ids( parse_blocks( $p->post_content ), $ids );
+	if ( ! $ids && preg_match_all( '/\[gallery[^\]]*ids="([\d,\s]+)"/', $p->post_content, $m ) ) {
+		foreach ( $m[1] as $s ) { $ids = array_merge( $ids, explode( ',', $s ) ); }
+	}
+	if ( ! $ids ) {
+		$ids = get_posts( array( 'post_type' => 'attachment', 'post_parent' => $p->ID, 'post_mime_type' => 'image', 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'menu_order ID', 'order' => 'ASC' ) );
+	}
+	return array_values( array_unique( array_filter( array_map( 'intval', $ids ) ) ) );
+}
+
+/** „15 fotiek“ po slovensky. */
+function ilyo_pocet_fotiek( $n ) {
+	return $n . ' ' . ( 1 === $n ? 'fotka' : ( $n >= 2 && $n <= 4 ? 'fotky' : 'fotiek' ) );
+}
+
+/** Mriežka fotiek so zväčšením po kliknutí. */
+function ilyo_gal_mriezka( $ids, $alt_def = 'Fotka z klubu ILYO Taekwondo Košice' ) {
+	if ( ! $ids ) { return; }
+	echo '<div class="galp" data-lb>';
+	foreach ( $ids as $id ) {
+		$big = wp_get_attachment_image_url( $id, 'large' );
+		if ( ! $big ) { continue; }
+		$cap = trim( (string) get_post_field( 'post_excerpt', $id ) );
+		$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+		echo '<a href="' . esc_url( $big ) . '" data-cap="' . esc_attr( $cap ) . '">' . wp_get_attachment_image( $id, 'ilyo-card', false, array( 'loading' => 'lazy', 'alt' => $alt ? $alt : ( $cap ? $cap : $alt_def ) ) ) . '</a>'; // phpcs:ignore
+	}
+	echo '</div>';
+}
+
+/** V albume sa fotky z blokov ukážu v mriežke témy, preto bloky Galéria a Obrázok skryjeme. */
+function ilyo_album_skry_bloky( $html, $block ) {
+	return in_array( $block['blockName'], array( 'core/gallery', 'core/image' ), true ) ? '' : $html;
+}
+
+/** Skratka [gallery] v albume nič nevypíše (fotky sú v mriežke témy). */
+function ilyo_album_bez_galerie() {
+	return ' ';
+}

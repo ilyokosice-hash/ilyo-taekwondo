@@ -116,6 +116,15 @@ Všetky sumy a texty upravíte v **Vzhľad → Prispôsobiť → ILYO – obsah 
 
 Galéria na úvode ukazuje posledných 5 fotiek nahratých do **Médiá**. Odkaz „Celá galéria“ (napr. na Facebook alebo Google Fotky) sa nastavuje v Prispôsobiť.
 
+**Albumy (od verzie 1.31.0).** Stránka **Galéria** (/galeria/) ukazuje navrchu kartičky albumov a pod nimi všetky fotky. Album = obyčajný článok v kategórii **Albumy** (téma ju vytvorí sama):
+
+1. **Články → Pridať nový**, nadpis napr. „Majstrovstvá SR 2026“.
+2. Vložte blok **Galéria** a nahrajte doň fotky (alebo ich len nahrajte k článku).
+3. Vpravo zakliknite kategóriu **Albumy** a nastavte **Obrázok príspevku** (titulka albumu).
+4. **Publikovať.**
+
+Kartička albumu ukazuje titulku, názov, dátum a počet fotiek. V albume sú fotky v mriežke a po kliknutí sa zväčšia. Albumy sú zoradené od najnovšieho podľa dátumu článku.
+
 ## 10a. Kde trénujeme (fotky telocvične, od verzie 1.11)
 
 Na úvode, hneď pod sekciou **Ako začať**, je galéria **Kde trénujeme** s najviac 6 fotkami telocvične, šatní a vybavenia. Po kliknutí sa fotka zväčší a dá sa listovať šípkami (na mobile potiahnutím prstom). Na sekciu vedú odkazy **Fotky telocvične →** pod tréningami a **Pozrieť fotky telocvične →** v Kontakte.
