@@ -68,6 +68,28 @@ add_action( 'admin_init', function () {
 	}
 }, 6 );
 
+/* Jednorazovo (1.31.5): Jaroslav Liško v zozname hneď za Dávidom Sajkom. */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_trener_lisko_poradie' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	$tt = get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any', 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+	$lisko = null;
+	foreach ( $tt as $i => $t ) {
+		if ( false !== mb_stripos( $t->post_title, 'Liško' ) ) { $lisko = $t; unset( $tt[ $i ] ); break; }
+	}
+	if ( ! $lisko ) { return; }
+	$nove = array();
+	$ok   = false;
+	foreach ( $tt as $t ) {
+		$nove[] = $t;
+		if ( false !== mb_stripos( $t->post_title, 'Sajko' ) ) { $nove[] = $lisko; $ok = true; }
+	}
+	if ( ! $ok ) { return; }
+	foreach ( $nove as $i => $t ) {
+		if ( (int) $t->menu_order !== $i + 1 ) { wp_update_post( array( 'ID' => $t->ID, 'menu_order' => $i + 1 ) ); }
+	}
+	update_option( 'ilyo_trener_lisko_poradie', 1 );
+}, 7 );
+
 /*
  * Pri otvorení administrácie nastaví trénerom pribalené fotky.
  * Ak sa fotka v téme zmení (nová verzia), vymení ju – ale len vtedy,
