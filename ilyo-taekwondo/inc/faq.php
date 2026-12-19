@@ -141,28 +141,44 @@ function ilyo_faq_zoznam() {
 	);
 }
 
-/**
- * Pri prvom otvorení administrácie po aktualizácii:
- * – na novom webe vytvorí úvodné otázky,
- * – na webe s otázkami z verzie 1.22 dá pôvodné navrhnuté otázky do koša a pridá nové.
- * Otázky, ktoré ste pridali sami, ostanú.
- */
-add_action( 'admin_init', function () {
-	if ( get_option( 'ilyo_faq_seed_v2' ) || ! current_user_can( 'edit_posts' ) ) { return; }
-	update_option( 'ilyo_faq_seed_v2', 1 );
-	update_option( 'ilyo_faq_seed', 1 );
+/** Text porovnaný bez ohľadu na veľké písmená, HTML entity a medzery. */
+function ilyo_faq_norm( $t ) {
+	$t = html_entity_decode( wp_strip_all_tags( (string) $t ), ENT_QUOTES, 'UTF-8' );
+	if ( class_exists( 'Normalizer' ) ) { $t = Normalizer::normalize( $t, Normalizer::FORM_C ); }
+	return mb_strtolower( trim( preg_replace( '/\s+/u', ' ', $t ) ) );
+}
 
-	$stare = array(
-		'Od koľkých rokov môže dieťa začať?', 'Je prvý tréning naozaj zadarmo?', 'Ako sa prihlásiť na prvý tréning?',
-		'Čo si priniesť na prvý tréning?', 'Kedy a kde sú tréningy?', 'Koľko stojí členstvo v klube?',
-		'Čo ak dieťa v niektorom mesiaci nemôže chodiť?', 'Môžu trénovať aj dospelí a rodičia?', 'Môžu u vás trénovať aj ľudia s hendikepom?',
-	);
-	foreach ( get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => 'any' ) ) as $q ) {
-		if ( in_array( $q->post_title, $stare, true ) ) { wp_trash_post( $q->ID ); }
+/**
+ * Jednorazovo (1.23.1): na webe nechá len otázky zo zoznamu vyššie.
+ * Všetky ostatné otázky presunie do koša (dajú sa obnoviť) a chýbajúce pridá.
+ * Beží pri najbližšom načítaní webu, netreba otvárať administráciu.
+ * Ak sa niečo nepodarí, skúsi to znova (najviac 3-krát).
+ */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_faq_v3_done' ) ) { return; }
+	$pokus = (int) get_option( 'ilyo_faq_v3_pokus' );
+	if ( $pokus >= 3 ) { return; }
+	update_option( 'ilyo_faq_v3_pokus', $pokus + 1 );
+	update_option( 'ilyo_faq_seed', 1 );
+	update_option( 'ilyo_faq_seed_v2', 1 );
+
+	$zoznam = ilyo_faq_zoznam();
+	$nove   = array();
+	foreach ( $zoznam as $i => $z ) { $nove[ ilyo_faq_norm( $z[0] ) ] = $i; }
+
+	$mame = array();
+	foreach ( get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ) ) ) as $q ) {
+		$k = ilyo_faq_norm( $q->post_title );
+		if ( isset( $nove[ $k ] ) && ! isset( $mame[ $k ] ) && 'publish' === $q->post_status ) {
+			$i = $nove[ $k ];
+			$mame[ $k ] = 1;
+			wp_update_post( array( 'ID' => $q->ID, 'post_title' => $zoznam[ $i ][0], 'post_content' => $zoznam[ $i ][1], 'menu_order' => ( $i + 1 ) * 10 ) );
+		} else {
+			wp_trash_post( $q->ID );
+		}
 	}
-	$ostali = wp_list_pluck( get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => 'any' ) ), 'post_title' );
-	foreach ( ilyo_faq_zoznam() as $i => $z ) {
-		if ( in_array( $z[0], $ostali, true ) ) { continue; }
+	foreach ( $zoznam as $i => $z ) {
+		if ( isset( $mame[ ilyo_faq_norm( $z[0] ) ] ) ) { continue; }
 		wp_insert_post( array(
 			'post_type'    => 'otazka',
 			'post_status'  => 'publish',
@@ -171,4 +187,7 @@ add_action( 'admin_init', function () {
 			'menu_order'   => ( $i + 1 ) * 10,
 		) );
 	}
-} );
+
+	$hotovo = get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => 'publish' ) );
+	if ( count( $hotovo ) === count( $zoznam ) ) { update_option( 'ilyo_faq_v3_done', 1 ); }
+}, 20 );

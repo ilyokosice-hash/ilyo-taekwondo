@@ -221,7 +221,7 @@ Na úvodnej stránke (pred Kontaktom) je sekcia **Podporovatelia klubu 2026** s 
 
 ## Časté otázky (od verzie 1.22)
 
-Na úvodnej stránke tesne pred Kontaktom je sekcia **Časté otázky** s rozbaľovacími otázkami. V päte v stĺpci Klub je odkaz **Časté otázky**. Po nahratí verzie 1.23 sa pri prvom otvorení administrácie samé vytvorí 8 otázok (vek 4-ročných detí, ako prísť na skúšobný tréning, čo si priniesť, poplatky, bezpečnosť, začiatočníci, cvičenie po tridsiatke, rozdiel oproti iným bojovým umeniam). Ak už boli na webe otázky z verzie 1.22, pôvodné navrhnuté sa presunú do koša, otázky pridané ručne ostanú.
+Na úvodnej stránke tesne pred Kontaktom je sekcia **Časté otázky** s rozbaľovacími otázkami. V päte v stĺpci Klub je odkaz **Časté otázky**. Po nahratí verzie 1.23.1 sa pri najbližšom otvorení webu samé nastaví 8 otázok (vek 4-ročných detí, ako prísť na skúšobný tréning, čo si priniesť, poplatky, bezpečnosť, začiatočníci, cvičenie po tridsiatke, rozdiel oproti iným bojovým umeniam). Všetky ostatné otázky, ktoré tam dovtedy boli, sa presunú do koša (Časté otázky → Kôš, dajú sa obnoviť). Neskôr pridané otázky sa už nemenia.
 
 **Úprava:** v ľavom menu **Časté otázky** kliknite na otázku. Nadpis je otázka, text pod ním je odpoveď. Do odpovede môžete vložiť aj odkaz.
 
