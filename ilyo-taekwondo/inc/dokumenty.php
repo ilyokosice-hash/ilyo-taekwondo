@@ -13,7 +13,9 @@ function ilyo_dok_default_kat() {
 		'Výročné správy a účtovné závierky'      => 20,
 		'Zápisnice z valného zhromaždenia'       => 30,
 		'Verejné prostriedky – dotácie a granty' => 40,
+		'MCRaŠ'                                  => 45,
 		'Zmluvy, objednávky a faktúry'           => 50,
+		'Zverejnenie faktúr a objednávok'        => 55,
 		'Ostatné dokumenty'                      => 90,
 	);
 }
@@ -58,6 +60,16 @@ add_action( 'init', function () {
 			}
 		}
 		update_option( 'ilyo_dok_kat_done', 1 );
+	}
+	// Ďalšie kategórie (od 1.20.1), pridajú sa raz aj na webe, kde už kategórie sú.
+	if ( ! get_option( 'ilyo_dok_kat_v2' ) ) {
+		foreach ( array( 'MCRaŠ' => 45, 'Zverejnenie faktúr a objednávok' => 55 ) as $name => $ord ) {
+			if ( ! term_exists( $name, 'dokument_kat' ) ) {
+				$t = wp_insert_term( $name, 'dokument_kat' );
+				if ( ! is_wp_error( $t ) ) { update_term_meta( $t['term_id'], 'ilyo_poradie', $ord ); }
+			}
+		}
+		update_option( 'ilyo_dok_kat_v2', 1 );
 	}
 
 	// Stránka Povinné zverejňovanie.
