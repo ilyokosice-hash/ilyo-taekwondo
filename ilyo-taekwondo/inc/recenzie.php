@@ -101,15 +101,13 @@ function ilyo_rec_sekcia() {
 				<span class="kick"><?php echo esc_html( ilyo_mod( 'rec_kick' ) ); ?></span>
 				<h2><?php echo esc_html( ilyo_mod( 'rec_title' ) ); ?></h2>
 			</div>
+			<?php if ( $hodn > 0 ) : ?>
 			<a class="rv-g" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">
 				<span class="rv-gl" aria-hidden="true">G</span>
-				<?php if ( $hodn > 0 ) : ?>
 				<span class="rv-gn"><?php echo esc_html( number_format( min( 5, $hodn ), 1, ',', '' ) ); ?></span>
 				<span class="rv-gs"><?php echo ilyo_rec_stars( $hodn ); // phpcs:ignore ?><small><?php echo $pocet ? esc_html( $pocet . ' ' . ilyo_rec_slovo( $pocet ) . ' na Google' ) : 'Hodnotenie na Google'; ?></small></span>
-				<?php else : ?>
-				<span class="rv-gs"><b>Recenzie na Google</b><small>Pozrite si, čo o nás napísali</small></span>
-				<?php endif; ?>
 			</a>
+			<?php endif; ?>
 		</div>
 		<?php if ( ! $rr ) : ?>
 		<div class="rv-e">

@@ -228,7 +228,7 @@ Na úvodnej stránke, pred Častými otázkami, je sekcia **Čo o nás hovoria r
 
 **Poradie:** pole **Poradie** vpravo (menšie číslo = skôr). Najlepšie vyzerajú 3 alebo 6 recenzií.
 
-**Hodnotenie a počet recenzií:** **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Recenzie**. Vyplňte priemer z Google (napr. `4,9`) a počet recenzií (napr. `27`) a občas ich prepíšte podľa Google. Ak hodnotenie necháte prázdne, namiesto čísla sa ukáže len tlačidlo Recenzie na Google. Tam sa dá zmeniť aj nadpis a odkaz na Google.
+**Hodnotenie a počet recenzií:** **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Recenzie**. Vyplňte priemer z Google (napr. `4,9`) a počet recenzií (napr. `27`) a občas ich prepíšte podľa Google. Ak hodnotenie necháte prázdne, štítok s hodnotením sa nezobrazí. Tam sa dá zmeniť aj nadpis a odkaz na Google.
 
 ## Časté otázky (od verzie 1.22)
 
