@@ -47,17 +47,6 @@ add_action( 'pre_get_posts', function ( $q ) {
 /** Odpoveď na otázku o veku (upravená vo verzii 1.22.1). */
 const ILYO_FAQ_VEK = 'Naša najmladšia kategória sú deti od 4 do 6 rokov (Prípravka 1). Pri 4-ročných deťoch je dôležité, ako bude dieťa tréning zvládať. Preto je dobré vopred sa dohodnúť s trénerom a prebrať vek dieťaťa. Potom si dieťa vyskúša jeden tréning a tréner odporučí, či je na tréningy už spôsobilé.';
 
-/* Jednorazovo (1.22.1): ak je odpoveď o veku ešte pôvodná z 1.22.0, nahradí ju novou. */
-add_action( 'admin_init', function () {
-	if ( get_option( 'ilyo_faq_vek_1221' ) ) { return; }
-	update_option( 'ilyo_faq_vek_1221', 1 );
-	foreach ( get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => 'any' ) ) as $q ) {
-		if ( 0 === strpos( $q->post_content, 'Deti prijímame už od 4 rokov do skupiny Prípravka 1.' ) ) {
-			wp_update_post( array( 'ID' => $q->ID, 'post_content' => ILYO_FAQ_VEK ) );
-		}
-	}
-}, 5 );
-
 /** Publikované otázky v nastavenom poradí. */
 function ilyo_faq() {
 	static $f = null;
@@ -113,62 +102,67 @@ add_filter( 'wp_nav_menu_items', function ( $items, $args ) {
 	return $items . '<li class="menu-item"><a href="' . esc_url( ilyo_faq_url() ) . '">Časté otázky</a></li>';
 }, 10, 2 );
 
-/** Pri prvom otvorení administrácie po aktualizácii vytvorí úvodné otázky. */
-add_action( 'admin_init', function () {
-	if ( get_option( 'ilyo_faq_seed' ) || ! current_user_can( 'edit_posts' ) ) { return; }
-	update_option( 'ilyo_faq_seed', 1 );
-	if ( get_posts( array( 'post_type' => 'otazka', 'numberposts' => 1, 'post_status' => 'any' ) ) ) { return; }
-
-	$a = function ( $url, $text ) { return $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>' : esc_html( $text ); };
-	$tel   = ilyo_mod( 'phone' );
-	$mail  = ilyo_mod( 'email' );
-	$kon   = trim( ( $tel ? $a( 'tel:' . preg_replace( '/\s+/', '', $tel ), $tel ) : '' ) . ( $tel && $mail ? ' alebo ' : '' ) . ( $mail ? $a( 'mailto:' . $mail, $mail ) : '' ) );
-	$pop   = function_exists( 'ilyo_poplatky_url' ) ? ilyo_poplatky_url() : '';
-	$prih  = function_exists( 'ilyo_prihlaska_url' ) ? ilyo_prihlaska_url() : '';
-	$para  = function_exists( 'ilyo_para_url' ) ? ilyo_para_url() : '';
-	$adr   = ilyo_mod( 'gym' ) ? ilyo_mod( 'gym' ) : 'Popradská 1, Košice';
-	$fam   = function_exists( 'ilyo_pipe_rows' ) ? ilyo_pipe_rows( ilyo_mod( 'pop_family' ) ) : array();
-	$famt  = $fam ? ' Rodiny majú zľavu: ' . implode( ', ', array_map( function ( $r ) { return $r[0] . ' ' . $r[1]; }, $fam ) ) . '.' : '';
-
-	$zoznam = array(
+/** Úvodné otázky a odpovede (texty od Pavla, verzia 1.23.0). */
+function ilyo_faq_zoznam() {
+	$a    = function ( $url, $text ) { return $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $text ) . '</a>' : esc_html( $text ); };
+	$tel  = ilyo_mod( 'phone' );
+	$kon  = $tel ? ' (' . $a( 'tel:' . preg_replace( '/\s+/', '', $tel ), $tel ) . ')' : '';
+	$pop  = function_exists( 'ilyo_poplatky_url' ) ? ilyo_poplatky_url() : '';
+	return array(
+		array( 'Od koľkých rokov môže dieťa začať?', ILYO_FAQ_VEK ),
 		array(
-			'Od koľkých rokov môže dieťa začať?',
-			ILYO_FAQ_VEK,
+			'Ako postupovať, keď chceme prísť vyskúšať tréning?',
+			'Najlepšie je najprv sa ozvať trénerovi' . $kon . ', ktorý vám odporučí, kedy je najvhodnejšie prísť. Prvý tréning je zadarmo, môžete si ho vyskúšať alebo sa len pozrieť. Ak sa vám bude páčiť, tréner vám vysvetlí ďalší postup.',
 		),
 		array(
-			'Je prvý tréning naozaj zadarmo?',
-			'Áno. Prvý tréning je zadarmo a netreba naň žiadne skúsenosti ani registráciu vopred. Dieťa si taekwondo vyskúša a až potom sa rozhodnete, či chce pokračovať.',
+			'Čo si treba priniesť na prvý tréning?',
+			'Stačí cvičebný úbor (tepláky, tričko) a niečo na pitie. Obuv netreba, cvičí sa naboso na tatami. Na presun zo šatne do telocvične si prineste šľapky.',
 		),
 		array(
-			'Ako sa prihlásiť na prvý tréning?',
-			'Zavolajte alebo napíšte trénerovi' . ( $kon ? ' (' . $kon . ')' : '' ) . '. Poradí vám vhodnú skupinu a čas, kedy prísť. Ak sa tréning páči, vyplníte krátku ' . $a( $prih, 'prihlášku do klubu' ) . '.',
+			'Koľko sa u vás platí?',
+			'Mesačný poplatok za tréningy je 60 €. Ak v danom mesiaci cvičia viacerí členovia rodiny (súrodenci alebo rodič s dieťaťom), majú rodinnú zľavu a platia 50 € na osobu. Ak cvičenec absolvuje v mesiaci 0 až 3 tréningy, platí len minimálny mesačný poplatok 20 €. Všetky poplatky a číslo účtu nájdete v ' . $a( $pop, 'cenníku klubu' ) . '.',
 		),
 		array(
-			'Čo si priniesť na prvý tréning?',
-			'Stačia tepláky, tričko, šľapky do šatne a niečo na pitie. Cvičí sa naboso na tatami. Príďte aspoň 10 minút pred začiatkom tréningu, aby ste sa stihli v pokoji prezliecť a zoznámiť s trénerom.',
+			'Nie je taekwondo pre deti nebezpečné alebo nevhodné?',
+			'Tréningy prebiehajú v špecializovanej telocvični s tatami pod vedením kvalifikovaných trénerov, preto je riziko úrazu nízke a určite nie väčšie ako pri iných športoch. Taekwondo, rovnako ako iné bojové umenia, je pre deti a mládež výborné nielen pre fyzickú prípravu a kondíciu, ale má veľký vplyv aj na celkový rozvoj osobnosti. Na tréningoch kladieme veľký dôraz na disciplínu, rešpekt a sebaovládanie.',
 		),
 		array(
-			'Kedy a kde sú tréningy?',
-			'Všetky tréningy sú v našej telocvični s tatami: ' . esc_html( $adr ) . '. Presné časy každej skupiny nájdete v ' . $a( home_url( '/#treningy' ), 'týždennom rozvrhu tréningov' ) . '. Počas sviatkov a turnajov sa rozvrh môže zmeniť, zmeny uverejňujeme v oznamoch.',
+			'Môžem začať cvičiť taekwondo, aj keď som nikdy netrénoval?',
+			'Samozrejme. Tréningy majú spočiatku nižšiu intenzitu a zameriavajú sa na zlepšenie kondície a nácvik základných techník taekwonda.',
 		),
 		array(
-			'Koľko stojí členstvo v klube?',
-			'Mesačný poplatok je ' . esc_html( ilyo_mod( 'pop_m_price' ) ) . '.' . esc_html( $famt ) . ' Raz ročne sa platí členský poplatok do Športového klubu polície a cvičenci, ktorí idú na súťaže alebo skúšky, platia aj ročný poplatok do Slovenskej asociácie taekwondo WT. Všetky sumy a číslo účtu nájdete v ' . $a( $pop, 'cenníku klubu' ) . '.',
+			'Mám 30 a viac rokov. Nie som už na taekwondo starý?',
+			'Nie, na bojové umenia nie je nikto starý. Cvičenci v zrelšom veku často dokážu lepšie pochopiť princípy a filozofiu taekwonda. Odporúčame kategóriu Fitness taekwondo, kde je tréning zameraný na celkové zlepšenie kondície, nácvik techník taekwonda a sebaobranu.',
 		),
 		array(
-			'Čo ak dieťa v niektorom mesiaci nemôže chodiť?',
-			'Ak cvičenec v mesiaci absolvuje najviac 3 tréningy, platí sa len minimálny mesačný poplatok ' . esc_html( ilyo_mod( 'pop_min_price' ) ) . '. Rovnako sa platí aj cez letné prázdniny v júli a auguste. Ak chcete s tréningami skončiť, dajte nám vopred vedieť a zrušíme registráciu.',
-		),
-		array(
-			'Môžu trénovať aj dospelí a rodičia?',
-			'Áno. Pre dospelých máme skupiny Juniori a seniori (od 14 rokov) a Fitness TKD (od 18 rokov) zamerané na kondíciu a sebaobranu. Ak trénuje rodič spolu s dieťaťom, platí rodinná zľava.',
-		),
-		array(
-			'Môžu u vás trénovať aj ľudia s hendikepom?',
-			'Áno. Od roku 2018 trénujeme aj športovcov s mentálnym či telesným hendikepom v skupine ' . $a( $para, 'Para taekwondo' ) . '. Ozvite sa trénerovi a spoločne nájdeme vhodný tréning.',
+			'Aký je rozdiel medzi taekwondom a inými bojovými umeniami?',
+			'Taekwondo je známe najmä vyspelými a atraktívnymi technikami kopov. Kopy sa síce nacvičujú aj v iných bojových umeniach, no systém výučby kopov je v taekwonde najprepracovanejší.',
 		),
 	);
-	foreach ( $zoznam as $i => $z ) {
+}
+
+/**
+ * Pri prvom otvorení administrácie po aktualizácii:
+ * – na novom webe vytvorí úvodné otázky,
+ * – na webe s otázkami z verzie 1.22 dá pôvodné navrhnuté otázky do koša a pridá nové.
+ * Otázky, ktoré ste pridali sami, ostanú.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_faq_seed_v2' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	update_option( 'ilyo_faq_seed_v2', 1 );
+	update_option( 'ilyo_faq_seed', 1 );
+
+	$stare = array(
+		'Od koľkých rokov môže dieťa začať?', 'Je prvý tréning naozaj zadarmo?', 'Ako sa prihlásiť na prvý tréning?',
+		'Čo si priniesť na prvý tréning?', 'Kedy a kde sú tréningy?', 'Koľko stojí členstvo v klube?',
+		'Čo ak dieťa v niektorom mesiaci nemôže chodiť?', 'Môžu trénovať aj dospelí a rodičia?', 'Môžu u vás trénovať aj ľudia s hendikepom?',
+	);
+	foreach ( get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => 'any' ) ) as $q ) {
+		if ( in_array( $q->post_title, $stare, true ) ) { wp_trash_post( $q->ID ); }
+	}
+	$ostali = wp_list_pluck( get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => 'any' ) ), 'post_title' );
+	foreach ( ilyo_faq_zoznam() as $i => $z ) {
+		if ( in_array( $z[0], $ostali, true ) ) { continue; }
 		wp_insert_post( array(
 			'post_type'    => 'otazka',
 			'post_status'  => 'publish',
