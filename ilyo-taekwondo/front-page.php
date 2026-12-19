@@ -92,13 +92,23 @@ if ( $coaches ) : ?>
 <section id="treneri" style="overflow:hidden">
 	<div class="frag" data-p=".12" style="right:-4%;top:10px;font-size:clamp(100px,16vw,230px)" aria-hidden="true">Taekwon<span style="-webkit-text-stroke-color:rgba(224,18,27,.2)">do</span></div>
 	<div class="wrap"><div class="sh"><div><span class="kick">Náš tím</span><h2>Tréneri</h2></div></div>
-		<div class="coaches">
-			<?php foreach ( $coaches as $c ) : $head = ilyo_meta( 'hlavny', $c->ID ); ?>
+		<?php
+		$ilyo_coach = function ( $c, $head ) {
+			$kv = (string) ilyo_meta( 'kvalifikacia', $c->ID );
+			if ( $head ) { $kv = preg_replace( '/^\s*Hlavný tréner\s*[·,\-–]?\s*/u', '', $kv ); }
+			?>
 			<div class="coach<?php echo $head ? ' head' : ''; ?>">
-				<div class="av"><?php echo has_post_thumbnail( $c ) ? get_the_post_thumbnail( $c, 'large', array( 'alt' => esc_attr( get_the_title( $c ) ), 'loading' => 'lazy', 'sizes' => '(max-width: 900px) 50vw, 300px' ) ) : esc_html( ilyo_initials( get_the_title( $c ) ) ); // phpcs:ignore ?></div>
-				<div class="tx"><b><?php echo esc_html( get_the_title( $c ) ); ?></b><?php if ( ilyo_meta( 'dan', $c->ID ) ) : ?><span class="dan"><?php echo esc_html( ilyo_meta( 'dan', $c->ID ) ); ?></span><?php endif; ?><small><?php echo esc_html( ilyo_meta( 'kvalifikacia', $c->ID ) ); ?></small></div>
+				<div class="av"><?php echo has_post_thumbnail( $c ) ? get_the_post_thumbnail( $c, 'large', array( 'alt' => esc_attr( get_the_title( $c ) ), 'loading' => 'lazy', 'sizes' => $head ? '(max-width: 900px) 40vw, 340px' : '(max-width: 900px) 50vw, 240px' ) ) : esc_html( ilyo_initials( get_the_title( $c ) ) ); // phpcs:ignore ?></div>
+				<div class="tx"><?php if ( $head ) : ?><span class="kk">Hlavný tréner</span><?php endif; ?><b><?php echo esc_html( get_the_title( $c ) ); ?></b><?php if ( ilyo_meta( 'dan', $c->ID ) ) : ?><span class="dan"><?php echo esc_html( ilyo_meta( 'dan', $c->ID ) ); ?></span><?php endif; ?><small><?php echo esc_html( $kv ); ?></small></div>
 			</div>
-			<?php endforeach; ?>
+			<?php
+		};
+		$hlavni = array_values( array_filter( $coaches, function ( $c ) { return (bool) ilyo_meta( 'hlavny', $c->ID ); } ) );
+		$ostatni = array_values( array_filter( $coaches, function ( $c ) { return ! ilyo_meta( 'hlavny', $c->ID ); } ) );
+		foreach ( $hlavni as $c ) { $ilyo_coach( $c, true ); }
+		?>
+		<div class="coaches">
+			<?php foreach ( $ostatni as $c ) { $ilyo_coach( $c, false ); } ?>
 		</div>
 	</div>
 </section>
