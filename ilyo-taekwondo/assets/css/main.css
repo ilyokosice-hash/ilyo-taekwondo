@@ -404,3 +404,19 @@ body.lb-open{overflow:hidden}
 /* Prihláška nových členov: tlačidlá (od v1.13), formulár je v prihlaska.css */
 .zacat-prih{margin-top:26px;justify-content:center}
 .pq .actions{margin-top:22px}
+/* podporovatelia */
+.podpor{border-top:1px solid var(--line)}
+.pp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pp[data-n="1"]{grid-template-columns:minmax(0,320px)}.pp[data-n="2"]{grid-template-columns:repeat(2,minmax(0,320px))}.pp[data-n="3"]{grid-template-columns:repeat(3,1fr)}
+.pc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;color:#15171c;transition:.25s}
+a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40,.35)}
+.pl{flex:1;display:flex;align-items:center;justify-content:center;min-height:130px;padding:16px 14px}
+.pl img{max-width:100%;max-height:96px;width:auto;height:auto;object-fit:contain}
+.pl b{font-family:Oswald;text-transform:uppercase;font-size:22px;text-align:center;line-height:1.15}
+.pr{list-style:none;padding:0 14px 14px;margin-top:-4px;font-size:14px}
+.pr li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-top:1px dashed var(--line)}.pr li:first-child{border-top:0}
+.pr b{white-space:nowrap;min-width:72px;font-weight:600}.pr span{color:var(--muted)}
+.ps{background:#0f1f45;color:#fff;border-radius:12px;padding:13px 10px;text-align:center;font-family:Oswald;font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.ps small{font-family:Inter;font-weight:500;font-size:13px;opacity:.75;margin-right:8px;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:900px){.pp,.pp[data-n="3"]{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pp,.pp[data-n]{grid-template-columns:1fr}.pl{min-height:104px;padding:14px}.pl img{max-height:76px}.ps{font-size:24px}}

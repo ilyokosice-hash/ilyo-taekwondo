@@ -34,6 +34,16 @@ function ilyo_fields() {
 			),
 			'note'   => 'Fotku pridajte cez „Obrázok príspevku“ vpravo. Bez fotky sa zobrazia iniciály. Poradie nastavíte v poli „Poradie“ (menšie číslo = skôr).',
 		),
+		'podporovatel' => array(
+			'title'  => 'Údaje o podporovateľovi',
+			'fields' => array(
+				'rok'    => array( 'label' => 'Rok podpory', 'type' => 'number', 'help' => 'Na webe sa zobrazia podporovatelia z najnovšieho roka. Keď pridáte podporovateľov za nový rok, starší sa sami skryjú (ostanú tu v zozname).' ),
+				'suma'   => array( 'label' => 'Suma', 'type' => 'text', 'placeholder' => 'napr. 42 948 €', 'help' => 'Nechajte prázdne, ak sumu nechcete zverejniť.' ),
+				'rozpis' => array( 'label' => 'Rozpis (nepovinné)', 'type' => 'textarea', 'placeholder' => "5 962 € – Fond mládeže\n2 000 € – Fond aktivít", 'help' => 'Ak podpora prišla z viacerých fondov, každý na nový riadok: suma – názov. Suma vyššie sa potom zobrazí ako „Spolu“.' ),
+				'odkaz'  => array( 'label' => 'Web podporovateľa (nepovinné)', 'type' => 'url', 'placeholder' => 'https://' ),
+			),
+			'note'   => 'Logo nahrajte cez „Obrázok príspevku“ vpravo (najlepšie PNG na bielom alebo priehľadnom pozadí). Bez loga sa zobrazí názov. Poradie nastavíte v poli „Poradie“ vpravo (menšie číslo = skôr).',
+		),
 		'skupina' => array(
 			'title'  => 'Údaje o skupine',
 			'fields' => array(

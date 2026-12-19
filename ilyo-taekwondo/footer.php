@@ -61,9 +61,16 @@
 			?>
 		</div>
 	</div>
-	<?php $sp = array_filter( array_map( 'trim', explode( ',', ilyo_mod( 'sponsors' ) ) ) ); if ( $sp ) : ?>
+	<?php
+	$sp  = array_filter( array_map( 'trim', explode( ',', ilyo_mod( 'sponsors' ) ) ) );
+	$spt = ilyo_mod( 'sponsors_t' );
+	if ( function_exists( 'ilyo_podporovatelia' ) && ilyo_podporovatelia() ) {
+		$sp  = wp_list_pluck( ilyo_podporovatelia(), 'post_title' );
+		$spt = 'Podporovatelia' . ( ilyo_podpor_rok() ? ' ' . ilyo_podpor_rok() : '' );
+	}
+	if ( $sp ) : ?>
 	<div class="spons">
-		<?php if ( ilyo_mod( 'sponsors_t' ) ) : ?><h4><?php echo esc_html( ilyo_mod( 'sponsors_t' ) ); ?></h4><?php endif; ?>
+		<?php if ( $spt ) : ?><h4><?php echo esc_html( $spt ); ?></h4><?php endif; ?>
 		<div><?php foreach ( $sp as $s ) { echo '<span>' . esc_html( $s ) . '</span>'; } ?></div>
 	</div>
 	<?php endif; ?>

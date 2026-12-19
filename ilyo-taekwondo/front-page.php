@@ -178,7 +178,7 @@ if ( $coaches ) : ?>
 <?php endif; ?>
 
 <?php // GALÉRIA – posledné fotky z médií
-$imgs = get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'post_status' => 'inherit', 'numberposts' => 5 ) );
+$imgs = get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'post_status' => 'inherit', 'numberposts' => 5, 'post__not_in' => function_exists( 'ilyo_podpor_logo_ids' ) ? ilyo_podpor_logo_ids() : array() ) );
 $gurl = ilyo_mod( 'gal_url' );
 ?>
 <section style="overflow:hidden">
@@ -201,6 +201,8 @@ $gurl = ilyo_mod( 'gal_url' );
 </section>
 
 <?php echo $belt; // phpcs:ignore ?>
+
+<?php if ( function_exists( 'ilyo_podpor_sekcia' ) ) { ilyo_podpor_sekcia(); } ?>
 
 <!-- KONTAKT -->
 <section id="kontakt" style="background:var(--bg2);overflow:hidden">

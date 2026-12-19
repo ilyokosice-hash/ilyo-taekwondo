@@ -20,6 +20,7 @@ Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a
 | **Turnaje** | Termíny turnajov a výsledky s medailami | Úvod: sekcia Turnaje, stránka `/turnaje/` |
 | **Tréneri** | Trénerský tím | Úvod: sekcia Tréneri |
 | **Tréningové skupiny** | Rozvrh tréningov | Úvod: sekcia Tréningy |
+| **Podporovatelia** | Kto klub podporil, logo a suma | Úvod: sekcia Podporovatelia klubu, päta |
 | **Médiá** | Fotky | Úvod: Galéria (posledných 5 nahratých fotiek) |
 | **Prispôsobiť → Kde trénujeme** | Fotky telocvične (max. 6) | Úvod: sekcia Kde trénujeme |
 | **Vzhľad → Prispôsobiť → ILYO – obsah stránky** | Texty úvodu, čísla, kontakty, mapa, päta | Celý web |
@@ -204,3 +205,15 @@ Stránka **/povinne-zverejnovanie/** sa vytvorí sama a odkaz na ňu je v päte 
 **Kategórie** (Povinné zverejňovanie → Kategórie) sú pripravené: Stanovy a základné dokumenty, Výročné správy a účtovné závierky, Zápisnice z valného zhromaždenia, Verejné prostriedky – dotácie a granty, MCRaŠ, Zmluvy, objednávky a faktúry, Zverejnenie faktúr a objednávok, Ostatné dokumenty. Môžete ich premenovať, zmazať aj pridať nové. Pole **Poradie** určuje, v akom poradí sa zobrazia (menšie číslo = vyššie). Na stránke a v päte sa ukážu len kategórie, v ktorých je aspoň jeden dokument.
 
 Úvodný text stránky zmeníte v **Stránky → Povinné zverejňovanie** (čo napíšete do editora, zobrazí sa pod nadpisom namiesto predvoleného textu).
+
+## Podporovatelia klubu (od verzie 1.21)
+
+Na úvodnej stránke (pred Kontaktom) je sekcia **Podporovatelia klubu 2026** s logami a sumami. Mená sú aj v päte webu. Po nahratí verzie 1.21 sa pri prvom otvorení administrácie samé vytvoria štyria podporovatelia za rok 2026 (MV SR, Mesto Košice, SPP, Nadácia Tipsport) aj s logami.
+
+**Úprava:** v ľavom menu **Podporovatelia** kliknite na podporovateľa a zmeňte sumu, rozpis alebo logo (vpravo **Obrázok príspevku**).
+
+**Nový podporovateľ:** **Podporovatelia → Pridať podporovateľa**. Vyplňte názov, **Rok podpory**, **Sumu**, vpravo nahrajte logo a kliknite **Publikovať**. Ak podpora prišla z viacerých fondov (ako pri Meste Košice), do **Rozpisu** napíšte každý fond na nový riadok v tvare `5 962 € – Fond mládeže`. Suma sa potom zobrazí ako „Spolu“.
+
+**Nový rok:** stačí pridať podporovateľov s novým rokom (napr. 2027). Web zobrazí vždy len najnovší rok a nadpis sa zmení sám. Starší podporovatelia ostanú v administrácii, na webe sa skryjú.
+
+**Poradie** kariet nastavíte v poli **Poradie** vpravo (menšie číslo = skôr). Logá podporovateľov sa nezobrazujú v Galérii.
