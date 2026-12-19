@@ -21,14 +21,18 @@ add_action( 'init', function () {
 		'rewrite'     => array( 'slug' => 'turnaj' ),
 	) );
 
-	register_post_type( 'trener', $base + array(
+	register_post_type( 'trener', array_merge( $base, array(
 		'labels'       => ilyo_labels( 'Tréneri', 'Tréner', 'nového trénera' ),
 		'menu_icon'    => 'dashicons-groups',
 		'supports'     => array( 'title', 'thumbnail', 'page-attributes' ),
 		'has_archive'  => false,
+		// Tréneri nemajú vlastné stránky: nesmú byť verejní, inak sa dostanú do mapy webu (sitemap) ako ?trener=…
+		'public'       => false,
+		'show_ui'      => true,
+		'show_in_menu' => true,
 		'publicly_queryable' => false,
 		'rewrite'      => false,
-	) );
+	) ) );
 
 	register_post_type( 'skupina', $base + array(
 		'labels'       => ilyo_labels( 'Tréningové skupiny', 'Skupina', 'novú skupinu' ),

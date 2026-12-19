@@ -8,6 +8,7 @@
 			<?php $fn = explode( '|', ilyo_mod( 'foot_name' ) ); ?>
 			<div class="fname"><?php echo implode( '<br class="fbr"> ', array_map( 'ilyo_accent', array_map( 'trim', $fn ) ) ); // phpcs:ignore ?></div>
 			<?php if ( ilyo_mod( 'foot_about' ) ) : ?><p class="fabout"><?php echo esc_html( ilyo_mod( 'foot_about' ) ); ?></p><?php endif; ?>
+			<?php echo function_exists( 'ilyo_soc_html' ) ? ilyo_soc_html( 'soc-foot' ) : ''; // phpcs:ignore ?>
 		</div>
 	</div>
 	<div class="fgrid">
@@ -18,7 +19,7 @@
 			} else {
 				$l = array( 'Kalendár akcií' => get_post_type_archive_link( 'turnaj' ) );
 				if ( function_exists( 'ilyo_vys_url' ) && ilyo_vys_url() ) { $l['Výsledky'] = ilyo_vys_url(); }
-				$l['Oznamy'] = get_post_type_archive_link( 'oznam' );
+				if ( ! function_exists( 'ilyo_ma_oznamy' ) || ilyo_ma_oznamy() ) { $l['Oznamy'] = get_post_type_archive_link( 'oznam' ); }
 				if ( ilyo_poplatky_url() ) { $l[ ilyo_mod( 'pop_title' ) ] = ilyo_poplatky_url(); }
 				if ( function_exists( 'ilyo_prihlaska_url' ) && ilyo_prihlaska_url() ) { $l['Prihláška do klubu'] = ilyo_prihlaska_url(); }
 				echo '<ul>';

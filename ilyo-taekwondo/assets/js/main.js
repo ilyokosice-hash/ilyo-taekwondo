@@ -11,6 +11,16 @@
 		var d = Math.ceil((t - new Date()) / 864e5);
 		el.textContent = d > 0 ? d : (d === 0 ? 'dnes' : '–');
 	});
+	// mapa sa načíta zo stránok Google až po kliknutí (bez súhlasu sa návštevník s Googlom nespája)
+	document.querySelectorAll('[data-map]').forEach(function (m) {
+		var b = m.querySelector('.map-on');
+		if (!b) return;
+		b.addEventListener('click', function () {
+			var f = document.createElement('iframe');
+			f.title = 'Mapa'; f.src = m.getAttribute('data-map'); f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+			m.classList.remove('map-off'); m.classList.add('has-map'); m.innerHTML = ''; m.appendChild(f);
+		});
+	});
 	// zväčšenie fotky po kliknutí (galérie s atribútom data-lb)
 	document.querySelectorAll('[data-lb]').forEach(function (g) {
 		var links = [].slice.call(g.querySelectorAll('a[href]'));

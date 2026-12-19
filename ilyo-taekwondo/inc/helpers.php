@@ -237,20 +237,14 @@ function ilyo_link( $key, $fallback = '#' ) {
 
 /** Predvolené menu, keď nie je priradené. */
 function ilyo_fallback_menu() {
-	$items = array(
-		'O klube'  => home_url( '/#top' ),
-		'Novinky'  => home_url( '/#novinky' ),
-		'Kalendár' => home_url( '/#turnaje' ),
-		'Tréningy' => home_url( '/#treningy' ),
-		'Tréneri'  => home_url( '/#treneri' ),
-		'Kontakt'  => home_url( '/#kontakt' ),
-	);
-	if ( function_exists( 'ilyo_vys_url' ) && ilyo_vys_url() ) {
-		$items = array_slice( $items, 0, 3, true ) + array( 'Výsledky' => ilyo_vys_url() ) + array_slice( $items, 3, null, true );
-	}
-	if ( function_exists( 'ilyo_poplatky_url' ) && ilyo_poplatky_url() ) {
-		$items = array_slice( $items, 0, 5, true ) + array( ilyo_mod( 'pop_title' ) => ilyo_poplatky_url() ) + array_slice( $items, 5, null, true );
-	}
+	// Poradie zodpovedá poradiu sekcií na úvodnej stránke.
+	$items = array( 'O klube' => home_url( '/#top' ), 'Tréningy' => home_url( '/#treningy' ) );
+	if ( function_exists( 'ilyo_poplatky_url' ) && ilyo_poplatky_url() ) { $items[ ilyo_mod( 'pop_title' ) ] = ilyo_poplatky_url(); }
+	$items['Tréneri']  = home_url( '/#treneri' );
+	$items['Kalendár'] = home_url( '/#turnaje' );
+	if ( function_exists( 'ilyo_vys_url' ) && ilyo_vys_url() ) { $items['Výsledky'] = ilyo_vys_url(); }
+	$items['Novinky'] = home_url( '/#novinky' );
+	$items['Kontakt'] = home_url( '/#kontakt' );
 	echo '<ul class="menu">';
 	foreach ( $items as $label => $url ) {
 		echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
@@ -261,8 +255,7 @@ function ilyo_fallback_menu() {
 
 /** Dlaždica novinky. */
 function ilyo_post_card( $big = false ) {
-	$cats = get_the_category();
-	$cat  = $cats ? $cats[0]->name : '';
+	$cat  = function_exists( 'ilyo_post_cat_name' ) ? ilyo_post_cat_name() : '';
 	$has  = has_post_thumbnail();
 	?>
 	<a class="post tile<?php echo $big ? ' big' : ''; ?>" href="<?php the_permalink(); ?>">

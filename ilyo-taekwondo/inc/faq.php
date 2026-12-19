@@ -75,6 +75,7 @@ function ilyo_faq_sekcia() {
 			<?php if ( ilyo_mod( 'faq_text' ) ) : ?><p><?php echo esc_html( ilyo_mod( 'faq_text' ) ); ?></p><?php endif; ?>
 			<?php if ( ilyo_mod( 'phone' ) ) : ?><a class="btn" href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>">Zavolať trénerovi</a><?php endif; ?>
 			<?php if ( ilyo_mod( 'otazka_on' ) ) : ?><a class="more fq-ask" href="#opytat-sa">Opýtať sa písomne</a><?php endif; ?>
+			<?php if ( function_exists( 'ilyo_rec_ma_sekciu' ) && ! ilyo_rec_ma_sekciu() ) : ?><p class="fq-rec"><a href="<?php echo esc_url( ilyo_rec_url() ); ?>" target="_blank" rel="noopener">Prečítajte si recenzie rodičov na Google →</a></p><?php endif; ?>
 		</div>
 		<div class="fq-l">
 			<?php foreach ( $ff as $i => $q ) :

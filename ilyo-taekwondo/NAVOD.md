@@ -23,8 +23,9 @@ Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a
 | **Podporovatelia** | Kto klub podporil, logo a suma | Úvod: sekcia Podporovatelia klubu, päta |
 | **Recenzie** | Recenzie rodičov a členov z Google | Úvod: sekcia Čo o nás hovoria rodičia a členovia, pred Častými otázkami |
 | **Časté otázky** | Otázky a odpovede pre rodičov | Úvod: sekcia Časté otázky pred Kontaktom, odkaz v päte |
-| **Médiá** | Fotky | Úvod: Galéria (posledných 5 nahratých fotiek) |
-| **Prispôsobiť → Kde trénujeme** | Fotky telocvične (max. 6) | Úvod: sekcia Kde trénujeme |
+| **Médiá** + **Prispôsobiť → Galéria** | Fotky | Úvod: Galéria (5 vybraných fotiek; kým nevyberiete, posledné nahraté fotky bez plagátov k akciám, log a fotiek trénerov) |
+| **Prispôsobiť → Kde trénujeme** | Fotky telocvične (max. 6) | Úvod: sekcia Kontakt, pod mapou |
+| **Prispôsobiť → Sociálne siete** | Odkazy na Facebook, Instagram, TikTok, YouTube | Ikonky v hornom páse a v päte |
 | **Vzhľad → Prispôsobiť → ILYO – obsah stránky** | Texty úvodu, čísla, kontakty, mapa, päta | Celý web |
 
 ## 3. Pridanie novinky
@@ -260,3 +261,13 @@ Nadpis a text sekcie zmeníte vo **Vzhľad → Prispôsobiť → ILYO – obsah 
 - Všetky otázky sú v menu **Časté otázky › Otázky z webu**. Dajú sa označiť ako zodpovedané a jedným klikom pridať medzi Časté otázky (vytvorí sa koncept, doplníte odpoveď a zverejníte).
 
 **Ochrana proti spamu** (bez captchy): skryté pole pre robotov, minimálny čas vyplnenia, kontrola cez JavaScript a najviac 5 odoslaní za hodinu z jedného pripojenia. Podozrivé otázky prídu s označením *[skontrolovať]*, podozrivým prihláseniam na odber sa potvrdzovací e-mail neposiela.
+
+## Zmeny vo verzii 1.28
+
+- Poradie úvodu: úvod → tréningy → ako začať → tréneri → kalendár → rebríček → novinky → galéria → časté otázky → (recenzie) → podporovatelia → kontakt s fotkami telocvične.
+- Odber noviniek e-mailom je len v päte (predtým aj pod novinkami).
+- Odkaz „Všetky novinky“ vedie na novú stránku **/novinky/**, ktorú si téma vytvorí sama.
+- Kategória „Nezaradené“ sa pri novinkách nezobrazuje.
+- Odkaz Oznamy v päte sa ukáže, len keď je zverejnený aspoň jeden oznam.
+- Písma sú uložené priamo v téme a mapa Google sa načíta až po kliknutí na **Zobraziť mapu** (návštevník sa bez súhlasu nespája s Googlom).
+- Sekcia recenzií sa ukáže, až keď pridáte recenziu alebo vyplníte hodnotenie na Google. Dovtedy je odkaz na recenzie v Častých otázkach.

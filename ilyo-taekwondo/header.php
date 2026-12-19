@@ -13,6 +13,7 @@
 		<?php if ( ilyo_mod( 'gym' ) ) : ?><span class="gym">📍 <?php echo esc_html( strtok( ilyo_mod( 'gym' ), '(' ) ); ?></span><?php endif; ?>
 		<?php if ( ilyo_mod( 'phone' ) ) : ?><a href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>">☎ <?php echo esc_html( ilyo_mod( 'phone' ) ); ?></a><?php endif; ?>
 		<?php if ( ilyo_mod( 'email' ) ) : ?><a href="mailto:<?php echo esc_attr( ilyo_mod( 'email' ) ); ?>"><?php echo esc_html( ilyo_mod( 'email' ) ); ?></a><?php endif; ?>
+		<?php echo function_exists( 'ilyo_soc_html' ) ? ilyo_soc_html( 'soc-top' ) : ''; // phpcs:ignore ?>
 	</div>
 </div></div>
 <header><div class="wrap nav">

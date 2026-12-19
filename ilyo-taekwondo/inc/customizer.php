@@ -134,9 +134,7 @@ add_action( 'customize_register', function ( $wp ) {
 		) ),
 		'ilyo_pop' => array( 'Poplatky (cenník)', ilyo_poplatky_fields() ),
 		'ilyo_prih' => array( 'Prihláška nových členov', ilyo_prih_fields() ),
-		'ilyo_gal' => array( 'Galéria', array(
-			'gal_url' => array( 'Odkaz „Všetky albumy“', 'text', 'Galéria na úvode ukazuje 5 posledných fotiek z Médií.' ),
-		) ),
+		'ilyo_gal' => array( 'Galéria', ilyo_gal_fields() ),
 		'ilyo_rec' => array( 'Recenzie', array(
 			'rec_kick'       => array( 'Malý nadpis', 'text' ),
 			'rec_title'      => array( 'Nadpis', 'text' ),

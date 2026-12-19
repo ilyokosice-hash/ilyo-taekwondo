@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ILYO_VER', '1.27.15' );
+define( 'ILYO_VER', '1.28.0' );
 define( 'ILYO_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/helpers.php';
@@ -26,6 +26,9 @@ require_once __DIR__ . '/inc/odber.php';
 require_once __DIR__ . '/inc/otazky-web.php';
 require_once __DIR__ . '/inc/seed.php';
 require_once __DIR__ . '/inc/aktualizacie.php';
+require_once __DIR__ . '/inc/novinky.php';
+require_once __DIR__ . '/inc/galeria.php';
+require_once __DIR__ . '/inc/socialne-siete.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -44,7 +47,8 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'ilyo-fonts', 'https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap', array(), null );
+	// Písma sú uložené priamo v téme, návštevník sa nespája so serverom Google (GDPR).
+	wp_enqueue_style( 'ilyo-fonts', ILYO_URI . '/assets/css/fonts.css', array(), ILYO_VER );
 	wp_enqueue_style( 'ilyo-main', ILYO_URI . '/assets/css/main.css', array(), ILYO_VER );
 	wp_enqueue_script( 'ilyo-main', ILYO_URI . '/assets/js/main.js', array(), ILYO_VER, true );
 	if ( is_post_type_archive( 'turnaj' ) && function_exists( 'ilyo_kal_data' ) && ilyo_kal_data() ) {
