@@ -119,6 +119,17 @@ add_action( 'admin_init', function () {
 	}
 }, 5 );
 
+/* Jednorazovo (1.31.10): meno hlavného trénera bez titulu „Ing.“. */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_trener_bez_ing' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	update_option( 'ilyo_trener_bez_ing', 1 );
+	foreach ( get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any' ) ) as $t ) {
+		if ( preg_match( '/^\s*Ing\.\s*(Pavel\s+Ižarik.*)$/u', $t->post_title, $m ) ) {
+			wp_update_post( array( 'ID' => $t->ID, 'post_title' => $m[1] ) );
+		}
+	}
+}, 5 );
+
 /*
  * Pri otvorení administrácie nastaví trénerom pribalené fotky.
  * Ak sa fotka v téme zmení (nová verzia), vymení ju – ale len vtedy,
