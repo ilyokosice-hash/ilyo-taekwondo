@@ -30,6 +30,7 @@ function ilyo_poplatky_defaults() {
 		'pop_ind_text' => 'Tréning, kde jeden tréner vedie najviac 2 cvičencov. Zameranie si určíte vy (alebo rodič), prípadne ho odporučí tréner. Individuálny prístup pomáha rýchlejšie napredovať.',
 		'pop_year'     => "10 € | ŠKP | Ročný poplatok do Športového klubu polície | Povinný pre každého člena klubu.\n35 € | SATKD WT | Ročný poplatok do Slovenskej asociácie taekwondo WT | Platí každý člen, ktorý ide na akciu SATKD alebo na skúšky.",
 		'pop_exam'     => "35 € | 9. – 5. gup | bielo-žltý až zeleno-modrý opasok\n40 € | 4. – 1. gup | od modrého opasku\n55 € | skúška o 2 stupne | biely → žltý alebo žltý → zelený",
+		'pop_exam_valid' => 'Platné od 1. januára 2027',
 		'pop_exam_note' => 'Opasok nie je zahrnutý v poplatku za skúšky.',
 		'pop_outro'    => '',
 	);
@@ -67,6 +68,7 @@ function ilyo_poplatky_fields() {
 		'pop_ind_text'  => array( 'Individuálny tréning – text', 'textarea' ),
 		'pop_year'      => array( 'Ročné poplatky', 'textarea', 'Jeden riadok = jeden poplatok: suma | skratka | popis | kto platí. Prázdne pole = časť sa nezobrazí.' ),
 		'pop_exam'      => array( 'Skúšky technickej vyspelosti', 'textarea', 'Jeden riadok = jedna skúška: suma | stupeň | opasky. Prázdne pole = časť sa nezobrazí.' ),
+		'pop_exam_valid' => array( 'Skúšky – platnosť cien', 'text', 'Zobrazí sa vedľa nadpisu skúšok. Prázdne pole = nezobrazí sa.' ),
 		'pop_exam_note' => array( 'Skúšky – poznámka', 'text' ),
 		'pop_outro'     => array( 'Text na konci stránky (nepovinné)', 'textarea', 'Ďalší text môžete napísať aj priamo do stránky Poplatky (Stránky › Poplatky), zobrazí sa pod cenníkom.' ),
 	);
@@ -207,7 +209,7 @@ function ilyo_poplatky_render() {
 
 			<?php $ex = ilyo_pipe_rows( ilyo_mod( 'pop_exam' ) ); if ( $ex ) : ?>
 			<div class="pblock">
-				<h2 class="ph2">Skúšky technickej vyspelosti</h2>
+				<h2 class="ph2">Skúšky technickej vyspelosti<?php if ( ilyo_mod( 'pop_exam_valid' ) ) : ?> <span class="pvalid pvalid-in"><?php echo esc_html( ilyo_mod( 'pop_exam_valid' ) ); ?></span><?php endif; ?></h2>
 				<div class="prow">
 					<?php foreach ( $ex as $r ) : ?>
 					<div class="pcard tile pmini">

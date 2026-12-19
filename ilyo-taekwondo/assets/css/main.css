@@ -635,3 +635,4 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .alb-tx small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 @media(max-width:900px){.albs{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.albs{grid-template-columns:1fr;gap:12px}}
+.ph2 .pvalid-in{font-family:Inter,sans-serif;text-transform:none;font-size:13px;vertical-align:middle;margin:0 0 0 10px;position:relative;top:-3px;background:var(--red)}
