@@ -1,0 +1,104 @@
+<?php
+/**
+ * Stránka O klube: história, úspechy, hlavný tréner a čo je taekwondo.
+ *
+ * Téma si stránku vytvorí sama a vloží do nej úvodný text. Text sa potom
+ * upravuje bežne v Stránky › O klube. Riadky zoznamov v tvare „rok – text“
+ * sa na webe zobrazia ako časová os (rok je hrubým písmom).
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+/** Úvodný obsah stránky (z podkladov klubu, december 2026). */
+function ilyo_oklube_obsah() {
+	$li = function ( $rows ) {
+		$h = "<!-- wp:list -->\n<ul class=\"wp-block-list\">";
+		foreach ( $rows as $r ) { $h .= '<!-- wp:list-item --><li><strong>' . $r[0] . '</strong> – ' . $r[1] . '</li><!-- /wp:list-item -->'; }
+		return $h . "</ul>\n<!-- /wp:list -->\n\n";
+	};
+	$p = function ( $t ) { return "<!-- wp:paragraph -->\n<p>" . $t . "</p>\n<!-- /wp:paragraph -->\n\n"; };
+	$h = function ( $t ) { return "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . $t . "</h2>\n<!-- /wp:heading -->\n\n"; };
+
+	return $p( 'Oddiel ILYO Taekwondo je v súčasnosti najväčší klub Slovenskej asociácie taekwondo WT. Nejde nám však len o počet, ale aj o kvalitu. Tú podčiarkuje 10 titulov „Klub roka Slovenskej asociácie taekwondo“ a fakt, že klub pod vedením trénera Ing. Pavla Ižarika je už dlhé roky výrazným dodávateľom pretekárov do reprezentačných tímov.' )
+		. $p( 'Klub oficiálne vznikol v roku 1993 vstupom do Športového klubu polície Košice. Spočiatku pracoval len s juniormi a seniormi, od roku 1996 aj s deťmi. Dnes má klub približne 300 cvičencov rozdelených do 8 kategórií podľa veku a technickej vyspelosti.' )
+		. $p( 'Okrem tréningov a účasti na turnajoch klub organizuje sústredenia, školenia a letné tábory.' )
+		. $h( 'Úspechy klubu' )
+		. $li( array(
+			array( '2026', 'Majstrovstvá SR: absolútny majster Slovenska (obhajoba titulu)' ),
+			array( '2026', 'Majstrovstvá SR: 2. miesto v kyorugi tímov' ),
+			array( '2026', 'Liga a Extraliga SATKD v kyorugi: 1. miesto' ),
+			array( '2026', 'Liga SATKD v poomsae: 3. miesto' ),
+			array( '2025', 'Majstrovstvá SR v kyorugi a poomsae: absolútny majster Slovenska' ),
+			array( '2025', 'Liga SATKD v kyorugi: 1. miesto' ),
+			array( '2015', 'Majstrovstvá SR: 3. miesto v celkovom hodnotení klubov' ),
+			array( '2015', 'Univerzitné majstrovstvá Európy, Opatija: Dávid Sajko 2. miesto, Boris Lieskovský 3. miesto' ),
+			array( '2015', 'Spanish Open, Castellón: Sára Sekelová 3. miesto' ),
+			array( '2014', 'Majstrovstvá SR: 1. miesto v celkovom hodnotení klubov' ),
+			array( '2014', 'Majstrovstvá Európy do 21 rokov: Gabriela Bohušová a Dávid Sajko 5. miesto' ),
+			array( '2010', 'British A-Class Open, Manchester: Boris Lieskovský 1. miesto' ),
+			array( '2009', 'Majstrovstvá Európy juniorov, Trelleborg: Boris Lieskovský postup do štvrťfinále (5. miesto)' ),
+			array( '2009', 'A-Class turnaje, Boris Lieskovský: Dutch Open 1. miesto, Austrian Open 2. miesto, Belgian Open 3. miesto' ),
+			array( '2003', 'Majstrovstvá Európy juniorov, Atény: Helena Kalafusová postup do štvrťfinále' ),
+			array( '2000 – 2008', 'Klub roka Slovenskej asociácie taekwondo' ),
+			array( '1999', 'Klub roka: 2. miesto' ),
+		) )
+		. $h( 'História klubu' )
+		. $li( array(
+			array( '1993', 'vstup do Športového klubu polície Košice, oficiálny vznik klubu' ),
+			array( '1995', 'účasť na 1. otvorených Majstrovstvách SR v Bratislave' ),
+			array( '1996', 'začiatok spolupráce s kórejským majstrom Chang Jae Hee, prví detskí cvičenci' ),
+			array( '2000', 'organizácia 3. Slovak Open v Košiciach' ),
+			array( '2002', 'vytvorenie Centra talentovanej mládeže' ),
+			array( '2004 – 2015', 'letný tábor Ilyo Camp' ),
+			array( '2005', 'tréningový pobyt na Kyung Hee University v Kórei' ),
+			array( '2005, 2006', 'organizácia medzinárodného turnaja olympijských nádejí CEFTA' ),
+			array( '2007 – 2022', 'organizácia medzinárodného turnaja Ilyo Cup' ),
+			array( '2018', 'začiatok tréningov para taekwonda pre športovcov s hendikepom' ),
+		) )
+		. $h( 'Hlavný tréner' )
+		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho pretekári 3 medaily a sám vyhral. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR.' )
+		. $li( array(
+			array( '1991', 'začiatok trénovania taekwonda' ),
+			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
+			array( '1995', 'majster SR na 1. otvorených MSR v Bratislave' ),
+			array( '1998', 'II. trénerská trieda taekwondo' ),
+			array( '2000 – 2008', 'tréner reprezentácie SR' ),
+			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
+			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
+		) )
+		. $h( 'Čo je taekwondo' )
+		. $p( '<strong>Tae</strong> znamená kop, <strong>kwon</strong> päsť a <strong>do</strong> cestu, metódu či filozofiu života. Taekwondo teda znamená „umenie kopu a úderu“, „umenie neozbrojeného boja“.' )
+		. $p( 'Cvičenec sa učí techniky sebaobrany: údery, kopy, bloky, úskoky, úhyby a výskoky. Taekwondo je však viac ako fyzický dril. Na základe disciplíny buduje spôsob myslenia a vzor pre život. Rozvíja telo aj ducha a veľký dôraz kladie na morálny charakter cvičenca.' )
+		. $p( 'Ako forma sebaobrany vzniklo spojením bojových štýlov, ktoré v Kórei existovali posledných 2000 rokov, a niektorých štýlov z okolitých krajín. Prevzalo prudké priamočiare pohyby a údery z karate a kruhové pohyby z kung-fu a spojilo ich s prirodzenými technikami kopov.' );
+}
+
+/** ID stránky O klube. */
+function ilyo_oklube_page_id() {
+	$id = (int) get_option( 'ilyo_oklube_page' );
+	if ( $id && 'page' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) { return $id; }
+	return 0;
+}
+
+/** Adresa stránky O klube (inak začiatok úvodnej stránky). */
+function ilyo_oklube_url() {
+	$id = ilyo_oklube_page_id();
+	return $id ? get_permalink( $id ) : home_url( '/#top' );
+}
+
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_page_done' ) ) { return; }
+	$p = get_page_by_path( 'o-klube' );
+	if ( $p ) {
+		$id = $p->ID;
+		// Existujúcu stránku neprepisujeme, len prázdnu doplníme.
+		if ( '' === trim( (string) $p->post_content ) ) { wp_update_post( array( 'ID' => $id, 'post_content' => ilyo_oklube_obsah() ) ); }
+	} else {
+		$id = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'O klube', 'post_name' => 'o-klube', 'post_content' => ilyo_oklube_obsah() ) );
+	}
+	if ( $id && ! is_wp_error( $id ) ) { update_option( 'ilyo_oklube_page', (int) $id ); update_option( 'ilyo_oklube_page_done', 1 ); }
+} );
+
+add_filter( 'template_include', function ( $tpl ) {
+	$id = ilyo_oklube_page_id();
+	if ( $id && is_page( $id ) ) { $t = get_template_directory() . '/page-o-klube.php'; if ( file_exists( $t ) ) { return $t; } }
+	return $tpl;
+} );
