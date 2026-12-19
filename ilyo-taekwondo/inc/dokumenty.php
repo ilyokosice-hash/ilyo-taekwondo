@@ -255,9 +255,10 @@ function ilyo_dok_skupiny() {
 	) );
 	$out  = array();
 	$used = array();
-	foreach ( ilyo_dok_kategorie() as $t ) {
+	foreach ( ilyo_dok_kategorie( false ) as $t ) {
 		$in = array_values( array_filter( $docs, function ( $d ) use ( $t ) { return has_term( $t->term_id, 'dokument_kat', $d ); } ) );
-		if ( $in ) {
+		// Sekcia s nadpisom sa ukáže aj prázdna, sekcia bez nadpisu len s dokumentmi.
+		if ( $in || ! (int) get_term_meta( $t->term_id, 'ilyo_bez_nadpisu', true ) ) {
 			$out[] = array( $t, $in );
 			foreach ( $in as $d ) { $used[ $d->ID ] = 1; }
 		}
@@ -282,6 +283,7 @@ function ilyo_dok_render() {
 		$bez = '' === $t->name || ( $t->term_id && (int) get_term_meta( $t->term_id, 'ilyo_bez_nadpisu', true ) );
 		echo '<div class="dok-sec" id="' . esc_attr( 'k-' . $t->slug ) . '">';
 		if ( ! $bez ) { echo '<h2>' . esc_html( $t->name ) . '</h2>'; }
+		if ( ! $g[1] ) { echo '<p class="dok-none">Dokumenty doplníme.</p></div>'; continue; }
 		echo '<ul class="dok-list">';
 		foreach ( $g[1] as $d ) {
 			$i     = ilyo_dok_info( $d->ID );

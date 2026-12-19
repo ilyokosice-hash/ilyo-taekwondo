@@ -176,6 +176,7 @@ footer .fmore{color:#ff5a61;font-weight:600}footer .fmore:hover{color:#fff}
 .dok-dl{flex:none;font-family:Oswald;text-transform:uppercase;font-weight:600;font-size:14px;letter-spacing:.03em;border:2px solid var(--red);color:var(--red);border-radius:999px;padding:7px 16px;transition:.2s;white-space:nowrap}
 .dok-dl span{font-family:Inter,sans-serif;text-transform:none;font-weight:500;font-size:12px;opacity:.75;margin-left:4px}
 .dok-dl:hover{background:var(--red);color:#fff}
+.dok-none{color:var(--muted);font-size:15px}
 .dok-empty{padding:30px;text-align:center;color:var(--muted)}.dok-empty .btn{margin-top:14px}
 @media(max-width:560px){.dok-list li{flex-wrap:wrap;padding:14px;gap:12px 16px}.dok-tx{flex:1 1 calc(100% - 62px)}.dok-dl{margin-left:62px}}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
