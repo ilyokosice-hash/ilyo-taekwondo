@@ -33,6 +33,7 @@
 			} else {
 				$l = array( 'O klube' => home_url( '/#top' ), 'Tréningy' => home_url( '/#treningy' ), 'Tréneri' => home_url( '/#treneri' ) );
 				if ( function_exists( 'ilyo_para_url' ) && ilyo_para_url() ) { $l['Para taekwondo'] = ilyo_para_url(); }
+				if ( function_exists( 'ilyo_faq_url' ) && ilyo_faq_url() ) { $l['Časté otázky'] = ilyo_faq_url(); }
 				$l['Kontakt'] = home_url( '/#kontakt' );
 				echo '<ul>';
 				foreach ( $l as $t => $u ) { echo '<li><a href="' . esc_url( $u ) . '">' . esc_html( $t ) . '</a></li>'; }

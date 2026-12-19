@@ -21,6 +21,7 @@ Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a
 | **Tréneri** | Trénerský tím | Úvod: sekcia Tréneri |
 | **Tréningové skupiny** | Rozvrh tréningov | Úvod: sekcia Tréningy |
 | **Podporovatelia** | Kto klub podporil, logo a suma | Úvod: sekcia Podporovatelia klubu, päta |
+| **Časté otázky** | Otázky a odpovede pre rodičov | Úvod: sekcia Časté otázky pred Kontaktom, odkaz v päte |
 | **Médiá** | Fotky | Úvod: Galéria (posledných 5 nahratých fotiek) |
 | **Prispôsobiť → Kde trénujeme** | Fotky telocvične (max. 6) | Úvod: sekcia Kde trénujeme |
 | **Vzhľad → Prispôsobiť → ILYO – obsah stránky** | Texty úvodu, čísla, kontakty, mapa, päta | Celý web |
@@ -217,3 +218,17 @@ Na úvodnej stránke (pred Kontaktom) je sekcia **Podporovatelia klubu 2026** s 
 **Nový rok:** stačí pridať podporovateľov s novým rokom (napr. 2027). Web zobrazí vždy len najnovší rok a nadpis sa zmení sám. Starší podporovatelia ostanú v administrácii, na webe sa skryjú.
 
 **Poradie** kariet nastavíte v poli **Poradie** vpravo (menšie číslo = skôr). Logá podporovateľov sa nezobrazujú v Galérii.
+
+## Časté otázky (od verzie 1.22)
+
+Na úvodnej stránke tesne pred Kontaktom je sekcia **Časté otázky** s rozbaľovacími otázkami. V päte v stĺpci Klub je odkaz **Časté otázky**. Po nahratí verzie 1.22 sa pri prvom otvorení administrácie samé vytvorí 9 úvodných otázok (vek, prvý tréning, prihlásenie, čo si priniesť, rozvrh, poplatky, vynechaný mesiac, dospelí, para taekwondo).
+
+**Úprava:** v ľavom menu **Časté otázky** kliknite na otázku. Nadpis je otázka, text pod ním je odpoveď. Do odpovede môžete vložiť aj odkaz.
+
+**Nová otázka:** **Časté otázky → Pridať otázku**, napíšte otázku a odpoveď a kliknite **Publikovať**.
+
+**Poradie:** vpravo v poli **Poradie** (menšie číslo = vyššie). Úvodné otázky majú 10, 20, 30…, takže novú otázku medzi ne vložíte napr. číslom 25. Prvá otázka je na webe vždy rozbalená.
+
+**Skrytie:** otázku prepnite na **Koncept** alebo ju dajte do koša. Keď nie je publikovaná žiadna otázka, sekcia aj odkaz v päte zmiznú.
+
+Nadpis a text sekcie zmeníte vo **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Časté otázky**.
