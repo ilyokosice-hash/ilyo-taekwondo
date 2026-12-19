@@ -72,8 +72,8 @@ add_action( 'after_switch_theme', function () {
 		array( 'Ján Kopčík', '4. Dan', '2. kv. stupeň Taekwondo WT', '' ),
 		array( 'Miroslav Frgolec', '2. Dan', '2. kv. stupeň Taekwondo WT', '' ),
 		array( 'Elisabeth Šuk', '2. Dan', '1. kv. stupeň Taekwondo WT', '' ),
-		array( 'Lucia Gečanová', '1. Dan', '1. kv. stupeň Taekwondo WT', '' ),
 		array( 'Simona Emma Pernischová', '2. Dan', '1. kv. stupeň Taekwondo WT', '' ),
+		array( 'Lucia Gečanová', '1. Dan', '1. kv. stupeň Taekwondo WT', '' ),
 		array( 'Daniel Ižarik', '1. Dan', '1. kv. stupeň Taekwondo WT', '' ),
 		array( 'Aurel Špak', '1. Dan', 'Licencia coach SATKD', '' ),
 	);

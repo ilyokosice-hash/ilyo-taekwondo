@@ -148,6 +148,32 @@ add_action( 'admin_init', function () {
 	update_option( 'ilyo_trener_elisabeth_2dan', 1 );
 }, 8 );
 
+/* Jednorazovo (1.31.15): poradie Frgolec, Elisabeth, Simona, Lucia (2. Dan pred 1. Danom). */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_treneri_poradie_2dan' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	$tt    = get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any', 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+	$chcem = array( 'Frgolec', 'Elisabeth', 'Pernischov', 'Lucia' );
+	$najdi = array();
+	$zvys  = array();
+	$kam   = null;
+	foreach ( $tt as $t ) {
+		$k = false;
+		foreach ( $chcem as $i => $m ) {
+			if ( false !== mb_stripos( $t->post_title, $m ) ) { $k = $i; break; }
+		}
+		if ( false === $k ) { $zvys[] = $t->ID; continue; }
+		if ( null === $kam ) { $kam = count( $zvys ); }
+		$najdi[ $k ] = $t->ID;
+	}
+	if ( count( $najdi ) < 4 ) { return; }
+	ksort( $najdi );
+	array_splice( $zvys, $kam, 0, array_values( $najdi ) );
+	foreach ( $zvys as $i => $id ) {
+		wp_update_post( array( 'ID' => $id, 'menu_order' => $i + 1 ) );
+	}
+	update_option( 'ilyo_treneri_poradie_2dan', 1 );
+}, 9 );
+
 /*
  * Pri otvorení administrácie nastaví trénerom pribalené fotky.
  * Ak sa fotka v téme zmení (nová verzia), vymení ju – ale len vtedy,
