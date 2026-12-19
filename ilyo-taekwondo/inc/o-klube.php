@@ -55,13 +55,13 @@ function ilyo_oklube_obsah() {
 			array( '2018', 'začiatok tréningov para taekwonda pre športovcov s hendikepom' ),
 		) )
 		. $h( 'Hlavný tréner' )
-		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. Danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho zverenci tri medaily a on sám zvíťazil vo svojej kategórii. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.' )
+		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. Danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho zverenci tri medaily a on sám zvíťazil vo svojej kategórii. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR v disciplíne kyorugi. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.' )
 		. $li( array(
 			array( '1991', 'začiatok trénovania taekwonda' ),
 			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
 			array( '1995', 'majster SR na 1. otvorených MSR v Bratislave' ),
 			array( '1997', '3. kvalifikačný stupeň Taekwondo WT' ),
-			array( '2000 – 2008', 'tréner reprezentácie SR' ),
+			array( '2000 – 2008', 'tréner reprezentácie SR v disciplíne kyorugi' ),
 			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
 			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
 			array( '2010', '5. Dan taekwondo WT' ),
@@ -209,6 +209,22 @@ add_action( 'init', function () {
 	}
 	update_option( 'ilyo_oklube_v8_done', 1 );
 }, 26 );
+
+/* 1.29.9: tréner reprezentácie SR v disciplíne kyorugi (už vytvorená stránka). */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v9_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( $id ) {
+		$c = (string) get_post_field( 'post_content', $id );
+		$n = str_replace(
+			array( '– tréner reprezentácie SR</li>', 'bol trénerom reprezentácie SR.' ),
+			array( '– tréner reprezentácie SR v disciplíne kyorugi</li>', 'bol trénerom reprezentácie SR v disciplíne kyorugi.' ),
+			$c
+		);
+		if ( $n !== $c ) { wp_update_post( array( 'ID' => $id, 'post_content' => $n ) ); }
+	}
+	update_option( 'ilyo_oklube_v9_done', 1 );
+}, 27 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
