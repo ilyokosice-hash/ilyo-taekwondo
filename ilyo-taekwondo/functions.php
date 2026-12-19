@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ILYO_VER', '1.29.9' );
+define( 'ILYO_VER', '1.30.0' );
 define( 'ILYO_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/helpers.php';
@@ -66,7 +66,11 @@ add_action( 'wp_enqueue_scripts', function () {
 add_action( 'wp_head', function () {
 	echo '<script>document.documentElement.classList.add("js")</script>' . "\n";
 	if ( ! has_site_icon() ) {
-		echo '<link rel="icon" href="' . esc_url( ILYO_URI . '/assets/img/logo.png' ) . '">' . "\n";
+		$ik = ILYO_URI . '/assets/img/ikona/';
+		echo '<link rel="icon" href="' . esc_url( $ik . 'favicon.ico' ) . '" sizes="48x48">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( $ik . 'favicon-32.png' ) . '" type="image/png" sizes="32x32">' . "\n";
+		echo '<link rel="icon" href="' . esc_url( $ik . 'icon-192.png' ) . '" type="image/png" sizes="192x192">' . "\n";
+		echo '<link rel="apple-touch-icon" href="' . esc_url( $ik . 'apple-touch-icon.png' ) . '" sizes="180x180">' . "\n";
 	}
 }, 1 );
 
