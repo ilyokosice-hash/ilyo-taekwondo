@@ -167,7 +167,7 @@ $gurl = ilyo_gal_more_url();
 ?>
 <section id="galeria" style="overflow:hidden">
 	<div class="fig" data-p=".08" style="left:-80px;top:-40px;width:min(420px,65vw);--c:#e0121b;--o:.07" aria-hidden="true"></div>
-	<div class="wrap"><div class="sh"><div><span class="kick">Zo života klubu</span><h2>Galéria</h2></div><?php if ( $gurl ) : ?><a class="more" href="<?php echo esc_url( $gurl ); ?>" target="_blank" rel="noopener">Viac fotiek →</a><?php endif; ?></div>
+	<div class="wrap"><div class="sh"><div><span class="kick">Zo života klubu</span><h2>Galéria</h2></div><?php if ( $gurl ) : ?><a class="more" href="<?php echo esc_url( $gurl ); ?>"<?php echo 0 === strpos( $gurl, home_url() ) ? '' : ' target="_blank" rel="noopener"'; ?>>Viac fotiek →</a><?php endif; ?></div>
 		<div class="gal" data-lb>
 			<?php for ( $i = 0; $i < 5; $i++ ) :
 				if ( isset( $gf[ $i ] ) ) {
