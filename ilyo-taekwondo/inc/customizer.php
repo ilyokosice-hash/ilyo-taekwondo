@@ -141,7 +141,7 @@ add_action( 'customize_register', function ( $wp ) {
 			'foot_name'  => array( 'Názov klubu v päte', 'text', 'Zvislá čiara | zalomí riadok.' ),
 			'foot_about' => array( 'Krátky text pod logom', 'text' ),
 			'billing'    => array( 'Fakturačné údaje', 'textarea' ),
-			'sponsors_t' => array( 'Nadpis podporovateľov', 'text' ),
+			'sponsors_t' => array( 'Nadpis podporovateľov', 'text', 'Nadpis aj zoznam nižšie platia, len kým v administrácii v časti Podporovatelia nie je nikto zadaný. Potom sa v päte zobrazia mená odtiaľ.' ),
 			'sponsors'   => array( 'Podporovatelia (oddelení čiarkou)', 'textarea' ),
 		) ),
 	);

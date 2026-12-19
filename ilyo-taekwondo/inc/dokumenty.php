@@ -6,18 +6,23 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/** Predvolené kategórie (názov => poradie). Dajú sa premenovať, zmazať aj pridať nové. */
+/** Predvolené kategórie (názov => [poradie, bez nadpisu]). Dajú sa premenovať, zmazať aj pridať nové. */
 function ilyo_dok_default_kat() {
 	return array(
-		'Stanovy a základné dokumenty'           => 10,
-		'Výročné správy a účtovné závierky'      => 20,
-		'Zápisnice z valného zhromaždenia'       => 30,
-		'Verejné prostriedky – dotácie a granty' => 40,
-		'MCRaŠ'                                  => 45,
-		'Zmluvy, objednávky a faktúry'           => 50,
-		'Zverejnenie faktúr a objednávok'        => 55,
-		'Ostatné dokumenty'                      => 90,
+		'Dokumenty klubu'                 => array( 10, 1 ),
+		'MCRaŠ'                           => array( 20, 0 ),
+		'Zverejnenie faktúr a objednávok' => array( 30, 0 ),
 	);
+}
+
+/** Vytvorí kategóriu, ak chýba, a nastaví jej poradie a nadpis. */
+function ilyo_dok_ensure_kat( $name, $ord, $bez ) {
+	$t = term_exists( $name, 'dokument_kat' );
+	if ( ! $t ) { $t = wp_insert_term( $name, 'dokument_kat' ); }
+	if ( is_wp_error( $t ) || ! $t ) { return; }
+	$id = (int) ( is_array( $t ) ? $t['term_id'] : $t );
+	update_term_meta( $id, 'ilyo_poradie', $ord );
+	update_term_meta( $id, 'ilyo_bez_nadpisu', $bez ? 1 : 0 );
 }
 
 add_action( 'init', function () {
@@ -30,7 +35,7 @@ add_action( 'init', function () {
 		'show_in_rest'        => false,
 		'menu_position'       => 6,
 		'menu_icon'           => 'dashicons-media-document',
-		'supports'            => array( 'title' ),
+		'supports'            => array( 'title', 'page-attributes' ),
 		'description'         => 'Dokumenty, ktoré klub zverejňuje (stanovy, výročné správy, zápisnice, zmluvy, dotácie).',
 	) );
 	register_taxonomy( 'dokument_kat', 'dokument', array(
@@ -51,25 +56,16 @@ add_action( 'init', function () {
 		'rewrite'           => false,
 	) );
 
-	// Predvolené kategórie raz pri prvom spustení.
-	if ( ! get_option( 'ilyo_dok_kat_done' ) ) {
-		foreach ( ilyo_dok_default_kat() as $name => $ord ) {
-			if ( ! term_exists( $name, 'dokument_kat' ) ) {
-				$t = wp_insert_term( $name, 'dokument_kat' );
-				if ( ! is_wp_error( $t ) ) { update_term_meta( $t['term_id'], 'ilyo_poradie', $ord ); }
-			}
+	// Kategórie podľa pôvodného webu (od 1.20.2): Dokumenty klubu (bez nadpisu), MCRaŠ, Zverejnenie faktúr a objednávok.
+	// Staré predvolené kategórie sa zmažú, iba ak v nich nie je žiadny dokument.
+	if ( ! get_option( 'ilyo_dok_kat_v3' ) ) {
+		foreach ( ilyo_dok_default_kat() as $name => $k ) { ilyo_dok_ensure_kat( $name, $k[0], $k[1] ); }
+		foreach ( array( 'Stanovy a základné dokumenty', 'Výročné správy a účtovné závierky', 'Zápisnice z valného zhromaždenia', 'Verejné prostriedky – dotácie a granty', 'Zmluvy, objednávky a faktúry', 'Ostatné dokumenty' ) as $old ) {
+			$t = get_term_by( 'name', $old, 'dokument_kat' );
+			if ( $t && 0 === (int) $t->count ) { wp_delete_term( $t->term_id, 'dokument_kat' ); }
 		}
 		update_option( 'ilyo_dok_kat_done', 1 );
-	}
-	// Ďalšie kategórie (od 1.20.1), pridajú sa raz aj na webe, kde už kategórie sú.
-	if ( ! get_option( 'ilyo_dok_kat_v2' ) ) {
-		foreach ( array( 'MCRaŠ' => 45, 'Zverejnenie faktúr a objednávok' => 55 ) as $name => $ord ) {
-			if ( ! term_exists( $name, 'dokument_kat' ) ) {
-				$t = wp_insert_term( $name, 'dokument_kat' );
-				if ( ! is_wp_error( $t ) ) { update_term_meta( $t['term_id'], 'ilyo_poradie', $ord ); }
-			}
-		}
-		update_option( 'ilyo_dok_kat_v2', 1 );
+		update_option( 'ilyo_dok_kat_v3', 1 );
 	}
 
 	// Stránka Povinné zverejňovanie.
@@ -110,14 +106,17 @@ add_filter( 'template_include', function ( $tpl ) {
 
 add_action( 'dokument_kat_add_form_fields', function () {
 	echo '<div class="form-field"><label for="ilyo_poradie">Poradie na stránke</label><input type="number" name="ilyo_poradie" id="ilyo_poradie" value="60" style="width:90px"><p>Menšie číslo = vyššie na stránke.</p></div>';
+	echo '<div class="form-field"><label><input type="checkbox" name="ilyo_bez_nadpisu" value="1"> Nezobrazovať nadpis kategórie</label><p>Dokumenty sa ukážu ako zoznam bez nadpisu (napr. hlavné dokumenty hore na stránke).</p></div>';
 } );
 add_action( 'dokument_kat_edit_form_fields', function ( $term ) {
 	$v = get_term_meta( $term->term_id, 'ilyo_poradie', true );
 	echo '<tr class="form-field"><th scope="row"><label for="ilyo_poradie">Poradie na stránke</label></th><td><input type="number" name="ilyo_poradie" id="ilyo_poradie" value="' . esc_attr( $v ) . '" style="width:90px"><p class="description">Menšie číslo = vyššie na stránke.</p></td></tr>';
+	echo '<tr class="form-field"><th scope="row">Nadpis</th><td><label><input type="checkbox" name="ilyo_bez_nadpisu" value="1" ' . checked( (int) get_term_meta( $term->term_id, 'ilyo_bez_nadpisu', true ), 1, false ) . '> Nezobrazovať nadpis kategórie</label></td></tr>';
 } );
 $ilyo_dok_save_term = function ( $term_id ) {
 	if ( isset( $_POST['ilyo_poradie'] ) && current_user_can( 'manage_categories' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		update_term_meta( $term_id, 'ilyo_poradie', (int) $_POST['ilyo_poradie'] ); // phpcs:ignore
+		update_term_meta( $term_id, 'ilyo_bez_nadpisu', empty( $_POST['ilyo_bez_nadpisu'] ) ? 0 : 1 ); // phpcs:ignore
 	}
 };
 add_action( 'created_dokument_kat', $ilyo_dok_save_term );
@@ -165,7 +164,7 @@ function ilyo_dok_box( $post ) {
 		<a href="#" id="ilyo-subor-zrus" style="margin-left:10px;color:#b32d2e;<?php echo $fid ? '' : 'display:none'; ?>">odstrániť</a>
 	</div></div>
 	<div class="ilyo-f"><label for="ilyo_odkaz"><strong>Alebo odkaz na dokument</strong></label><div><input type="url" name="ilyo_odkaz" id="ilyo_odkaz" value="<?php echo esc_attr( $url ); ?>" placeholder="https://…"></div><small>Iba ak je dokument zverejnený inde (napr. v registri). Ak nahráte súbor, použije sa súbor.</small></div>
-	<div class="ilyo-f"><label for="ilyo_datum"><strong>Dátum zverejnenia</strong></label><div><input type="date" name="ilyo_datum" id="ilyo_datum" value="<?php echo esc_attr( $datum ); ?>"></div><small>Podľa neho sa dokumenty radia (najnovšie hore).</small></div>
+	<div class="ilyo-f"><label for="ilyo_datum"><strong>Dátum zverejnenia</strong></label><div><input type="date" name="ilyo_datum" id="ilyo_datum" value="<?php echo esc_attr( $datum ); ?>"></div><small>V rámci kategórie sa dokumenty radia podľa poľa <b>Poradie</b> vpravo (menšie číslo = vyššie), pri rovnakom poradí najnovšie hore.</small></div>
 	<div class="ilyo-f"><label for="ilyo_popis"><strong>Krátka poznámka (nepovinné)</strong></label><div><input type="text" name="ilyo_popis" id="ilyo_popis" value="<?php echo esc_attr( get_post_meta( $post->ID, 'ilyo_popis', true ) ); ?>" placeholder="napr. schválená valným zhromaždením 12. 3. 2026"></div></div>
 	<script>
 	jQuery(function($){
@@ -222,7 +221,7 @@ add_action( 'manage_dokument_posts_custom_column', function ( $col, $id ) {
 add_action( 'pre_get_posts', function ( $q ) {
 	if ( is_admin() && $q->is_main_query() && 'dokument' === $q->get( 'post_type' ) && ! $q->get( 'orderby' ) ) {
 		$q->set( 'meta_key', 'ilyo_datum' );
-		$q->set( 'orderby', array( 'meta_value' => 'DESC', 'date' => 'DESC' ) );
+		$q->set( 'orderby', array( 'menu_order' => 'ASC', 'meta_value' => 'DESC', 'date' => 'DESC' ) );
 	}
 } );
 
@@ -252,19 +251,20 @@ function ilyo_dok_skupiny() {
 		'post_status'    => 'publish',
 		'posts_per_page' => -1,
 		'meta_key'       => 'ilyo_datum', // phpcs:ignore
-		'orderby'        => array( 'meta_value' => 'DESC', 'date' => 'DESC' ),
+		'orderby'        => array( 'menu_order' => 'ASC', 'meta_value' => 'DESC', 'date' => 'DESC' ),
 	) );
 	$out  = array();
 	$used = array();
-	foreach ( ilyo_dok_kategorie() as $t ) {
+	foreach ( ilyo_dok_kategorie( false ) as $t ) {
 		$in = array_values( array_filter( $docs, function ( $d ) use ( $t ) { return has_term( $t->term_id, 'dokument_kat', $d ); } ) );
-		if ( $in ) {
+		// Sekcia s nadpisom sa ukáže aj prázdna, sekcia bez nadpisu len s dokumentmi.
+		if ( $in || ! (int) get_term_meta( $t->term_id, 'ilyo_bez_nadpisu', true ) ) {
 			$out[] = array( $t, $in );
 			foreach ( $in as $d ) { $used[ $d->ID ] = 1; }
 		}
 	}
 	$rest = array_values( array_filter( $docs, function ( $d ) use ( $used ) { return empty( $used[ $d->ID ] ); } ) );
-	if ( $rest ) { $out[] = array( (object) array( 'name' => 'Bez kategórie', 'slug' => 'bez-kategorie', 'term_id' => 0 ), $rest ); }
+	if ( $rest ) { array_unshift( $out, array( (object) array( 'name' => '', 'slug' => 'dokumenty', 'term_id' => 0 ), $rest ) ); }
 	return $out;
 }
 
@@ -275,22 +275,23 @@ function ilyo_dok_render() {
 		if ( current_user_can( 'edit_posts' ) ) { $h .= '<p><a class="btn" href="' . esc_url( admin_url( 'post-new.php?post_type=dokument' ) ) . '">Pridať prvý dokument</a></p>'; }
 		return $h . '</div>';
 	}
-	$ico = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5Z"/></svg>';
+	$ico  = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5Z"/></svg>';
+	$link = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
 	ob_start();
-	if ( count( $sk ) > 1 ) {
-		echo '<nav class="dok-nav" aria-label="Kategórie dokumentov">';
-		foreach ( $sk as $g ) { echo '<a href="#' . esc_attr( 'k-' . $g[0]->slug ) . '">' . esc_html( $g[0]->name ) . ' <span>' . count( $g[1] ) . '</span></a>'; }
-		echo '</nav>';
-	}
 	foreach ( $sk as $g ) {
-		echo '<div class="dok-sec" id="' . esc_attr( 'k-' . $g[0]->slug ) . '"><h2>' . esc_html( $g[0]->name ) . '</h2><ul class="dok-list">';
+		$t   = $g[0];
+		$bez = '' === $t->name || ( $t->term_id && (int) get_term_meta( $t->term_id, 'ilyo_bez_nadpisu', true ) );
+		echo '<div class="dok-sec" id="' . esc_attr( 'k-' . $t->slug ) . '">';
+		if ( ! $bez ) { echo '<h2>' . esc_html( $t->name ) . '</h2>'; }
+		if ( ! $g[1] ) { echo '<p class="dok-none">Dokumenty doplníme.</p></div>'; continue; }
+		echo '<ul class="dok-list">';
 		foreach ( $g[1] as $d ) {
 			$i     = ilyo_dok_info( $d->ID );
 			$datum = get_post_meta( $d->ID, 'ilyo_datum', true );
 			$popis = get_post_meta( $d->ID, 'ilyo_popis', true );
 			$meta  = array_filter( array( $datum ? 'Zverejnené ' . ilyo_date( $datum ) : '', $popis ) );
 			echo '<li class="tile">';
-			echo '<span class="dok-ico">' . $ico . ( $i['typ'] ? '<b>' . esc_html( $i['typ'] ) . '</b>' : '' ) . '</span>'; // phpcs:ignore
+			echo '<span class="dok-ico">' . ( $i['typ'] ? $ico . '<b>' . esc_html( $i['typ'] ) . '</b>' : $link ) . '</span>'; // phpcs:ignore
 			echo '<span class="dok-tx"><strong>' . esc_html( get_the_title( $d ) ) . '</strong>' . ( $meta ? '<small>' . esc_html( implode( ' · ', $meta ) ) . '</small>' : '' ) . '</span>';
 			if ( $i['url'] ) {
 				echo '<a class="dok-dl" href="' . esc_url( $i['url'] ) . '" target="_blank" rel="noopener">' . ( $i['typ'] ? 'Stiahnuť' : 'Otvoriť' ) . ( $i['size'] ? ' <span>' . esc_html( $i['size'] ) . '</span>' : '' ) . '</a>';
