@@ -24,12 +24,6 @@ while ( have_posts() ) : the_post(); ?>
 				<div><small>Hlavný tréner</small><b><?php echo esc_html( get_the_title( $c ) ); ?></b><?php if ( ilyo_meta( 'dan', $c->ID ) ) : ?><span class="dan"><?php echo esc_html( ilyo_meta( 'dan', $c->ID ) ); ?></span><?php endif; ?></div>
 			</div>
 			<?php endif; ?>
-			<div class="tile ok-cta">
-				<b>Prvý tréning je zadarmo</b>
-				<p>Vyberte si skupinu podľa veku a príďte si to vyskúšať.</p>
-				<a class="btn" href="<?php echo esc_url( home_url( '/#treningy' ) ); ?>">Tréningy a rozvrh</a>
-				<?php if ( ilyo_mod( 'phone' ) ) : ?><a class="more" href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>">Zavolať trénerovi</a><?php endif; ?>
-			</div>
 		</aside>
 	</div>
 </div>

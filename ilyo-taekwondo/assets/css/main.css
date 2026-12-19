@@ -553,5 +553,5 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .ok-cta{padding:22px 20px;display:grid;gap:10px;justify-items:start}
 .ok-cta b{font-family:Oswald;text-transform:uppercase;font-size:20px}
 .ok-cta p{color:var(--muted);font-size:15px}
-@media(max-width:900px){.ok-grid{grid-template-columns:1fr;gap:0}.ok-side{position:static;grid-template-columns:1fr 1fr}.ok-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.ok-grid{grid-template-columns:1fr;gap:0}.ok-side{position:static;grid-template-columns:minmax(0,360px)}.ok-stats{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ok-side{grid-template-columns:1fr}}
