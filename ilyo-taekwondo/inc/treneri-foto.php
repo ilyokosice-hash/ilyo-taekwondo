@@ -85,21 +85,29 @@ add_action( 'admin_init', function () {
 } );
 
 /*
- * Jednorazovo (1.27.1): zjednotí zápis stupňov trénerov –
- * „X. dan WT“ a „X. kv. stupeň Taekwondo WT“. Text bez čísla (napr. licencia) nechá tak.
+ * Jednorazovo (1.27.1): zjednotí zápis kvalifikácie trénerov na
+ * „X. kv. stupeň Taekwondo WT“. Text bez čísla (napr. licencia) nechá tak.
  */
 add_action( 'admin_init', function () {
 	if ( get_option( 'ilyo_treneri_stupne_wt' ) || ! current_user_can( 'edit_posts' ) ) { return; }
 	update_option( 'ilyo_treneri_stupne_wt', 1 );
 	foreach ( get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any', 'fields' => 'ids' ) ) as $id ) {
-		$dan = (string) get_post_meta( $id, 'ilyo_dan', true );
-		if ( preg_match( '/(\d+)\s*\.\s*dan/iu', $dan, $m ) ) {
-			update_post_meta( $id, 'ilyo_dan', $m[1] . '. dan WT' );
-		}
 		$kv = (string) get_post_meta( $id, 'ilyo_kvalifikacia', true );
 		if ( $kv && ! preg_match( '/Taekwondo WT/u', $kv ) ) {
 			$nove = preg_replace( '/(\d+)\s*\.\s*kv\.?\s*stupe[ňn]/iu', '$1. kv. stupeň Taekwondo WT', $kv );
 			if ( $nove !== $kv ) { update_post_meta( $id, 'ilyo_kvalifikacia', $nove ); }
+		}
+	}
+} );
+
+/* Jednorazovo (1.27.2): technický stupeň v tvare „X. Dan“. */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_treneri_dan_v2' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	update_option( 'ilyo_treneri_dan_v2', 1 );
+	foreach ( get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any', 'fields' => 'ids' ) ) as $id ) {
+		$dan = (string) get_post_meta( $id, 'ilyo_dan', true );
+		if ( preg_match( '/(\d+)\s*\.\s*dan/iu', $dan, $m ) ) {
+			update_post_meta( $id, 'ilyo_dan', $m[1] . '. Dan' );
 		}
 	}
 } );
