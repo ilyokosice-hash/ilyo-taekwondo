@@ -21,7 +21,8 @@ function ilyo_gal_fields() {
 
 /** ID obrázkov, ktoré do galérie nepatria (plagáty akcií, fotky telocvične). */
 function ilyo_gal_vylucene() {
-	$ids = array_merge(
+	$ids = array( (int) get_option( 'site_icon' ), (int) get_theme_mod( 'custom_logo' ) );
+	$ids = array_merge( $ids,
 		function_exists( 'ilyo_podpor_logo_ids' ) ? ilyo_podpor_logo_ids() : array(),
 		function_exists( 'ilyo_treneri_foto_ids' ) ? ilyo_treneri_foto_ids() : array()
 	);
@@ -53,15 +54,19 @@ function ilyo_gal_photos() {
 	if ( $out ) { return $out; }
 	$imgs = get_posts( array(
 		'post_type'      => 'attachment',
-		'post_mime_type' => 'image',
+		// Len fotky (JPEG, WebP, HEIC). PNG, SVG a GIF sú takmer vždy ikony, logá alebo grafika.
+		'post_mime_type' => array( 'image/jpeg', 'image/webp', 'image/heic' ),
 		'post_status'    => 'inherit',
-		'numberposts'    => 20,
+		'numberposts'    => 40,
 		'post__not_in'   => ilyo_gal_vylucene(),
 	) );
 	foreach ( $imgs as $im ) {
 		$f = strtolower( basename( (string) get_attached_file( $im->ID ) ) );
 		// Ilustračné obrázky a plagáty z grafiky nepatria medzi fotky z tréningov.
-		if ( preg_match( '/plagat|ilustr|bez-textu|logo|podporovatel|kolaz/', $f ) ) { continue; }
+		if ( preg_match( '/plagat|ilustr|bez-textu|logo|podporovatel|kolaz|ikona|icon|favicon|cropped|banner|grafika|pozadie/', $f ) ) { continue; }
+		// Malé obrázky nie sú fotky z tréningov.
+		$m = wp_get_attachment_metadata( $im->ID );
+		if ( is_array( $m ) && ! empty( $m['width'] ) && ( (int) $m['width'] < 800 || (int) $m['height'] < 500 ) ) { continue; }
 		$out[] = array( 'id' => $im->ID, 'url' => '', 'cap' => trim( (string) $im->post_excerpt ) );
 		if ( count( $out ) >= 5 ) { break; }
 	}
