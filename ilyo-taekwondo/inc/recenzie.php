@@ -93,6 +93,8 @@ function ilyo_rec_sekcia() {
 	$hod   = trim( (string) ilyo_mod( 'rec_hodnotenie' ) );
 	$hodn  = (float) str_replace( ',', '.', $hod );
 	$pocet = (int) preg_replace( '/\D/', '', (string) ilyo_mod( 'rec_pocet' ) );
+	// Bez recenzií aj bez hodnotenia by sekcia bola len veta s tlačidlom: odkaz na Google je potom v Častých otázkach.
+	if ( ! $rr && $hodn <= 0 ) { return; }
 	?>
 <section id="recenzie" class="rcz">
 	<div class="wrap">
@@ -142,4 +144,9 @@ function ilyo_rec_sekcia() {
 function ilyo_rec_slovo( $n ) {
 	if ( 1 === $n ) { return 'recenzia'; }
 	return ( $n >= 2 && $n <= 4 ) ? 'recenzie' : 'recenzií';
+}
+
+/** Ukazuje sa na úvode samostatná sekcia recenzií? */
+function ilyo_rec_ma_sekciu() {
+	return ilyo_recenzie() || (float) str_replace( ',', '.', trim( (string) ilyo_mod( 'rec_hodnotenie' ) ) ) > 0;
 }

@@ -4,7 +4,7 @@ get_header();
 while ( have_posts() ) : the_post();
 	$cats = get_the_category(); ?>
 <section class="page-hero"><div class="wrap">
-	<span class="kick"><?php echo $cats ? esc_html( $cats[0]->name ) : ( 'oznam' === get_post_type() ? 'Oznam' : 'Novinky' ); ?></span>
+	<span class="kick"><?php $cn = ( 'post' === get_post_type() && function_exists( 'ilyo_post_cat_name' ) ) ? ilyo_post_cat_name() : ( $cats ? $cats[0]->name : '' ); echo esc_html( $cn ? $cn : ( 'oznam' === get_post_type() ? 'Oznam' : 'Novinky' ) ); ?></span>
 	<h1><?php the_title(); ?></h1>
 	<div class="meta"><?php echo esc_html( get_the_date( 'j. n. Y' ) ); ?></div>
 </div></section>
