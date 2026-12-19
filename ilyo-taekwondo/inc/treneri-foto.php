@@ -130,6 +130,24 @@ add_action( 'admin_init', function () {
 	}
 }, 5 );
 
+/* Jednorazovo (1.31.14): Elisabeth má 2. Dan a v zozname si vymení miesto so Simonou. */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_trener_elisabeth_2dan' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	$eli = null;
+	$sim = null;
+	foreach ( get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any' ) ) as $t ) {
+		if ( false !== mb_stripos( $t->post_title, 'Elisabeth' ) ) { $eli = $t; }
+		if ( false !== mb_stripos( $t->post_title, 'Pernischov' ) ) { $sim = $t; }
+	}
+	if ( ! $eli ) { return; }
+	update_post_meta( $eli->ID, 'ilyo_dan', '2. Dan' );
+	if ( $sim && (int) $eli->menu_order > (int) $sim->menu_order ) {
+		wp_update_post( array( 'ID' => $eli->ID, 'menu_order' => (int) $sim->menu_order ) );
+		wp_update_post( array( 'ID' => $sim->ID, 'menu_order' => (int) $eli->menu_order ) );
+	}
+	update_option( 'ilyo_trener_elisabeth_2dan', 1 );
+}, 8 );
+
 /*
  * Pri otvorení administrácie nastaví trénerom pribalené fotky.
  * Ak sa fotka v téme zmení (nová verzia), vymení ju – ale len vtedy,
