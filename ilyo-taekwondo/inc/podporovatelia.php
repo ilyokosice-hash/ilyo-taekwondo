@@ -30,7 +30,7 @@ add_filter( 'manage_podporovatel_posts_columns', function ( $c ) {
 	return array_slice( $c, 0, 2 ) + array( 'ilyo_logo' => 'Logo', 'ilyo_rok' => 'Rok', 'ilyo_suma' => 'Suma', 'ilyo_poradie' => 'Poradie' ) + $c;
 } );
 add_action( 'manage_podporovatel_posts_custom_column', function ( $col, $id ) {
-	if ( 'ilyo_logo' === $col ) { echo has_post_thumbnail( $id ) ? get_the_post_thumbnail( $id, array( 120, 50 ), array( 'style' => 'max-height:40px;width:auto' ) ) : '—'; } // phpcs:ignore
+	if ( 'ilyo_logo' === $col ) { echo has_post_thumbnail( $id ) ? get_the_post_thumbnail( $id, 'medium', array( 'style' => 'max-height:40px;max-width:120px;width:auto;height:auto' ) ) : '—'; } // phpcs:ignore
 	if ( 'ilyo_rok' === $col ) { echo esc_html( ilyo_meta( 'rok', $id ) ); }
 	if ( 'ilyo_suma' === $col ) { echo esc_html( ilyo_meta( 'suma', $id ) ); }
 	if ( 'ilyo_poradie' === $col ) { echo (int) get_post_field( 'menu_order', $id ); }
