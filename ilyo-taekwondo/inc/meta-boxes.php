@@ -29,7 +29,7 @@ function ilyo_fields() {
 			'title'  => 'Údaje o trénerovi',
 			'fields' => array(
 				'dan'          => array( 'label' => 'Technický stupeň', 'type' => 'text', 'placeholder' => 'napr. 7. dan WT' ),
-				'kvalifikacia' => array( 'label' => 'Trénerská kvalifikácia', 'type' => 'text', 'placeholder' => 'napr. 3. kv. stupeň' ),
+				'kvalifikacia' => array( 'label' => 'Trénerská kvalifikácia', 'type' => 'text', 'placeholder' => 'napr. 3. kv. stupeň Taekwondo WT' ),
 				'hlavny'       => array( 'label' => 'Hlavný tréner (zobrazí sa zvýraznene ako prvý)', 'type' => 'checkbox' ),
 			),
 			'note'   => 'Fotku pridajte cez „Obrázok príspevku“ vpravo. Bez fotky sa zobrazia iniciály. Poradie nastavíte v poli „Poradie“ (menšie číslo = skôr).',
