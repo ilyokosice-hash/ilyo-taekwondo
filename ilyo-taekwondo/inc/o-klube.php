@@ -8,6 +8,39 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
+/** Riadky časovej osi hlavného trénera. */
+function ilyo_oklube_trener_riadky() {
+	return array(
+			array( '1984 – 1991', 'člen karate klubu v Liptovskom Mikuláši' ),
+			array( '1991', 'začiatok trénovania taekwonda' ),
+			array( '1992', 'spoluzakladateľ taekwondo klubu v Liptovskom Mikuláši' ),
+			array( '1993', '1. Dan taekwondo' ),
+			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
+			array( '1995', 'majster SR na 1. otvorených MSR v Bratislave' ),
+			array( '1996', 'rozhodcovská kvalifikácia A, národný rozhodca' ),
+			array( '1996 – 1997', 'predseda komisie rozhodcov SATKD' ),
+			array( '1997', '3. kvalifikačný stupeň Taekwondo WT' ),
+			array( '1999 – 2009', 'člen Výkonného výboru SATKD vo funkciách TMK a reprezentácie SR' ),
+			array( '2000 – 2008', 'tréner reprezentácie SR v disciplíne kyorugi' ),
+			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
+			array( '2005', 'International Instructor, Suwon, Kórea' ),
+			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
+			array( '2010', '5. Dan taekwondo WT' ),
+			array( '2011', 'Taekwondo Hall of Fame member, Soul, Kórea' ),
+			array( '2011', 'viceprezident a člen Rady ŠKP Košice' ),
+			array( '2012 – 2024', 'prezident Slovenskej asociácie taekwondo WT' ),
+			array( '2014', 'ETU Coach License' ),
+			array( '2014 – 2022', 'člen Rady UNITOP SR' ),
+			array( '2018', '6. Dan taekwondo WT' ),
+			array( '2022', 'WT Level II Coach Para TKD' ),
+			array( '2023', 'WTE Level II Coach TKD' ),
+			array( '2023', 'World Para Taekwondo Coach Course' ),
+			array( '2026', 'WT Kyorugi Coach Course' ),
+			array( '2026', 'WT Poomsae Coach Course' ),
+			array( '2026', '7. Dan taekwondo WT' ),
+	);
+}
+
 /** Úvodný obsah stránky (z podkladov klubu, december 2026). */
 function ilyo_oklube_obsah() {
 	$li = function ( $rows ) {
@@ -56,22 +89,7 @@ function ilyo_oklube_obsah() {
 		) )
 		. $h( 'Hlavný tréner' )
 		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. Danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho zverenci tri medaily a on sám zvíťazil vo svojej kategórii. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR v disciplíne kyorugi. V rokoch 2012 až 2024 bol prezidentom Slovenskej asociácie taekwondo WT. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.' )
-		. $li( array(
-			array( '1991', 'začiatok trénovania taekwonda' ),
-			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
-			array( '1995', 'majster SR na 1. otvorených MSR v Bratislave' ),
-			array( '1997', '3. kvalifikačný stupeň Taekwondo WT' ),
-			array( '2000 – 2008', 'tréner reprezentácie SR v disciplíne kyorugi' ),
-			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
-			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
-			array( '2010', '5. Dan taekwondo WT' ),
-			array( '2012 – 2024', 'prezident Slovenskej asociácie taekwondo WT' ),
-			array( '2018', '6. Dan taekwondo WT' ),
-			array( '2023', 'World Para Taekwondo Coach Course' ),
-			array( '2026', 'WT Kyorugi Coach Course' ),
-			array( '2026', 'WT Poomsae Coach Course' ),
-			array( '2026', '7. Dan taekwondo WT' ),
-		) )
+		. $li( ilyo_oklube_trener_riadky() )
 		. $h( 'Čo je taekwondo' )
 		. $p( '<strong>Tae</strong> znamená kop, <strong>kwon</strong> päsť a <strong>do</strong> cestu, metódu či filozofiu života. Taekwondo teda znamená „umenie kopu a úderu“, „umenie neozbrojeného boja“.' )
 		. $p( 'Cvičenec sa učí techniky sebaobrany: údery, kopy, bloky, úskoky, úhyby a výskoky. Taekwondo je však viac ako fyzický dril. Na základe disciplíny buduje spôsob myslenia a vzor pre život. Rozvíja telo aj ducha a veľký dôraz kladie na morálny charakter cvičenca.' )
@@ -242,6 +260,25 @@ add_action( 'init', function () {
 	}
 	update_option( 'ilyo_oklube_v10_done', 1 );
 }, 28 );
+
+/* 1.30.4: úplný zoznam funkcií a kvalifikácií hlavného trénera (nahradí zoznam pod Hlavným trénerom). */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v11_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( $id ) {
+		$c = (string) get_post_field( 'post_content', $id );
+		$h = strpos( $c, 'Hlavný tréner</h2>' );
+		$a = false !== $h ? strpos( $c, '<!-- wp:list -->', $h ) : false;
+		$b = false !== $a ? strpos( $c, '<!-- /wp:list -->', $a ) : false;
+		if ( false !== $b && false !== stripos( substr( $c, $a, $b - $a ), '7. Dan' ) ) {
+			$l = "<!-- wp:list -->\n<ul class=\"wp-block-list\">";
+			foreach ( ilyo_oklube_trener_riadky() as $r ) { $l .= '<!-- wp:list-item --><li><strong>' . $r[0] . '</strong> – ' . $r[1] . '</li><!-- /wp:list-item -->'; }
+			$l .= "</ul>\n";
+			wp_update_post( array( 'ID' => $id, 'post_content' => substr( $c, 0, $a ) . $l . substr( $c, $b ) ) );
+		}
+	}
+	update_option( 'ilyo_oklube_v11_done', 1 );
+}, 29 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
