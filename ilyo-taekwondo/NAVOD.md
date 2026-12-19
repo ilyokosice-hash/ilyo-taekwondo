@@ -244,3 +244,19 @@ Na úvodnej stránke tesne pred Kontaktom je sekcia **Časté otázky** s rozba�
 **Skrytie:** otázku prepnite na **Koncept** alebo ju dajte do koša. Keď nie je publikovaná žiadna otázka, sekcia aj odkaz v päte zmiznú.
 
 Nadpis a text sekcie zmeníte vo **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Časté otázky**.
+
+## Novinky e-mailom a Opýtajte sa (od verzie 1.27)
+
+**Novinky e-mailom (odber).** Formulár je v päte každej stránky a pod Novinkami na úvode. Kto sa prihlási, dostane e-mail s tlačidlom *Potvrdiť odber* (dvojité potvrdenie podľa GDPR). Nepotvrdené adresy sa po 7 dňoch samy zmažú.
+
+- Zoznam je v menu **Odberatelia** (stav Potvrdený / Čaká na potvrdenie, export do Excelu).
+- Pri novinke, akcii v Kalendári aj oznamu je vpravo okienko **Poslať odberateľom**. Pri novinkách a akciách je zaškrtnuté samo, pri oznamoch ho zaškrtnite, ak chcete. E-mail sa pošle raz, asi minútu po zverejnení, po 20 e-mailoch za minútu (cez WP Mail SMTP). Obsahuje nadpis, úvod textu, obrázok a odkaz na web.
+- V každom e-maile je odkaz na odhlásenie. Odhlásením sa adresa zo zoznamu zmaže.
+- Texty: Vzhľad › Prispôsobiť › ILYO – obsah stránky › Novinky e-mailom (odber). Tam sa dá formulár aj vypnúť.
+
+**Opýtajte sa.** Pod Častými otázkami je krátky formulár (meno, e-mail, otázka). Na mobile je v rohu tlačidlo *Opýtať sa*, ktoré naň vedie.
+
+- Otázka príde e-mailom na adresu z Kontaktu (alebo inú, nastavíte v Prispôsobiť › Opýtajte sa). V pošte stačí kliknúť *Odpovedať*, odpoveď ide priamo pýtajúcemu.
+- Všetky otázky sú v menu **Časté otázky › Otázky z webu**. Dajú sa označiť ako zodpovedané a jedným klikom pridať medzi Časté otázky (vytvorí sa koncept, doplníte odpoveď a zverejníte).
+
+**Ochrana proti spamu** (bez captchy): skryté pole pre robotov, minimálny čas vyplnenia, kontrola cez JavaScript a najviac 5 odoslaní za hodinu z jedného pripojenia. Podozrivé otázky prídu s označením *[skontrolovať]*, podozrivým prihláseniam na odber sa potvrdzovací e-mail neposiela.

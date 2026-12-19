@@ -90,3 +90,68 @@
 	}
 	if (fr.length) { addEventListener('scroll', function () { requestAnimationFrame(f); }, { passive: true }); f(); }
 })();
+
+/* Formuláre Novinky e-mailom a Opýtajte sa: odoslanie bez obnovenia stránky (od v1.27). */
+(function () {
+	document.querySelectorAll('form[data-ilyo-form]').forEach(function (f) {
+		var js = f.elements.ilyo_js, out = f.querySelector('[data-out]');
+		function mark() { if (js) { js.value = 'ok'; } }
+		f.addEventListener('focusin', mark);
+		f.addEventListener('pointerdown', mark);
+		f.addEventListener('input', function (e) { if (e.target.removeAttribute) { e.target.removeAttribute('aria-invalid'); } });
+		function show(ok, msg) {
+			out.innerHTML = '';
+			var p = document.createElement('p');
+			p.className = 'fm-msg ' + (ok ? 'ok' : 'err');
+			p.setAttribute('role', ok ? 'status' : 'alert');
+			p.textContent = msg;
+			out.appendChild(p);
+		}
+		f.addEventListener('submit', function (e) {
+			if (!window.fetch || !window.FormData) { return; }
+			e.preventDefault();
+			mark();
+			// kontrola v prehliadači
+			var chyba = null;
+			[].forEach.call(f.querySelectorAll('[required]'), function (el) {
+				var zle = el.type === 'checkbox' ? !el.checked : (el.value.trim() === '' || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())));
+				if (zle) { el.setAttribute('aria-invalid', 'true'); if (!chyba) { chyba = el; } }
+			});
+			if (chyba) {
+				show(false, chyba.type === 'checkbox' ? 'Potvrďte, prosím, súhlas.' : (chyba.type === 'email' ? 'Zadajte e-mail v správnom tvare.' : 'Vyplňte, prosím, povinné polia.'));
+				chyba.focus();
+				return;
+			}
+			var b = f.querySelector('button[type=submit]'), t = b.textContent;
+			b.disabled = true; b.textContent = 'Odosielam…';
+			var fd = new FormData(f); fd.append('ajax', '1');
+			fetch(f.action, { method: 'POST', body: fd, credentials: 'same-origin' })
+				.then(function (r) { return r.json(); })
+				.then(function (d) {
+					show(d.ok, d.msg || (d.ok ? 'Odoslané.' : 'Niečo sa pokazilo. Skúste to, prosím, znova.'));
+					if (d.ok) { f.classList.add('sent'); f.reset(); }
+					else if (d.errors) { Object.keys(d.errors).forEach(function (k) { if (f.elements[k]) { f.elements[k].setAttribute('aria-invalid', 'true'); } }); }
+				})
+				.catch(function () { show(false, 'Nepodarilo sa spojiť so serverom. Skúste to, prosím, znova.'); })
+				.then(function () { b.disabled = false; b.textContent = t; });
+		});
+	});
+	// Po odoslaní bez JavaScriptu (správa v adrese) posunúť stránku k formuláru.
+	var m = document.querySelector('.fm-msg[data-kotva]');
+	if (m) { var k = document.getElementById(m.getAttribute('data-kotva')); if (k) { k.scrollIntoView(); } }
+
+	// Plávajúce tlačidlo „Opýtať sa“ na mobile: ukáže sa po posune stránky, skryje sa pri formulári a v päte.
+	var fab = document.querySelector('.ask-fab');
+	if (!fab) { return; }
+	var ciel = [document.getElementById('opytat-sa'), document.querySelector('footer')].filter(Boolean), vidno = 0;
+	function upd() { fab.classList.toggle('on', window.scrollY > 500 && !vidno); }
+	if ('IntersectionObserver' in window) {
+		var io = new IntersectionObserver(function (en) {
+			en.forEach(function (x) { x.target._v = x.isIntersecting; });
+			vidno = ciel.some(function (c) { return c._v; }); upd();
+		});
+		ciel.forEach(function (c) { io.observe(c); });
+	}
+	window.addEventListener('scroll', upd, { passive: true });
+	upd();
+})();

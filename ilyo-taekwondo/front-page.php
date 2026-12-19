@@ -59,6 +59,7 @@ $news_url = ilyo_mod( 'url_novinky' ) ? ilyo_mod( 'url_novinky' ) : ( get_option
 		<?php if ( $news->have_posts() ) : ?>
 		<div class="news"><?php $i = 0; while ( $news->have_posts() ) : $news->the_post(); ilyo_post_card( 0 === $i++ ); endwhile; wp_reset_postdata(); ?></div>
 		<?php else : ?><p class="empty">Zatiaľ tu nie sú žiadne novinky. Pridajte ich v administrácii cez Články › Pridať nový.</p><?php endif; ?>
+		<?php if ( function_exists( 'ilyo_odber_form' ) ) { ilyo_odber_form( 'novinky' ); } ?>
 	</div>
 </section>
 

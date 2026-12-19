@@ -1,6 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) { exit; } ?>
 </main>
 <footer class="dark"><div class="wrap">
+	<?php if ( function_exists( 'ilyo_odber_form' ) ) { ilyo_odber_form( 'pata' ); } ?>
 	<div class="ftop">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flogo"><img src="<?php echo esc_url( ILYO_URI . '/assets/img/logo-white.png' ); ?>" alt="ILYO Taekwondo" width="120" height="62"></a>
 		<div>
