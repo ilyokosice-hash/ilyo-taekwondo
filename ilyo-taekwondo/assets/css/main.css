@@ -435,7 +435,7 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .fq-a a{color:var(--red);border-bottom:1px solid currentColor}
 @media(max-width:900px){.fq{grid-template-columns:1fr;gap:24px}.fq-h{position:static}.fq-i summary{padding:16px 18px;font-size:16px}.fq-a{padding:0 18px 18px}}
 /* Recenzie (od v1.24) */
-.rv{border-top:1px solid var(--line)}
+.rcz{border-top:1px solid var(--line)}
 .rv-h{align-items:center}
 .rv-g{display:flex;align-items:center;gap:14px;background:var(--tile);border:1px solid var(--line);border-radius:18px;padding:12px 20px 12px 14px;transition:.25s}
 .rv-g:hover{border-color:rgba(224,18,27,.35);transform:translateY(-2px);box-shadow:0 16px 34px -22px rgba(15,20,40,.35)}
