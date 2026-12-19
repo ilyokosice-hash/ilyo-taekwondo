@@ -47,7 +47,7 @@ function ilyo_defaults() {
 		'rec_url'        => '',
 		'faq_kick'   => 'Časté otázky',
 		'faq_title'  => 'Na čo sa nás pýtate',
-		'faq_text'   => 'Odpovede na otázky, ktoré dostávame najčastejšie. Ak tu nenájdete, čo hľadáte, zavolajte nám.',
+		'faq_text'   => 'Odpovede na otázky, ktoré dostávame najčastejšie. Ak tu nenájdete, čo hľadáte, zavolajte nám alebo sa opýtajte cez formulár.',
 		'phone'      => '+421 902 901 640',
 		'email'      => 'ilyo.kosice@gmail.com',
 		'gym'        => 'Popradská 1, Košice (oproti Orlenu)',
@@ -61,7 +61,7 @@ function ilyo_defaults() {
 		'sponsors_t' => 'Podporovatelia 2025',
 		'url_novinky' => '',
 		'url_kalendar' => '',
-	) + ilyo_poplatky_defaults() + ilyo_prih_defaults();
+	) + ilyo_poplatky_defaults() + ilyo_prih_defaults() + ilyo_odber_defaults() + ilyo_otazka_defaults();
 }
 
 /** Polia sekcie Kde trénujeme: nadpisy a 6 fotiek s popisom. */
@@ -149,6 +149,8 @@ add_action( 'customize_register', function ( $wp ) {
 			'faq_title' => array( 'Nadpis', 'text' ),
 			'faq_text'  => array( 'Text pod nadpisom', 'textarea', 'Samotné otázky a odpovede upravíte v menu Časté otázky v administrácii.' ),
 		) ),
+		'ilyo_otazka' => array( 'Opýtajte sa (otázka z webu)', ilyo_otazka_fields() ),
+		'ilyo_odber'  => array( 'Novinky e-mailom (odber)', ilyo_odber_fields() ),
 		'ilyo_contact' => array( 'Kontakt', array(
 			'phone'      => array( 'Telefón', 'text' ),
 			'email'      => array( 'E-mail', 'text' ),

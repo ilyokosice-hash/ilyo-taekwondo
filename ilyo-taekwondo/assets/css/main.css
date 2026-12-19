@@ -457,3 +457,53 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .rv-e{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--tile);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:26px 28px}.rv-e p{max-width:640px;color:var(--muted);font-size:17px}
 @media(max-width:900px){.rv-l,.rv-l[data-n]{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.rv-l,.rv-l[data-n]{grid-template-columns:1fr}.rv-g{width:100%}.rv-c{padding:20px}}
+/* Formuláre: Novinky e-mailom a Opýtajte sa (od v1.27) */
+.pf-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fm input[type=text],.fm input[type=email],.fm textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-height:48px;transition:border-color .15s,box-shadow .15s}
+.fm textarea{resize:vertical;min-height:96px}
+.fm input:focus,.fm textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+.fm [aria-invalid=true]{border-color:var(--red)!important}
+.fm .btn{border:0;cursor:pointer;flex:none}.fm .btn:disabled{opacity:.6;cursor:wait}
+.fm-f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}.fm-f small{font-weight:400;color:var(--muted)}
+.fm-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--muted);cursor:pointer;margin-top:12px}
+.fm-check input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--red)}
+.fm-check a{text-decoration:underline}
+.fm-msg{margin-top:12px;padding:12px 16px;border-radius:12px;font-weight:500;font-size:15px}
+.fm-msg.ok{background:#e8f6ec;color:#1d6b35;border:1px solid #bfe5cb}
+.fm-msg.err{background:#fff1f1;color:#a30d14;border:1px solid #f6c2c4}
+.fm.sent .fm-body{display:none}.fm.sent .fm-msg{margin-top:0}
+.odber{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center}
+.odber-h{display:flex;gap:16px;align-items:flex-start}
+.odber-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--red);color:#fff}
+.odber h3{font-size:22px;line-height:1.2;margin-bottom:4px}
+.odber-h p{color:var(--muted);font-size:15px;max-width:460px}
+.odber-row{display:flex;gap:10px}
+.odber-novinky{margin-top:28px;background:var(--tile);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:24px 28px}
+.odber-pata{padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.odber-pata h3{color:#fff}
+.odber-pata .fm input[type=email]{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff}
+.odber-pata .fm input::placeholder{color:rgba(255,255,255,.45)}
+.odber-pata .fm-check a{color:#fff}
+.ask{padding:26px 26px 24px;margin-top:10px;border-top:5px solid var(--red)}
+.ask:hover{transform:none;box-shadow:none}
+.ask h3{font-size:22px;line-height:1.2}
+.ask-t{color:var(--muted);margin:6px 0 16px;font-size:15px}
+.ask .fm-body{display:grid;gap:14px}
+.ask-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ask-send{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ask-send small{color:var(--muted);font-size:13px;max-width:330px;line-height:1.45}.ask-send a{text-decoration:underline}
+.fq-ask{display:inline-block;margin:18px 0 0 18px}
+#opytat-sa,#odber,#odber-novinky{scroll-margin-top:100px}
+.ask-fab{display:none}
+@media(max-width:760px){
+	.ask-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 15px;border-radius:999px;background:var(--red);color:#fff;font-family:Oswald;text-transform:uppercase;font-weight:600;font-size:15px;box-shadow:0 10px 26px -8px rgba(160,10,18,.65);transition:opacity .2s,transform .2s}
+	.js .ask-fab:not(.on){opacity:0;transform:translateY(16px);pointer-events:none}
+}
+.fm-page{padding:10px 0 80px}
+.fm-card{max-width:640px;padding:32px;font-size:17px}.fm-card:hover{transform:none;box-shadow:none}
+.fm-card p+p,.fm-card p+form{margin-top:14px}
+.fm-card .fm-big{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#2e9e4f;color:#fff;font-size:30px;margin-bottom:14px}
+.fm-card .btn{border:0;cursor:pointer}
+@media(max-width:900px){.odber{grid-template-columns:1fr}}
+@media(max-width:560px){.odber-row{flex-direction:column}.odber-row .btn{width:100%}.ask-row{grid-template-columns:1fr}.ask{padding:20px 18px}.odber-novinky{padding:20px 18px}.fq-ask{margin:14px 0 0}}
