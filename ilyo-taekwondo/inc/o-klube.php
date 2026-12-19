@@ -65,6 +65,7 @@ function ilyo_oklube_obsah() {
 			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
 			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
 			array( '2010', '5. dan taekwondo WT' ),
+			array( '2018', '6. dan taekwondo WT' ),
 			array( '2023', 'World Para Taekwondo Coach Course' ),
 			array( '2026', 'WT Kyorugi Coach Course' ),
 			array( '2026', 'WT Poomsae Coach Course' ),
@@ -155,6 +156,19 @@ add_action( 'init', function () {
 	if ( $c !== $o ) { wp_update_post( array( 'ID' => $id, 'post_content' => $c ) ); }
 	update_option( 'ilyo_oklube_v4_done', 1 );
 }, 22 );
+
+/* 1.29.4: 6. dan (2018) do už vytvorenej stránky, za riadok 5. dan. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v5_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( ! $id ) { return; }
+	$c = (string) get_post_field( 'post_content', $id );
+	$k = '5. dan taekwondo WT</li><!-- /wp:list-item -->';
+	if ( false !== strpos( $c, $k ) && false === strpos( $c, '6. dan taekwondo WT' ) ) {
+		wp_update_post( array( 'ID' => $id, 'post_content' => str_replace( $k, $k . '<!-- wp:list-item --><li><strong>2018</strong> – 6. dan taekwondo WT</li><!-- /wp:list-item -->', $c ) ) );
+	}
+	update_option( 'ilyo_oklube_v5_done', 1 );
+}, 23 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
