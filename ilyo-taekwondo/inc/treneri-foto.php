@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 /** Súbor v assets/img/treneri => časť mena, podľa ktorej sa nájde tréner. */
 function ilyo_treneri_fotky() {
 	return array(
-		'izarik'    => 'Ižarik',
+		'izarik'    => 'Pavel Ižarik',
 		'elisabeth' => 'Elisabeth',
 		'lucia'     => 'Lucia',
 		'frgolec'   => 'Frgolec',
@@ -20,6 +20,7 @@ function ilyo_treneri_fotky() {
 		'pernischova' => 'Pernischov',
 		'spak'      => 'Špak',
 		'lisko'     => 'Liško',
+		'dizarik'   => 'Daniel Ižarik',
 	);
 }
 
@@ -89,6 +90,34 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'ilyo_trener_lisko_poradie', 1 );
 }, 7 );
+
+/*
+ * Jednorazovo (1.31.6): pridá trénera Daniela Ižarika (1. Dan, 1. kv. stupeň),
+ * ak ešte nie je v zozname, a zaradí ho hneď za Elisabeth.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_trener_dizarik' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	update_option( 'ilyo_trener_dizarik', 1 );
+	$tt = get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any', 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+	foreach ( $tt as $t ) {
+		if ( false !== mb_stripos( $t->post_title, 'Daniel' ) && false !== mb_stripos( $t->post_title, 'Ižarik' ) ) { return; }
+	}
+	$id = wp_insert_post( array(
+		'post_type' => 'trener', 'post_status' => 'publish', 'post_title' => 'Daniel Ižarik', 'menu_order' => count( $tt ) + 1,
+		'meta_input' => array( 'ilyo_dan' => '1. Dan', 'ilyo_kvalifikacia' => '1. kv. stupeň Taekwondo WT', 'ilyo_hlavny' => '' ),
+	) );
+	if ( ! $id || is_wp_error( $id ) ) { return; }
+	$nove = array();
+	$ok   = false;
+	foreach ( $tt as $t ) {
+		$nove[] = $t->ID;
+		if ( ! $ok && false !== mb_stripos( $t->post_title, 'Elisabeth' ) ) { $nove[] = $id; $ok = true; }
+	}
+	if ( ! $ok ) { return; }
+	foreach ( $nove as $i => $pid ) {
+		wp_update_post( array( 'ID' => $pid, 'menu_order' => $i + 1 ) );
+	}
+}, 5 );
 
 /*
  * Pri otvorení administrácie nastaví trénerom pribalené fotky.
