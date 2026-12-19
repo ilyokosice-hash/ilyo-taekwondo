@@ -10,7 +10,7 @@ function ilyo_poplatky_defaults() {
 		'pop_title'    => 'Poplatky',
 		'pop_kick'     => 'Cenník klubu',
 		'pop_sub'      => 'Platné od 1. januára 2025',
-		'pop_intro'    => 'Všetky poplatky platíte prevodom na účet klubu. Do poznámky k platbe vždy napíšte meno cvičenca, aby sme platbu vedeli priradiť.',
+		'pop_intro'    => 'Všetky poplatky platíte prevodom na účet klubu. Údaje k platbe nájdete v rámčeku Ako zaplatiť.',
 		'pop_acc'      => 'Športový klub polície – ILYO Taekwondo Košice',
 		'pop_iban'     => 'SK23 8330 0000 0026 0144 9566',
 		'pop_menu_auto' => 1,
@@ -54,22 +54,22 @@ function ilyo_poplatky_fields() {
 		'pop_m_text'    => array( 'Mesačný poplatok – text', 'textarea' ),
 		'pop_family'    => array( 'Rodinná zľava', 'textarea', 'Jeden riadok = jedna položka: popis | suma. Príklad: 2 členovia rodiny | 100 €' ),
 		'pop_family_note' => array( 'Rodinná zľava – poznámka', 'text' ),
-		'pop_m_vs'      => array( 'Mesačný poplatok – čo napísať do poznámky k platbe', 'text' ),
+		'pop_m_vs'      => array( 'Mesačný poplatok – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_min_title' => array( 'Minimálny poplatok – nadpis', 'text' ),
 		'pop_min_price' => array( 'Minimálny poplatok – suma', 'text' ),
 		'pop_min_text'  => array( 'Minimálny poplatok – kedy sa platí', 'textarea', 'Každý riadok sa zobrazí ako samostatná odrážka.' ),
 		'pop_min_ask'   => array( 'Minimálny poplatok – upozornenie (žiadosť)', 'textarea', 'Zvýraznená posledná odrážka. Prázdne pole = nezobrazí sa.' ),
-		'pop_min_vs'    => array( 'Minimálny poplatok – čo napísať do poznámky k platbe', 'text' ),
+		'pop_min_vs'    => array( 'Minimálny poplatok – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_ind_title' => array( 'Individuálny tréning – nadpis', 'text' ),
 		'pop_ind_price' => array( 'Individuálny tréning – suma', 'text' ),
 		'pop_ind_unit'  => array( 'Individuálny tréning – za čo', 'text' ),
 		'pop_ind_text'  => array( 'Individuálny tréning – text', 'textarea' ),
-		'pop_ind_vs'    => array( 'Individuálny tréning – čo napísať do poznámky k platbe', 'text' ),
+		'pop_ind_vs'    => array( 'Individuálny tréning – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_year'      => array( 'Ročné poplatky', 'textarea', 'Jeden riadok = jeden poplatok: suma | skratka | popis | kto platí. Prázdne pole = časť sa nezobrazí.' ),
-		'pop_year_vs'   => array( 'Ročné poplatky – čo napísať do poznámky k platbe', 'text' ),
+		'pop_year_vs'   => array( 'Ročné poplatky – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_exam'      => array( 'Skúšky technickej vyspelosti', 'textarea', 'Jeden riadok = jedna skúška: suma | stupeň | opasky. Prázdne pole = časť sa nezobrazí.' ),
 		'pop_exam_note' => array( 'Skúšky – poznámka', 'text' ),
-		'pop_exam_vs'   => array( 'Skúšky – čo napísať do poznámky k platbe', 'text' ),
+		'pop_exam_vs'   => array( 'Skúšky – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_outro'     => array( 'Text na konci stránky (nepovinné)', 'textarea', 'Ďalší text môžete napísať aj priamo do stránky Poplatky (Stránky › Poplatky), zobrazí sa pod cenníkom.' ),
 	);
 }
@@ -178,7 +178,6 @@ function ilyo_poplatky_render() {
 					<?php if ( ilyo_mod( 'pop_family_note' ) ) : ?><small><?php echo esc_html( ilyo_mod( 'pop_family_note' ) ); ?></small><?php endif; ?>
 				</div>
 				<?php endif; ?>
-				<?php echo ilyo_pop_note( 'pop_m_vs' ); // phpcs:ignore ?>
 			</div>
 			<?php endif; ?>
 
@@ -188,7 +187,6 @@ function ilyo_poplatky_render() {
 					<h3><?php echo esc_html( ilyo_mod( 'pop_min_title' ) ); ?></h3>
 					<b class="pprice sm"><?php echo esc_html( ilyo_mod( 'pop_min_price' ) ); ?> <small>/ mesiac</small></b>
 					<ul class="pdots"><?php foreach ( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', ilyo_mod( 'pop_min_text' ) ) ) ) as $l ) { echo '<li>' . esc_html( $l ) . '</li>'; } if ( ilyo_mod( 'pop_min_ask' ) ) { echo '<li class="pask">' . esc_html( ilyo_mod( 'pop_min_ask' ) ) . '</li>'; } ?></ul>
-					<?php echo ilyo_pop_note( 'pop_min_vs' ); // phpcs:ignore ?>
 				</div>
 				<?php endif; ?>
 				<?php if ( ilyo_mod( 'pop_ind_price' ) ) : ?>
@@ -196,7 +194,6 @@ function ilyo_poplatky_render() {
 					<h3><?php echo esc_html( ilyo_mod( 'pop_ind_title' ) ); ?></h3>
 					<b class="pprice sm"><?php echo esc_html( ilyo_mod( 'pop_ind_price' ) ); ?> <small>/ <?php echo esc_html( ilyo_mod( 'pop_ind_unit' ) ); ?></small></b>
 					<p><?php echo esc_html( ilyo_mod( 'pop_ind_text' ) ); ?></p>
-					<?php echo ilyo_pop_note( 'pop_ind_vs' ); // phpcs:ignore ?>
 				</div>
 				<?php endif; ?>
 			</div>
@@ -214,7 +211,6 @@ function ilyo_poplatky_render() {
 					</div>
 					<?php endforeach; ?>
 				</div>
-				<?php echo ilyo_pop_note( 'pop_year_vs' ); // phpcs:ignore ?>
 			</div>
 			<?php endif; ?>
 
@@ -231,7 +227,6 @@ function ilyo_poplatky_render() {
 					<?php endforeach; ?>
 				</div>
 				<?php if ( ilyo_mod( 'pop_exam_note' ) ) : ?><p class="pex"><?php echo esc_html( ilyo_mod( 'pop_exam_note' ) ); ?></p><?php endif; ?>
-				<?php echo ilyo_pop_note( 'pop_exam_vs' ); // phpcs:ignore ?>
 			</div>
 			<?php endif; ?>
 		</div>
@@ -243,7 +238,20 @@ function ilyo_poplatky_render() {
 			<?php if ( $acc ) : ?><p class="pacc"><?php echo esc_html( $acc ); ?></p><?php endif; ?>
 			<div class="piban"><code><?php echo esc_html( $iban ); ?></code>
 				<button type="button" class="pcopy" data-copy="<?php echo esc_attr( preg_replace( '/\s+/', '', $iban ) ); ?>">Kopírovať</button></div>
-			<p class="ptip">Do poznámky k platbe vždy uveďte <b>meno cvičenca</b> a za čo platíte. Presný text nájdete pri každom poplatku.</p>
+			<?php
+			$vs = array(
+				'pop_m_vs'    => 'Mesačný poplatok',
+				'pop_min_vs'  => ilyo_mod( 'pop_min_title' ),
+				'pop_ind_vs'  => ilyo_mod( 'pop_ind_title' ),
+				'pop_year_vs' => 'Ročné poplatky',
+				'pop_exam_vs' => 'Skúšky',
+			);
+			$vs = array_filter( $vs, function ( $k ) { return '' !== trim( (string) ilyo_mod( $k ) ); }, ARRAY_FILTER_USE_KEY );
+			?>
+			<p class="ptip">Do poznámky k platbe vždy uveďte <b>meno cvičenca</b> a za čo platíte:</p>
+			<?php if ( $vs ) : ?>
+			<ul class="pvs"><?php foreach ( $vs as $k => $lbl ) { echo '<li><b>' . esc_html( $lbl ) . '</b><span>' . esc_html( ilyo_mod( $k ) ) . '</span></li>'; } ?></ul>
+			<?php endif; ?>
 			<?php if ( ilyo_mod( 'phone' ) || ilyo_mod( 'email' ) ) : ?>
 			<p class="pcontact">Otázky k platbám:<br>
 				<?php if ( ilyo_mod( 'phone' ) ) : ?><a href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>"><?php echo esc_html( ilyo_mod( 'phone' ) ); ?></a><br><?php endif; ?>

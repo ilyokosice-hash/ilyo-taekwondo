@@ -508,3 +508,6 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 @media(max-width:900px){.odber{grid-template-columns:1fr}}
 @media(max-width:560px){.odber-row{flex-direction:column}.odber-row .btn{width:100%}.ask-row{grid-template-columns:1fr}.ask{padding:20px 18px}.odber-novinky{padding:20px 18px}.fq-ask{margin:14px 0 0}}
 .pdots .pask{color:var(--fg);font-weight:600}.pdots .pask::marker{color:var(--red)}
+.ppay .pvs{list-style:none;margin-top:10px;display:grid;gap:0;font-size:13.5px}
+.ppay .pvs li{padding:8px 0;border-top:1px solid var(--line);color:var(--muted);line-height:1.4}
+.ppay .pvs li b{display:block;color:#fff;font-weight:600;font-size:13px;margin-bottom:2px}
