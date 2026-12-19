@@ -70,8 +70,9 @@
 	}
 	if ( $sp ) : ?>
 	<div class="spons">
-		<?php if ( $spt ) : ?><h4><?php echo esc_html( $spt ); ?></h4><?php endif; ?>
-		<div><?php foreach ( $sp as $s ) { echo '<span>' . esc_html( $s ) . '</span>'; } ?></div>
+		<?php $spu = ( function_exists( 'ilyo_podporovatelia' ) && ilyo_podporovatelia() ) ? home_url( '/#podporovatelia' ) : ''; ?>
+		<?php if ( $spt ) : ?><h4><?php echo $spu ? '<a href="' . esc_url( $spu ) . '">' . esc_html( $spt ) . '</a>' : esc_html( $spt ); // phpcs:ignore ?></h4><?php endif; ?>
+		<div><?php foreach ( $sp as $s ) { echo $spu ? '<a href="' . esc_url( $spu ) . '">' . esc_html( $s ) . '</a>' : '<span>' . esc_html( $s ) . '</span>'; } // phpcs:ignore ?></div>
 	</div>
 	<?php endif; ?>
 	<div class="copy">

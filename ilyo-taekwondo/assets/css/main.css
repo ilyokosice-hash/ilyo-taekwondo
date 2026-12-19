@@ -155,7 +155,7 @@ footer ul{list-style:none;display:grid;gap:8px}footer a{transition:color .15s}fo
 footer .fmore{color:#ff5a61;font-weight:600}footer .fmore:hover{color:#fff}
 .fbill p{line-height:1.6}.fbill p+p{margin-top:12px}.fbill b{color:#fff;font-weight:500}
 .spons{display:flex;align-items:center;gap:18px;margin-top:38px;flex-wrap:wrap}.spons h4{margin:0}
-.spons div{display:flex;flex-wrap:wrap;gap:8px}.spons span{border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:13px}
+.spons div{display:flex;flex-wrap:wrap;gap:8px}.spons span,.spons div a{border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:13px}.spons div a:hover{border-color:var(--red)}
 .copy{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;font-size:13px}
 .clinks{display:flex;flex-wrap:wrap;gap:6px 22px}
 @media(max-width:960px){.fgrid{grid-template-columns:1fr 1fr}}
