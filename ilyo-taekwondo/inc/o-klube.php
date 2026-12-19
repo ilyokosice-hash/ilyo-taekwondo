@@ -60,6 +60,7 @@ function ilyo_oklube_obsah() {
 			array( '1991', 'začiatok trénovania taekwonda' ),
 			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
 			array( '1995', 'majster SR na 1. otvorených MSR v Bratislave' ),
+			array( '1997', '3. kvalifikačný stupeň Taekwondo WT' ),
 			array( '1998', 'II. trénerská trieda taekwondo' ),
 			array( '2000 – 2008', 'tréner reprezentácie SR' ),
 			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
@@ -184,6 +185,19 @@ add_action( 'init', function () {
 	if ( is_string( $h ) && preg_match( '/\d\. dan/u', $h ) ) { set_theme_mod( 'hero_text', preg_replace( '/(\d)\. dan/u', '$1. Dan', $h ) ); }
 	update_option( 'ilyo_oklube_v6_done', 1 );
 }, 24 );
+
+/* 1.29.7: 3. kvalifikačný stupeň (1997) do už vytvorenej stránky, za riadok 1995. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v7_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( ! $id ) { return; }
+	$c = (string) get_post_field( 'post_content', $id );
+	$k = 'majster SR na 1. otvorených MSR v Bratislave</li><!-- /wp:list-item -->';
+	if ( false !== strpos( $c, $k ) && false === strpos( $c, '3. kvalifikačný stupeň' ) ) {
+		wp_update_post( array( 'ID' => $id, 'post_content' => str_replace( $k, $k . '<!-- wp:list-item --><li><strong>1997</strong> – 3. kvalifikačný stupeň Taekwondo WT</li><!-- /wp:list-item -->', $c ) ) );
+	}
+	update_option( 'ilyo_oklube_v7_done', 1 );
+}, 25 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
