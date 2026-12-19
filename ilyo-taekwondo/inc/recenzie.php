@@ -3,7 +3,7 @@
  * Recenzie: čo o klube napísali rodičia a členovia na Google.
  * Každá recenzia je samostatná položka v menu Recenzie (meno, text, hviezdičky).
  * Na úvodnej stránke sa zobrazia pred Častými otázkami, spolu s hodnotením z Googlu
- * a odkazom na všetky recenzie. Kým nie je zadaná žiadna recenzia, sekcia sa nezobrazí.
+ * a odkazom na všetky recenzie. Kým nie je zadaná žiadna recenzia, ukáže sa aspoň výzva s odkazom na Google.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -89,7 +89,6 @@ function ilyo_rec_inicialy( $meno ) {
 /** Sekcia na úvodnej stránke. */
 function ilyo_rec_sekcia() {
 	$rr = ilyo_recenzie();
-	if ( ! $rr ) { return; }
 	$url   = ilyo_rec_url();
 	$hod   = trim( (string) ilyo_mod( 'rec_hodnotenie' ) );
 	$hodn  = (float) str_replace( ',', '.', $hod );
@@ -112,6 +111,12 @@ function ilyo_rec_sekcia() {
 				<?php endif; ?>
 			</a>
 		</div>
+		<?php if ( ! $rr ) : ?>
+		<div class="rv-e">
+			<p>Rodičia a členovia klubu o nás píšu na Google. Prečítajte si ich skúsenosti s tréningami a trénermi a ak k nám chodíte, budeme radi aj za vašu recenziu.</p>
+			<a class="btn" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">Prečítať recenzie na Google</a>
+		</div>
+		<?php else : ?>
 		<div class="rv-l" data-n="<?php echo (int) min( 3, count( $rr ) ); ?>">
 			<?php foreach ( $rr as $r ) :
 				$meno = get_the_title( $r );
@@ -129,6 +134,7 @@ function ilyo_rec_sekcia() {
 			<?php endforeach; ?>
 		</div>
 		<div class="rv-more"><a class="more" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">Všetky recenzie na Google</a></div>
+		<?php endif; ?>
 	</div>
 </section>
 	<?php

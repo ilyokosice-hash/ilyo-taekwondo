@@ -222,7 +222,7 @@ Na úvodnej stránke (pred Kontaktom) je sekcia **Podporovatelia klubu 2026** s 
 
 ## Recenzie z Google (od verzie 1.24)
 
-Na úvodnej stránke, pred Častými otázkami, je sekcia **Čo o nás hovoria rodičia a členovia** s vybranými recenziami z Google, hodnotením (napr. ★ 4,9) a odkazom **Všetky recenzie na Google**. Kým nepridáte aspoň jednu recenziu, sekcia sa na webe nezobrazí.
+Na úvodnej stránke, pred Častými otázkami, je sekcia **Čo o nás hovoria rodičia a členovia** s vybranými recenziami z Google, hodnotením (napr. ★ 4,9) a odkazom **Všetky recenzie na Google**. Kým nepridáte aspoň jednu recenziu, v sekcii je len krátky text a tlačidlo **Prečítať recenzie na Google**.
 
 **Pridanie recenzie:** otvorte profil klubu v Mapách Google, skopírujte text recenzie a meno autora. V administrácii kliknite na **Recenzie → Pridať recenziu**. Do nadpisu napíšte meno autora (napr. „Jana K.“), do textu recenziu, nižšie vyberte počet hviezdičiek a kliknite **Publikovať**. Nepovinne vyplňte **Kto to je** (napr. „mama Šimona“) a **Kedy**. Dlhú recenziu môžete skrátiť, ale nemeňte jej zmysel a nevymýšľajte recenzie, Google to môže považovať za klamlivé.
 
