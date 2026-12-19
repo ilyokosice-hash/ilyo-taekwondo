@@ -66,7 +66,7 @@ add_action( 'after_switch_theme', function () {
 	}
 
 	$treneri = array(
-		array( 'Ing. Pavel Ižarik', '7. Dan', 'Hlavný tréner · 3. kv. stupeň Taekwondo WT', '1' ),
+		array( 'Pavel Ižarik', '7. Dan', 'Hlavný tréner · 3. kv. stupeň Taekwondo WT', '1' ),
 		array( 'Dávid Sajko', '5. Dan', '2. kv. stupeň Taekwondo WT', '' ),
 		array( 'Jaroslav Liško', '5. Dan', '2. kv. stupeň Taekwondo WT', '' ),
 		array( 'Ján Kopčík', '4. Dan', '2. kv. stupeň Taekwondo WT', '' ),
