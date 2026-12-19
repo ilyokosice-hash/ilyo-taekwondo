@@ -191,3 +191,10 @@ add_action( 'init', function () {
 	$hotovo = get_posts( array( 'post_type' => 'otazka', 'numberposts' => -1, 'post_status' => 'publish' ) );
 	if ( count( $hotovo ) === count( $zoznam ) ) { update_option( 'ilyo_faq_v3_done', 1 ); }
 }, 20 );
+
+/* Jednorazovo (1.24.4): ak bol nadpis sekcie uložený s pôvodným textom, zmení ho na nový. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_faq_title_1244' ) ) { return; }
+	update_option( 'ilyo_faq_title_1244', 1 );
+	if ( 'Na čo sa rodičia pýtajú' === get_theme_mod( 'faq_title' ) ) { set_theme_mod( 'faq_title', 'Na čo sa nás pýtate' ); }
+} );

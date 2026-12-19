@@ -46,7 +46,7 @@ function ilyo_defaults() {
 		'rec_pocet'      => '',
 		'rec_url'        => '',
 		'faq_kick'   => 'Časté otázky',
-		'faq_title'  => 'Na čo sa rodičia pýtajú',
+		'faq_title'  => 'Na čo sa nás pýtate',
 		'faq_text'   => 'Odpovede na otázky, ktoré dostávame najčastejšie. Ak tu nenájdete, čo hľadáte, zavolajte nám.',
 		'phone'      => '+421 902 901 640',
 		'email'      => 'ilyo.kosice@gmail.com',
