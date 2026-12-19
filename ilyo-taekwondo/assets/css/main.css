@@ -533,7 +533,7 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .fq-rec{margin-top:18px;font-size:15px}
 .fq-rec a{color:var(--red);font-weight:600}
 /* Stránka O klube (1.29) */
-.ok-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+.ok-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:40px}
 .ok-stats .tile{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--tile)}
 .ok-stats b{display:block;font-family:Oswald;font-size:34px;line-height:1;color:var(--red)}
 .ok-stats span{font-size:14px;color:var(--muted)}
