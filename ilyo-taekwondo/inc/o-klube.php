@@ -48,14 +48,14 @@ function ilyo_oklube_obsah() {
 			array( '1996', 'začiatok spolupráce s kórejským majstrom Chang Jae Hee, prví detskí cvičenci' ),
 			array( '2000', 'organizácia 3. Slovak Open v Košiciach' ),
 			array( '2002', 'vytvorenie Centra talentovanej mládeže' ),
-			array( '2004 – 2015', 'letný tábor Ilyo Camp' ),
+			array( '2004 – 2025', 'letný tábor Ilyo Camp' ),
 			array( '2005', 'tréningový pobyt na Kyung Hee University v Kórei' ),
 			array( '2005, 2006', 'organizácia medzinárodného turnaja olympijských nádejí CEFTA' ),
-			array( '2007 – 2022', 'organizácia medzinárodného turnaja Ilyo Cup' ),
+			array( '2007 – 2026', 'organizácia medzinárodného turnaja Ilyo Cup' ),
 			array( '2018', 'začiatok tréningov para taekwonda pre športovcov s hendikepom' ),
 		) )
 		. $h( 'Hlavný tréner' )
-		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho pretekári 3 medaily a sám vyhral. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR.' )
+		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho pretekári 3 medaily a sám vyhral. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.' )
 		. $li( array(
 			array( '1991', 'začiatok trénovania taekwonda' ),
 			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
@@ -96,6 +96,29 @@ add_action( 'init', function () {
 	}
 	if ( $id && ! is_wp_error( $id ) ) { update_option( 'ilyo_oklube_page', (int) $id ); update_option( 'ilyo_oklube_page_done', 1 ); }
 } );
+
+/* 1.29.1: doplnenie už vytvorenej stránky (tábor, Ilyo Cup, licencie trénera). Mení len pôvodné znenie. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v2_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( ! $id ) { return; }
+	$c = (string) get_post_field( 'post_content', $id );
+	$n = str_replace(
+		array(
+			'<strong>2004 – 2015</strong> – letný tábor Ilyo Camp',
+			'<strong>2007 – 2022</strong> – organizácia medzinárodného turnaja Ilyo Cup',
+			'V rokoch 2000 až 2008 bol trénerom reprezentácie SR.</p>',
+		),
+		array(
+			'<strong>2004 – 2025</strong> – letný tábor Ilyo Camp',
+			'<strong>2007 – 2026</strong> – organizácia medzinárodného turnaja Ilyo Cup',
+			'V rokoch 2000 až 2008 bol trénerom reprezentácie SR. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.</p>',
+		),
+		$c
+	);
+	if ( $n !== $c ) { wp_update_post( array( 'ID' => $id, 'post_content' => $n ) ); }
+	update_option( 'ilyo_oklube_v2_done', 1 );
+}, 20 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
