@@ -55,7 +55,7 @@ function ilyo_oklube_obsah() {
 			array( '2018', 'začiatok tréningov para taekwonda pre športovcov s hendikepom' ),
 		) )
 		. $h( 'Hlavný tréner' )
-		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. Danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho zverenci tri medaily a on sám zvíťazil vo svojej kategórii. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR v disciplíne kyorugi. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.' )
+		. $p( 'Trénerom klubu je od jeho vzniku Ing. Pavel Ižarik, držiteľ 7. Danu taekwondo WT. Bojovým umeniam sa venuje od 11 rokov. Začínal s karate a približne po 10 rokoch prešiel na taekwondo. Už popri štúdiu sa venoval taekwondu ako tréner a v prvých rokoch aj ako pretekár. Na 1. otvorených Majstrovstvách SR v Bratislave v roku 1995 získali jeho zverenci tri medaily a on sám zvíťazil vo svojej kategórii. Významná bola jeho účasť na tréningovom programe na Kyung Hee University v Kórei. V rokoch 2000 až 2008 bol trénerom reprezentácie SR v disciplíne kyorugi. V rokoch 2012 až 2024 bol prezidentom Slovenskej asociácie taekwondo WT. Je držiteľom licencií Coach Para Poomsae WT a Level II Coach Kyorugi WT.' )
 		. $li( array(
 			array( '1991', 'začiatok trénovania taekwonda' ),
 			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
@@ -65,6 +65,7 @@ function ilyo_oklube_obsah() {
 			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
 			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
 			array( '2010', '5. Dan taekwondo WT' ),
+			array( '2012 – 2024', 'prezident Slovenskej asociácie taekwondo WT' ),
 			array( '2018', '6. Dan taekwondo WT' ),
 			array( '2023', 'World Para Taekwondo Coach Course' ),
 			array( '2026', 'WT Kyorugi Coach Course' ),
@@ -225,6 +226,22 @@ add_action( 'init', function () {
 	}
 	update_option( 'ilyo_oklube_v9_done', 1 );
 }, 27 );
+
+/* 1.30.1: prezident SATKD 2012 – 2024 (už vytvorená stránka). */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v10_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( $id ) {
+		$c = (string) get_post_field( 'post_content', $id );
+		$n = $c;
+		if ( false === stripos( $n, 'prezident' ) ) {
+			$n = preg_replace( '#(<strong>2010</strong> – 5\. Dan taekwondo WT</li><!-- /wp:list-item -->)#u', '$1<!-- wp:list-item --><li><strong>2012 – 2024</strong> – prezident Slovenskej asociácie taekwondo WT</li><!-- /wp:list-item -->', $n, 1 );
+			$n = str_replace( 'bol trénerom reprezentácie SR v disciplíne kyorugi.', 'bol trénerom reprezentácie SR v disciplíne kyorugi. V rokoch 2012 až 2024 bol prezidentom Slovenskej asociácie taekwondo WT.', $n );
+		}
+		if ( is_string( $n ) && $n !== $c ) { wp_update_post( array( 'ID' => $id, 'post_content' => $n ) ); }
+	}
+	update_option( 'ilyo_oklube_v10_done', 1 );
+}, 28 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
