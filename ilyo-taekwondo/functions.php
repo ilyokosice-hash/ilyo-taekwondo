@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ILYO_VER', '1.26.2' );
+define( 'ILYO_VER', '1.26.3' );
 define( 'ILYO_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/helpers.php';
