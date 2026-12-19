@@ -274,7 +274,8 @@ function ilyo_dok_render() {
 		if ( current_user_can( 'edit_posts' ) ) { $h .= '<p><a class="btn" href="' . esc_url( admin_url( 'post-new.php?post_type=dokument' ) ) . '">Pridať prvý dokument</a></p>'; }
 		return $h . '</div>';
 	}
-	$arrow = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 9h10V4.5L21.5 12 13 19.5V15H3z"/></svg>';
+	$ico  = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5Z"/></svg>';
+	$link = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
 	ob_start();
 	foreach ( $sk as $g ) {
 		$t   = $g[0];
@@ -284,20 +285,16 @@ function ilyo_dok_render() {
 		echo '<ul class="dok-list">';
 		foreach ( $g[1] as $d ) {
 			$i     = ilyo_dok_info( $d->ID );
+			$datum = get_post_meta( $d->ID, 'ilyo_datum', true );
 			$popis = get_post_meta( $d->ID, 'ilyo_popis', true );
-			$typ   = strtolower( $i['typ'] );
-			$cls   = in_array( $typ, array( 'xls', 'xlsx', 'ods', 'csv' ), true ) ? 'x' : ( in_array( $typ, array( 'doc', 'docx', 'odt' ), true ) ? 'w' : 'p' );
-			$znak  = array( 'x' => 'X', 'w' => 'W', 'p' => '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5Z"/></svg>' );
-			$ico   = $i['typ'] ? '<span class="dok-badge ' . $cls . '" aria-hidden="true"><i>' . esc_html( substr( $i['typ'], 0, 4 ) ) . '</i><b>' . $znak[ $cls ] . '</b></span>' : '<span class="dok-arrow" aria-hidden="true">' . $arrow . '</span>';
-			echo '<li>' . $ico . '<span class="dok-tx">'; // phpcs:ignore
+			$meta  = array_filter( array( $datum ? 'Zverejnené ' . ilyo_date( $datum ) : '', $popis ) );
+			echo '<li class="tile">';
+			echo '<span class="dok-ico">' . ( $i['typ'] ? $ico . '<b>' . esc_html( $i['typ'] ) . '</b>' : $link ) . '</span>'; // phpcs:ignore
+			echo '<span class="dok-tx"><strong>' . esc_html( get_the_title( $d ) ) . '</strong>' . ( $meta ? '<small>' . esc_html( implode( ' · ', $meta ) ) . '</small>' : '' ) . '</span>';
 			if ( $i['url'] ) {
-				echo '<a href="' . esc_url( $i['url'] ) . '" target="_blank" rel="noopener">' . esc_html( get_the_title( $d ) ) . '</a>';
-			} else {
-				echo '<span>' . esc_html( get_the_title( $d ) ) . '</span>';
+				echo '<a class="dok-dl" href="' . esc_url( $i['url'] ) . '" target="_blank" rel="noopener">' . ( $i['typ'] ? 'Stiahnuť' : 'Otvoriť' ) . ( $i['size'] ? ' <span>' . esc_html( $i['size'] ) . '</span>' : '' ) . '</a>';
 			}
-			$meta = array_filter( array( $popis, $i['size'] ) );
-			if ( $meta ) { echo '<small>' . esc_html( implode( ' · ', $meta ) ) . '</small>'; }
-			echo '</span></li>';
+			echo '</li>';
 		}
 		echo '</ul></div>';
 	}
