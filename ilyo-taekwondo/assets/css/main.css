@@ -589,3 +589,16 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .galp a:hover img{transform:scale(1.04)}
 @media(max-width:900px){.galp{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.galp{grid-template-columns:1fr 1fr;gap:8px}.galp a{border-radius:10px}}
+/* albumy v galérii */
+.gal-h{font-size:clamp(26px,3.4vw,36px);margin:8px 0 18px}
+.albs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+.alb{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--tile);transition:transform .2s}
+.alb:hover{transform:translateY(-3px)}
+.alb-im{position:relative;display:block;aspect-ratio:3/2;background:linear-gradient(135deg,var(--ph1),var(--ph2));overflow:hidden}
+.alb-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.alb:hover .alb-im img{transform:scale(1.04)}
+.alb-tx{display:block;padding:16px 18px}
+.alb-tx b{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:20px;line-height:1.15}
+.alb-tx small{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.albs{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.albs{grid-template-columns:1fr;gap:12px}}
