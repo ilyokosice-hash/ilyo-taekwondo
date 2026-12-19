@@ -14,6 +14,7 @@ function ilyo_poplatky_defaults() {
 		'pop_acc'      => 'Športový klub polície – ILYO Taekwondo Košice',
 		'pop_iban'     => 'SK23 8330 0000 0026 0144 9566',
 		'pop_menu_auto' => 1,
+		'pop_due'      => 'Mesačný poplatok je potrebné uhradiť do 10. dňa v mesiaci. 3 dni pred splatnosťou dostanete e-mailom platobný predpis so všetkými údajmi k platbe. Ak poplatok nebude uhradený včas, systém vám bude každých 10 dní posielať upomienku.',
 		'pop_m_price'  => '60 €',
 		'pop_m_unit'   => 'mesačne',
 		'pop_m_text'   => 'Bežný mesačný poplatok za tréningy v klube.',
@@ -44,6 +45,7 @@ function ilyo_poplatky_fields() {
 		'pop_intro'     => array( 'Úvodný text', 'textarea' ),
 		'pop_acc'       => array( 'Platba – názov účtu', 'text' ),
 		'pop_iban'      => array( 'Platba – IBAN', 'text' ),
+		'pop_due'       => array( 'Platba – splatnosť', 'textarea', 'Zobrazí sa v rámčeku Ako zaplatiť pod nadpisom Splatnosť. Prázdne pole = nezobrazí sa.' ),
 		'pop_m_price'   => array( 'Mesačný poplatok – suma', 'text', 'Prázdne pole = časť sa nezobrazí. Platí pre všetky sumy nižšie.' ),
 		'pop_m_unit'    => array( 'Mesačný poplatok – za čo', 'text' ),
 		'pop_m_text'    => array( 'Mesačný poplatok – text', 'textarea' ),
@@ -222,6 +224,7 @@ function ilyo_poplatky_render() {
 			<div class="piban"><code><?php echo esc_html( $iban ); ?></code>
 				<button type="button" class="pcopy" data-copy="<?php echo esc_attr( preg_replace( '/\s+/', '', $iban ) ); ?>">Kopírovať</button></div>
 			<p class="ptip">Do poznámky k platbe vždy uveďte <b>meno cvičenca</b> a za čo platíte.</p>
+			<?php if ( ilyo_mod( 'pop_due' ) ) : ?><p class="pdue"><b>Splatnosť:</b> <?php echo esc_html( str_replace( 'e-mail', "e\u{2011}mail", preg_replace( '/(\d\.?) /u', "$1\u{00A0}", ilyo_mod( 'pop_due' ) ) ) ); ?></p><?php endif; ?>
 			<?php if ( ilyo_mod( 'phone' ) || ilyo_mod( 'email' ) ) : ?>
 			<p class="pcontact">Otázky k platbám:<br>
 				<?php if ( ilyo_mod( 'phone' ) ) : ?><a href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>"><?php echo esc_html( ilyo_mod( 'phone' ) ); ?></a><br><?php endif; ?>
