@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ILYO_VER', '1.28.0' );
+define( 'ILYO_VER', '1.29.0' );
 define( 'ILYO_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/helpers.php';
@@ -27,6 +27,7 @@ require_once __DIR__ . '/inc/otazky-web.php';
 require_once __DIR__ . '/inc/seed.php';
 require_once __DIR__ . '/inc/aktualizacie.php';
 require_once __DIR__ . '/inc/novinky.php';
+require_once __DIR__ . '/inc/o-klube.php';
 require_once __DIR__ . '/inc/galeria.php';
 require_once __DIR__ . '/inc/socialne-siete.php';
 

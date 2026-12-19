@@ -238,7 +238,7 @@ function ilyo_link( $key, $fallback = '#' ) {
 /** Predvolené menu, keď nie je priradené. */
 function ilyo_fallback_menu() {
 	// Poradie zodpovedá poradiu sekcií na úvodnej stránke.
-	$items = array( 'O klube' => home_url( '/#top' ), 'Tréningy' => home_url( '/#treningy' ) );
+	$items = array( 'O klube' => function_exists( 'ilyo_oklube_url' ) ? ilyo_oklube_url() : home_url( '/#top' ), 'Tréningy' => home_url( '/#treningy' ) );
 	if ( function_exists( 'ilyo_poplatky_url' ) && ilyo_poplatky_url() ) { $items[ ilyo_mod( 'pop_title' ) ] = ilyo_poplatky_url(); }
 	$items['Tréneri']  = home_url( '/#treneri' );
 	$items['Kalendár'] = home_url( '/#turnaje' );

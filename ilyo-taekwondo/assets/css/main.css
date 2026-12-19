@@ -532,3 +532,26 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .kt-h p{color:var(--muted);max-width:640px}
 .fq-rec{margin-top:18px;font-size:15px}
 .fq-rec a{color:var(--red);font-weight:600}
+/* Stránka O klube (1.29) */
+.ok-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+.ok-stats .tile{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--tile)}
+.ok-stats b{display:block;font-family:Oswald;font-size:34px;line-height:1;color:var(--red)}
+.ok-stats span{font-size:14px;color:var(--muted)}
+.ok-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.ok-content{padding-bottom:80px}
+.ok-content h2:first-of-type{margin-top:1.4em}
+.ok-content ul{list-style:none;padding:0 0 0 22px;border-left:2px solid var(--line);margin-left:6px}
+.ok-content ul li{position:relative;padding:6px 0 6px 4px;font-size:16px;line-height:1.5}
+.ok-content ul li:before{content:"";position:absolute;left:-30px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--bg2,#fff);border:3px solid var(--red)}
+.ok-content ul li strong{font-family:Oswald;font-weight:600;color:var(--fg);margin-right:2px}
+.ok-side{position:sticky;top:110px;display:grid;gap:16px;padding-bottom:40px}
+.ok-side .tile{border:1px solid var(--line);border-radius:18px;background:var(--tile);overflow:hidden}
+.ok-coach img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.ok-coach div{padding:16px 20px}
+.ok-coach small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--red)}
+.ok-coach b{display:block;font-family:Oswald;text-transform:uppercase;font-size:20px}
+.ok-cta{padding:22px 20px;display:grid;gap:10px;justify-items:start}
+.ok-cta b{font-family:Oswald;text-transform:uppercase;font-size:20px}
+.ok-cta p{color:var(--muted);font-size:15px}
+@media(max-width:900px){.ok-grid{grid-template-columns:1fr;gap:0}.ok-side{position:static;grid-template-columns:1fr 1fr}.ok-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ok-side{grid-template-columns:1fr}}

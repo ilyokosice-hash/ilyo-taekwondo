@@ -271,3 +271,7 @@ Nadpis a text sekcie zmeníte vo **Vzhľad → Prispôsobiť → ILYO – obsah 
 - Odkaz Oznamy v päte sa ukáže, len keď je zverejnený aspoň jeden oznam.
 - Písma sú uložené priamo v téme a mapa Google sa načíta až po kliknutí na **Zobraziť mapu** (návštevník sa bez súhlasu nespája s Googlom).
 - Sekcia recenzií sa ukáže, až keď pridáte recenziu alebo vyplníte hodnotenie na Google. Dovtedy je odkaz na recenzie v Častých otázkach.
+
+## Stránka O klube (1.29)
+
+Téma si vytvorí stránku **O klube** (`/o-klube/`) s históriou, úspechmi, hlavným trénerom a textom o taekwonde. Odkaz O klube v menu a v päte vedie na ňu. Text upravíte v **Stránky → O klube**. Riadky zoznamov píšte v tvare **rok – text** a rok dajte hrubým písmom, na webe sa zobrazia ako časová os. Nový úspech pridáte ako nový riadok na začiatok zoznamu Úspechy klubu.

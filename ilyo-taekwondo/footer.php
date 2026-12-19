@@ -33,7 +33,7 @@
 			if ( has_nav_menu( 'pata-klub' ) ) {
 				wp_nav_menu( array( 'theme_location' => 'pata-klub', 'container' => false, 'depth' => 1 ) );
 			} else {
-				$l = array( 'O klube' => home_url( '/#top' ), 'Tréningy' => home_url( '/#treningy' ), 'Tréneri' => home_url( '/#treneri' ) );
+				$l = array( 'O klube' => function_exists( 'ilyo_oklube_url' ) ? ilyo_oklube_url() : home_url( '/#top' ), 'Tréningy' => home_url( '/#treningy' ), 'Tréneri' => home_url( '/#treneri' ) );
 				if ( function_exists( 'ilyo_para_url' ) && ilyo_para_url() ) { $l['Para taekwondo'] = ilyo_para_url(); }
 				if ( function_exists( 'ilyo_faq_url' ) && ilyo_faq_url() ) { $l['Časté otázky'] = ilyo_faq_url(); }
 				$l['Kontakt'] = home_url( '/#kontakt' );
