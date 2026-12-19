@@ -28,7 +28,7 @@ function ilyo_fields() {
 		'trener' => array(
 			'title'  => 'Údaje o trénerovi',
 			'fields' => array(
-				'dan'          => array( 'label' => 'Technický stupeň', 'type' => 'text', 'placeholder' => 'napr. 7. dan WT' ),
+				'dan'          => array( 'label' => 'Technický stupeň', 'type' => 'text', 'placeholder' => 'napr. 7. Dan' ),
 				'kvalifikacia' => array( 'label' => 'Trénerská kvalifikácia', 'type' => 'text', 'placeholder' => 'napr. 3. kv. stupeň Taekwondo WT' ),
 				'hlavny'       => array( 'label' => 'Hlavný tréner (zobrazí sa zvýraznene ako prvý)', 'type' => 'checkbox' ),
 			),

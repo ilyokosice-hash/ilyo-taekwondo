@@ -66,14 +66,14 @@ add_action( 'after_switch_theme', function () {
 	}
 
 	$treneri = array(
-		array( 'Ing. Pavel Ižarik', '7. dan WT', 'Hlavný tréner · 3. kv. stupeň Taekwondo WT', '1' ),
-		array( 'Dávid Sajko', '5. dan WT', '2. kv. stupeň Taekwondo WT', '' ),
-		array( 'Ján Kopčík', '4. dan WT', '2. kv. stupeň Taekwondo WT', '' ),
-		array( 'Miroslav Frgolec', '2. dan WT', '2. kv. stupeň Taekwondo WT', '' ),
-		array( 'Simona Emma Pernischová', '2. dan WT', '1. kv. stupeň Taekwondo WT', '' ),
-		array( 'Lucia Gečanová', '1. dan WT', '1. kv. stupeň Taekwondo WT', '' ),
-		array( 'Elisabeth Šuk', '1. dan WT', '1. kv. stupeň Taekwondo WT', '' ),
-		array( 'Aurel Špak', '1. dan WT', 'Licencia coach SATKD', '' ),
+		array( 'Ing. Pavel Ižarik', '7. Dan', 'Hlavný tréner · 3. kv. stupeň Taekwondo WT', '1' ),
+		array( 'Dávid Sajko', '5. Dan', '2. kv. stupeň Taekwondo WT', '' ),
+		array( 'Ján Kopčík', '4. Dan', '2. kv. stupeň Taekwondo WT', '' ),
+		array( 'Miroslav Frgolec', '2. Dan', '2. kv. stupeň Taekwondo WT', '' ),
+		array( 'Simona Emma Pernischová', '2. Dan', '1. kv. stupeň Taekwondo WT', '' ),
+		array( 'Lucia Gečanová', '1. Dan', '1. kv. stupeň Taekwondo WT', '' ),
+		array( 'Elisabeth Šuk', '1. Dan', '1. kv. stupeň Taekwondo WT', '' ),
+		array( 'Aurel Špak', '1. Dan', 'Licencia coach SATKD', '' ),
 	);
 	if ( ! get_posts( array( 'post_type' => 'trener', 'numberposts' => 1, 'post_status' => 'any' ) ) ) {
 		foreach ( $treneri as $i => $t ) {
