@@ -19,22 +19,17 @@ function ilyo_poplatky_defaults() {
 		'pop_m_text'   => 'Bežný mesačný poplatok za tréningy v klube.',
 		'pop_family'   => "2 členovia rodiny | 100 €\n3 členovia rodiny | 150 €\n4. člen rodiny | zdarma",
 		'pop_family_note' => 'Rodinná zľava platí pre súrodencov aj pre rodiča s dieťaťom.',
-		'pop_m_vs'     => 'meno cvičencov a mesiac, za ktorý platíte',
 		'pop_min_price' => '20 €',
 		'pop_min_title' => 'Minimálny mesačný poplatok',
 		'pop_min_text' => "Platí cvičenec, ktorý sa v mesiaci zúčastní 0 až 3 tréningov a vopred nezrušil svoju registráciu v klube.\nPlatí aj v čase, keď tréningy nemôžu prebiehať z dôvodov, ktoré nespôsobil klub, a počas prázdnin v júli a auguste.",
 		'pop_min_ask'  => 'Znížený poplatok sa neuplatňuje automaticky. Ak ste v mesiaci boli najviac na 3 tréningoch, požiadajte oň trénera alebo nám napíšte e-mail.',
-		'pop_min_vs'   => 'variabilný symbol zo systému Paysy, meno cvičenca a mesiac',
 		'pop_ind_price' => '20 €',
 		'pop_ind_unit' => '1 tréning',
 		'pop_ind_title' => 'Individuálny tréning',
 		'pop_ind_text' => 'Tréning, kde jeden tréner vedie najviac 2 cvičencov. Zameranie si určíte vy (alebo rodič), prípadne ho odporučí tréner. Individuálny prístup pomáha rýchlejšie napredovať.',
-		'pop_ind_vs'   => 'meno cvičenca a „ind. tréning“',
 		'pop_year'     => "10 € | ŠKP | Ročný poplatok do Športového klubu polície | Povinný pre každého člena klubu.\n35 € | SATKD WT | Ročný poplatok do Slovenskej asociácie taekwondo WT | Platí každý člen, ktorý ide na akciu SATKD alebo na skúšky.",
-		'pop_year_vs'  => 'meno cvičenca a „ročné poplatky“ a rok',
 		'pop_exam'     => "30 € | 9. – 5. gup | bielo-žltý až zeleno-modrý opasok\n35 € | od 4. gupu | od modrého opasku\n50 € | skúška o 2 stupne | biely → žltý alebo žltý → zelený",
 		'pop_exam_note' => 'Opasok nie je zahrnutý v poplatku za skúšky.',
-		'pop_exam_vs'  => 'meno cvičenca a „skúšky“',
 		'pop_outro'    => '',
 	);
 }
@@ -54,22 +49,17 @@ function ilyo_poplatky_fields() {
 		'pop_m_text'    => array( 'Mesačný poplatok – text', 'textarea' ),
 		'pop_family'    => array( 'Rodinná zľava', 'textarea', 'Jeden riadok = jedna položka: popis | suma. Príklad: 2 členovia rodiny | 100 €' ),
 		'pop_family_note' => array( 'Rodinná zľava – poznámka', 'text' ),
-		'pop_m_vs'      => array( 'Mesačný poplatok – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_min_title' => array( 'Minimálny poplatok – nadpis', 'text' ),
 		'pop_min_price' => array( 'Minimálny poplatok – suma', 'text' ),
 		'pop_min_text'  => array( 'Minimálny poplatok – kedy sa platí', 'textarea', 'Každý riadok sa zobrazí ako samostatná odrážka.' ),
 		'pop_min_ask'   => array( 'Minimálny poplatok – upozornenie (žiadosť)', 'textarea', 'Zvýraznená posledná odrážka. Prázdne pole = nezobrazí sa.' ),
-		'pop_min_vs'    => array( 'Minimálny poplatok – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_ind_title' => array( 'Individuálny tréning – nadpis', 'text' ),
 		'pop_ind_price' => array( 'Individuálny tréning – suma', 'text' ),
 		'pop_ind_unit'  => array( 'Individuálny tréning – za čo', 'text' ),
 		'pop_ind_text'  => array( 'Individuálny tréning – text', 'textarea' ),
-		'pop_ind_vs'    => array( 'Individuálny tréning – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_year'      => array( 'Ročné poplatky', 'textarea', 'Jeden riadok = jeden poplatok: suma | skratka | popis | kto platí. Prázdne pole = časť sa nezobrazí.' ),
-		'pop_year_vs'   => array( 'Ročné poplatky – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_exam'      => array( 'Skúšky technickej vyspelosti', 'textarea', 'Jeden riadok = jedna skúška: suma | stupeň | opasky. Prázdne pole = časť sa nezobrazí.' ),
 		'pop_exam_note' => array( 'Skúšky – poznámka', 'text' ),
-		'pop_exam_vs'   => array( 'Skúšky – čo napísať do poznámky k platbe', 'text', 'Zobrazí sa v rámčeku Ako zaplatiť. Prázdne pole = riadok sa nezobrazí.' ),
 		'pop_outro'     => array( 'Text na konci stránky (nepovinné)', 'textarea', 'Ďalší text môžete napísať aj priamo do stránky Poplatky (Stránky › Poplatky), zobrazí sa pod cenníkom.' ),
 	);
 }
@@ -147,13 +137,6 @@ add_filter( 'wp_nav_menu_items', function ( $items, $args ) {
 function ilyo_poplatky_url() {
 	$id = ilyo_poplatky_page_id();
 	return $id ? get_permalink( $id ) : '';
-}
-
-/** Riadok „Do poznámky k platbe napíšte…“. */
-function ilyo_pop_note( $key ) {
-	$v = ilyo_mod( $key );
-	if ( ! $v ) { return ''; }
-	return '<p class="pnote"><b>Do poznámky k platbe:</b> ' . esc_html( $v ) . '</p>';
 }
 
 /** Celý cenník (HTML). */
@@ -238,20 +221,7 @@ function ilyo_poplatky_render() {
 			<?php if ( $acc ) : ?><p class="pacc"><?php echo esc_html( $acc ); ?></p><?php endif; ?>
 			<div class="piban"><code><?php echo esc_html( $iban ); ?></code>
 				<button type="button" class="pcopy" data-copy="<?php echo esc_attr( preg_replace( '/\s+/', '', $iban ) ); ?>">Kopírovať</button></div>
-			<?php
-			$vs = array(
-				'pop_m_vs'    => 'Mesačný poplatok',
-				'pop_min_vs'  => ilyo_mod( 'pop_min_title' ),
-				'pop_ind_vs'  => ilyo_mod( 'pop_ind_title' ),
-				'pop_year_vs' => 'Ročné poplatky',
-				'pop_exam_vs' => 'Skúšky',
-			);
-			$vs = array_filter( $vs, function ( $k ) { return '' !== trim( (string) ilyo_mod( $k ) ); }, ARRAY_FILTER_USE_KEY );
-			?>
-			<p class="ptip">Do poznámky k platbe vždy uveďte <b>meno cvičenca</b> a za čo platíte:</p>
-			<?php if ( $vs ) : ?>
-			<ul class="pvs"><?php foreach ( $vs as $k => $lbl ) { echo '<li><b>' . esc_html( $lbl ) . '</b><span>' . esc_html( ilyo_mod( $k ) ) . '</span></li>'; } ?></ul>
-			<?php endif; ?>
+			<p class="ptip">Do poznámky k platbe vždy uveďte <b>meno cvičenca</b> a za čo platíte.</p>
 			<?php if ( ilyo_mod( 'phone' ) || ilyo_mod( 'email' ) ) : ?>
 			<p class="pcontact">Otázky k platbám:<br>
 				<?php if ( ilyo_mod( 'phone' ) ) : ?><a href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>"><?php echo esc_html( ilyo_mod( 'phone' ) ); ?></a><br><?php endif; ?>
