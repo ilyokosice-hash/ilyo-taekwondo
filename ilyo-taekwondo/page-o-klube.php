@@ -25,6 +25,7 @@ while ( have_posts() ) : the_post(); ?>
 			$obsah = preg_replace( '#(<h2[^>]*>\s*Hlavný tréner\s*</h2>)#u', $karta . '$1', $obsah, 1 );
 		}
 		?>
+		<?php $obsah = str_replace( '</strong> – ', '</strong><span class="ok-dash"> – </span>', $obsah ); // na mobile je rok nad textom, pomlčka sa skryje ?>
 		<div class="content ok-content"><?php echo $obsah; // phpcs:ignore ?></div>
 		<aside class="ok-side">
 			<?php if ( $hlavny ) : $c = $hlavny[0]; ?>
