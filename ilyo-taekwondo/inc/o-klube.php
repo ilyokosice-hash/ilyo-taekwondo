@@ -292,3 +292,15 @@ add_action( 'init', function () {
 	if ( in_array( (string) get_theme_mod( 'stat3_n', '' ), array( '8', '9' ), true ) ) { set_theme_mod( 'stat3_n', '10' ); }
 	update_option( 'ilyo_stat_treneri_10', 1 );
 }, 27 );
+
+/* 1.31.8: text na úvode – hlavný tréner, 9 ďalších trénerov a 4 asistenti. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_hero_9_trenerov' ) ) { return; }
+	$t = (string) get_theme_mod( 'hero_text', '' );
+	if ( $t ) {
+		$n = preg_replace( '/vedie\s+\d+\s+kvalifikovaných\s+trénerov/u', 'vedie 9 kvalifikovaných trénerov', $t );
+		if ( is_string( $n ) && $n !== $t ) { set_theme_mod( 'hero_text', $n ); }
+	}
+	if ( in_array( (string) get_theme_mod( 'stat3_n', '' ), array( '7', '8', '9' ), true ) ) { set_theme_mod( 'stat3_n', '10' ); }
+	update_option( 'ilyo_hero_9_trenerov', 1 );
+}, 28 );
