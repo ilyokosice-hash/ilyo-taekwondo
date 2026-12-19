@@ -41,7 +41,6 @@ function ilyo_treneri_je_nasa( $att, $subor ) {
 
 /*
  * Jednorazovo (1.31.3): pridá trénera Jaroslava Liška, ak ešte nie je v zozname.
- * Stupeň a kvalifikáciu doplňte v Tréneri → Jaroslav Liško.
  */
 add_action( 'admin_init', function () {
 	if ( get_option( 'ilyo_trener_lisko' ) || ! current_user_can( 'edit_posts' ) ) { return; }
@@ -54,9 +53,20 @@ add_action( 'admin_init', function () {
 	}
 	wp_insert_post( array(
 		'post_type' => 'trener', 'post_status' => 'publish', 'post_title' => 'Jaroslav Liško', 'menu_order' => $max + 1,
-		'meta_input' => array( 'ilyo_dan' => '', 'ilyo_kvalifikacia' => '', 'ilyo_hlavny' => '' ),
+		'meta_input' => array( 'ilyo_dan' => '5. Dan', 'ilyo_kvalifikacia' => '2. kv. stupeň Taekwondo WT', 'ilyo_hlavny' => '' ),
 	) );
 }, 5 );
+
+/* Jednorazovo (1.31.4): Jaroslav Liško – 5. Dan, 2. kv. stupeň (ak sú polia prázdne). */
+add_action( 'admin_init', function () {
+	if ( get_option( 'ilyo_trener_lisko_dan' ) || ! current_user_can( 'edit_posts' ) ) { return; }
+	foreach ( get_posts( array( 'post_type' => 'trener', 'numberposts' => -1, 'post_status' => 'any' ) ) as $t ) {
+		if ( false === mb_stripos( $t->post_title, 'Liško' ) ) { continue; }
+		if ( '' === (string) get_post_meta( $t->ID, 'ilyo_dan', true ) ) { update_post_meta( $t->ID, 'ilyo_dan', '5. Dan' ); }
+		if ( '' === (string) get_post_meta( $t->ID, 'ilyo_kvalifikacia', true ) ) { update_post_meta( $t->ID, 'ilyo_kvalifikacia', '2. kv. stupeň Taekwondo WT' ); }
+		update_option( 'ilyo_trener_lisko_dan', 1 );
+	}
+}, 6 );
 
 /*
  * Pri otvorení administrácie nastaví trénerom pribalené fotky.
