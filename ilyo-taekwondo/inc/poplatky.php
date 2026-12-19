@@ -29,11 +29,17 @@ function ilyo_poplatky_defaults() {
 		'pop_ind_title' => 'Individuálny tréning',
 		'pop_ind_text' => 'Tréning, kde jeden tréner vedie najviac 2 cvičencov. Zameranie si určíte vy (alebo rodič), prípadne ho odporučí tréner. Individuálny prístup pomáha rýchlejšie napredovať.',
 		'pop_year'     => "10 € | ŠKP | Ročný poplatok do Športového klubu polície | Povinný pre každého člena klubu.\n35 € | SATKD WT | Ročný poplatok do Slovenskej asociácie taekwondo WT | Platí každý člen, ktorý ide na akciu SATKD alebo na skúšky.",
-		'pop_exam'     => "30 € | 9. – 5. gup | bielo-žltý až zeleno-modrý opasok\n35 € | od 4. gupu | od modrého opasku\n50 € | skúška o 2 stupne | biely → žltý alebo žltý → zelený",
+		'pop_exam'     => "35 € | 9. – 5. gup | bielo-žltý až zeleno-modrý opasok\n40 € | 4. – 1. gup | od modrého opasku\n55 € | skúška o 2 stupne | biely → žltý alebo žltý → zelený",
 		'pop_exam_note' => 'Opasok nie je zahrnutý v poplatku za skúšky.',
 		'pop_outro'    => '',
 	);
 }
+
+/** Nový cenník skúšok: ak bol v Prispôsobiť uložený starý cenník bez zmien, použije sa nový. */
+add_action( 'init', function () {
+	$old = "30 € | 9. – 5. gup | bielo-žltý až zeleno-modrý opasok\n35 € | od 4. gupu | od modrého opasku\n50 € | skúška o 2 stupne | biely → žltý alebo žltý → zelený";
+	if ( get_theme_mod( 'pop_exam' ) === $old ) { remove_theme_mod( 'pop_exam' ); }
+} );
 
 /** Polia pre Prispôsobiť (pridané do panelu ILYO v customizer.php). */
 function ilyo_poplatky_fields() {
