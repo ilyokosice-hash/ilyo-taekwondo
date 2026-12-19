@@ -54,6 +54,7 @@ function ilyo_defaults() {
 		'coach_name' => 'Ing. Pavel Ižarik',
 		'seat'       => 'Stará Spišská cesta 2166/38, 040 01 Košice-Sever',
 		'map_q'      => 'Popradská 1, Košice',
+		'map_ll'     => '48.7225213,21.2285553',
 		'foot_name'  => 'Športový klub polície|*ILYO Taekwondo Košice*',
 		'foot_about' => 'Bojové umenie pre deti, mládež a dospelých od roku 1993.',
 		'billing'    => "Športový klub polície – ILYO Taekwondo Košice\nIČO 42250765 · DIČ 2023590646\n\nTAEKWONDO CENTRUM, s.r.o.\nIČO 36836052 · IČ DPH SK2022448505",
@@ -155,7 +156,8 @@ add_action( 'customize_register', function ( $wp ) {
 			'coach_name' => array( 'Meno pri telefóne', 'text' ),
 			'gym'        => array( 'Telocvičňa', 'text' ),
 			'seat'       => array( 'Sídlo klubu', 'text' ),
-			'map_q'      => array( 'Adresa pre mapu', 'text' ),
+			'map_q'      => array( 'Adresa pre mapu', 'text', 'Použije sa pre odkaz Navigovať do Máp Google.' ),
+			'map_ll'     => array( 'Poloha na mape (šírka, dĺžka)', 'text', 'Napr. 48.7225213,21.2285553. Mapa OpenStreetMap sa podľa nej zobrazí hneď. Keď pole vymažete, ukáže sa namiesto nej Google Mapa až po kliknutí.' ),
 		) ),
 		'ilyo_foot' => array( 'Päta', array(
 			'foot_name'  => array( 'Názov klubu v päte', 'text', 'Zvislá čiara | zalomí riadok.' ),

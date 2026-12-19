@@ -211,7 +211,21 @@ $gurl = ilyo_gal_more_url();
 				<?php if ( ilyo_mod( 'seat' ) ) : ?><div><b>Sídlo klubu</b><?php echo esc_html( ilyo_mod( 'seat' ) ); ?></div><?php endif; ?>
 				<?php if ( ilyo_mod( 'phone' ) ) : ?><div><a class="btn" href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', ilyo_mod( 'phone' ) ) ); ?>">Zavolať trénerovi</a></div><?php endif; ?>
 			</div>
-			<?php $mq = ilyo_mod( 'map_q' ); $mlink = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $mq ); ?>
+			<?php
+			$mq    = ilyo_mod( 'map_q' );
+			$mlink = 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $mq );
+			$ll    = array_map( 'floatval', array_map( 'trim', explode( ',', (string) ilyo_mod( 'map_ll' ) ) ) );
+			if ( 2 === count( $ll ) && $ll[0] && $ll[1] ) :
+				// OpenStreetMap: zobrazí sa hneď a neukladá reklamné cookies (netreba súhlas).
+				list( $lat, $lon ) = $ll;
+				$bbox = implode( ',', array( $lon - 0.006, $lat - 0.0025, $lon + 0.006, $lat + 0.0025 ) );
+				$osm  = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlencode( $bbox ) . '&layer=mapnik&marker=' . rawurlencode( $lat . ',' . $lon );
+				?>
+			<div class="map has-map map-osm">
+				<iframe title="Mapa – <?php echo esc_attr( $mq ); ?>" loading="lazy" src="<?php echo esc_url( $osm ); ?>"></iframe>
+				<a class="map-nav" href="<?php echo esc_url( $mlink ); ?>" target="_blank" rel="noopener">Navigovať →</a>
+			</div>
+			<?php else : ?>
 			<div class="map<?php echo $mq ? ' map-off' : ''; ?>"<?php echo $mq ? ' data-map="' . esc_attr( 'https://maps.google.com/maps?q=' . rawurlencode( $mq ) . '&z=16&output=embed' ) . '"' : ''; ?>>
 				<?php if ( $mq ) : ?>
 				<div class="map-c">
@@ -222,6 +236,7 @@ $gurl = ilyo_gal_more_url();
 				</div>
 				<?php else : ?><span>Mapa</span><?php endif; ?>
 			</div>
+			<?php endif; ?>
 		</div>
 		<?php if ( $kt || is_customize_preview() ) : $ktn = $kt ? count( $kt ) : 6; ?>
 		<div id="telocvicna" class="kt-in">

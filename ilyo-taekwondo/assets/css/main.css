@@ -555,3 +555,8 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .ok-cta p{color:var(--muted);font-size:15px}
 @media(max-width:900px){.ok-grid{grid-template-columns:1fr;gap:0}.ok-side{position:static;grid-template-columns:minmax(0,360px)}.ok-stats{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ok-side{grid-template-columns:1fr}}
+
+/* Mapa OpenStreetMap (1.30.3) */
+.map-osm{overflow:hidden}
+.map-osm .map-nav{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--red);color:#fff;font-family:Oswald;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.map-osm .map-nav:hover{filter:brightness(1.08)}
