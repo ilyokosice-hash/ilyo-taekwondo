@@ -98,7 +98,7 @@ if ( $coaches ) : ?>
 			if ( $head ) { $kv = preg_replace( '/^\s*Hlavný tréner\s*[·,\-–]?\s*/u', '', $kv ); }
 			?>
 			<div class="coach<?php echo $head ? ' head' : ''; ?>">
-				<div class="av"><?php echo has_post_thumbnail( $c ) ? get_the_post_thumbnail( $c, 'large', array( 'alt' => esc_attr( get_the_title( $c ) ), 'loading' => 'lazy', 'sizes' => $head ? '(max-width: 900px) 40vw, 340px' : '(max-width: 900px) 50vw, 240px' ) ) : esc_html( ilyo_initials( get_the_title( $c ) ) ); // phpcs:ignore ?></div>
+				<div class="av"><?php echo has_post_thumbnail( $c ) ? get_the_post_thumbnail( $c, 'large', array( 'alt' => esc_attr( get_the_title( $c ) ), 'loading' => 'lazy', 'sizes' => $head ? '(max-width: 900px) 40vw, 420px' : '(max-width: 900px) 50vw, 300px' ) ) : esc_html( ilyo_initials( get_the_title( $c ) ) ); // phpcs:ignore ?></div>
 				<div class="tx"><?php if ( $head ) : ?><span class="kk">Hlavný tréner</span><?php endif; ?><b><?php echo esc_html( get_the_title( $c ) ); ?></b><?php if ( ilyo_meta( 'dan', $c->ID ) ) : ?><span class="dan"><?php echo esc_html( ilyo_meta( 'dan', $c->ID ) ); ?></span><?php endif; ?><small><?php echo esc_html( $kv ); ?></small></div>
 			</div>
 			<?php
