@@ -21,6 +21,7 @@ Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a
 | **Tréneri** | Trénerský tím | Úvod: sekcia Tréneri |
 | **Tréningové skupiny** | Rozvrh tréningov | Úvod: sekcia Tréningy |
 | **Podporovatelia** | Kto klub podporil, logo a suma | Úvod: sekcia Podporovatelia klubu, päta |
+| **Recenzie** | Recenzie rodičov a členov z Google | Úvod: sekcia Čo o nás hovoria rodičia a členovia, pred Častými otázkami |
 | **Časté otázky** | Otázky a odpovede pre rodičov | Úvod: sekcia Časté otázky pred Kontaktom, odkaz v päte |
 | **Médiá** | Fotky | Úvod: Galéria (posledných 5 nahratých fotiek) |
 | **Prispôsobiť → Kde trénujeme** | Fotky telocvične (max. 6) | Úvod: sekcia Kde trénujeme |
@@ -218,6 +219,16 @@ Na úvodnej stránke (pred Kontaktom) je sekcia **Podporovatelia klubu 2026** s 
 **Nový rok:** stačí pridať podporovateľov s novým rokom (napr. 2027). Web zobrazí vždy len najnovší rok a nadpis sa zmení sám. Starší podporovatelia ostanú v administrácii, na webe sa skryjú.
 
 **Poradie** kariet nastavíte v poli **Poradie** vpravo (menšie číslo = skôr). Logá podporovateľov sa nezobrazujú v Galérii.
+
+## Recenzie z Google (od verzie 1.24)
+
+Na úvodnej stránke, pred Častými otázkami, je sekcia **Čo o nás hovoria rodičia a členovia** s vybranými recenziami z Google, hodnotením (napr. ★ 4,9) a odkazom **Všetky recenzie na Google**. Kým nepridáte aspoň jednu recenziu, sekcia sa na webe nezobrazí.
+
+**Pridanie recenzie:** otvorte profil klubu v Mapách Google, skopírujte text recenzie a meno autora. V administrácii kliknite na **Recenzie → Pridať recenziu**. Do nadpisu napíšte meno autora (napr. „Jana K.“), do textu recenziu, nižšie vyberte počet hviezdičiek a kliknite **Publikovať**. Nepovinne vyplňte **Kto to je** (napr. „mama Šimona“) a **Kedy**. Dlhú recenziu môžete skrátiť, ale nemeňte jej zmysel a nevymýšľajte recenzie, Google to môže považovať za klamlivé.
+
+**Poradie:** pole **Poradie** vpravo (menšie číslo = skôr). Najlepšie vyzerajú 3 alebo 6 recenzií.
+
+**Hodnotenie a počet recenzií:** **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Recenzie**. Vyplňte priemer z Google (napr. `4,9`) a počet recenzií (napr. `27`) a občas ich prepíšte podľa Google. Ak hodnotenie necháte prázdne, namiesto čísla sa ukáže len tlačidlo Recenzie na Google. Tam sa dá zmeniť aj nadpis a odkaz na Google.
 
 ## Časté otázky (od verzie 1.22)
 

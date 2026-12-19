@@ -44,6 +44,15 @@ function ilyo_fields() {
 			),
 			'note'   => 'Logo nahrajte cez „Obrázok príspevku“ vpravo (najlepšie PNG na bielom alebo priehľadnom pozadí). Bez loga sa zobrazí názov. Poradie nastavíte v poli „Poradie“ vpravo (menšie číslo = skôr).',
 		),
+		'recenzia' => array(
+			'title'  => 'Údaje o recenzii',
+			'fields' => array(
+				'hviezdy' => array( 'label' => 'Hviezdičky', 'type' => 'select', 'options' => array( '5' => '★★★★★ (5)', '4' => '★★★★ (4)', '3' => '★★★ (3)', '2' => '★★ (2)', '1' => '★ (1)' ) ),
+				'kto'     => array( 'label' => 'Kto to je (nepovinné)', 'type' => 'text', 'placeholder' => 'napr. mama Šimona, člen klubu', 'help' => 'Zobrazí sa pod menom. Na Google to nie je, preto to vyplňte len ak to viete.' ),
+				'kedy'    => array( 'label' => 'Kedy (nepovinné)', 'type' => 'text', 'placeholder' => 'napr. november 2026' ),
+			),
+			'note'   => 'Meno autora napíšte do nadpisu, text recenzie do poľa vyššie. Recenzie preberajte len skutočné, z Google profilu klubu. Hodnotenie a počet recenzií nastavíte vo Vzhľad › Prispôsobiť › ILYO – obsah stránky › Recenzie.',
+		),
 		'skupina' => array(
 			'title'  => 'Údaje o skupine',
 			'fields' => array(
