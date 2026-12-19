@@ -23,6 +23,7 @@ function ilyo_poplatky_defaults() {
 		'pop_min_price' => '20 €',
 		'pop_min_title' => 'Minimálny mesačný poplatok',
 		'pop_min_text' => "Platí cvičenec, ktorý sa v mesiaci zúčastní 0 až 3 tréningov a vopred nezrušil svoju registráciu v klube.\nPlatí aj v čase, keď tréningy nemôžu prebiehať z dôvodov, ktoré nespôsobil klub, a počas prázdnin v júli a auguste.",
+		'pop_min_ask'  => 'Znížený poplatok sa neuplatňuje automaticky. Ak ste v mesiaci boli najviac na 3 tréningoch, požiadajte oň trénera alebo nám napíšte e-mail.',
 		'pop_min_vs'   => 'variabilný symbol zo systému Paysy, meno cvičenca a mesiac',
 		'pop_ind_price' => '20 €',
 		'pop_ind_unit' => '1 tréning',
@@ -57,6 +58,7 @@ function ilyo_poplatky_fields() {
 		'pop_min_title' => array( 'Minimálny poplatok – nadpis', 'text' ),
 		'pop_min_price' => array( 'Minimálny poplatok – suma', 'text' ),
 		'pop_min_text'  => array( 'Minimálny poplatok – kedy sa platí', 'textarea', 'Každý riadok sa zobrazí ako samostatná odrážka.' ),
+		'pop_min_ask'   => array( 'Minimálny poplatok – upozornenie (žiadosť)', 'textarea', 'Zvýraznená posledná odrážka. Prázdne pole = nezobrazí sa.' ),
 		'pop_min_vs'    => array( 'Minimálny poplatok – čo napísať do poznámky k platbe', 'text' ),
 		'pop_ind_title' => array( 'Individuálny tréning – nadpis', 'text' ),
 		'pop_ind_price' => array( 'Individuálny tréning – suma', 'text' ),
@@ -185,7 +187,7 @@ function ilyo_poplatky_render() {
 				<div class="pcard tile">
 					<h3><?php echo esc_html( ilyo_mod( 'pop_min_title' ) ); ?></h3>
 					<b class="pprice sm"><?php echo esc_html( ilyo_mod( 'pop_min_price' ) ); ?> <small>/ mesiac</small></b>
-					<ul class="pdots"><?php foreach ( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', ilyo_mod( 'pop_min_text' ) ) ) ) as $l ) { echo '<li>' . esc_html( $l ) . '</li>'; } ?></ul>
+					<ul class="pdots"><?php foreach ( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', ilyo_mod( 'pop_min_text' ) ) ) ) as $l ) { echo '<li>' . esc_html( $l ) . '</li>'; } if ( ilyo_mod( 'pop_min_ask' ) ) { echo '<li class="pask">' . esc_html( ilyo_mod( 'pop_min_ask' ) ) . '</li>'; } ?></ul>
 					<?php echo ilyo_pop_note( 'pop_min_vs' ); // phpcs:ignore ?>
 				</div>
 				<?php endif; ?>
