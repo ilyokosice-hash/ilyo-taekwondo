@@ -40,6 +40,9 @@ function ilyo_defaults() {
 		'kt_kick'    => 'Telocvičňa',
 		'kt_title'   => 'Kde trénujeme',
 		'kt_text'    => 'Vlastná telocvičňa s tatami na Popradskej 1 v Košiciach. Pozrite sa, kde budete vy alebo vaše dieťa trénovať.',
+		'faq_kick'   => 'Časté otázky',
+		'faq_title'  => 'Na čo sa rodičia pýtajú',
+		'faq_text'   => 'Odpovede na otázky, ktoré dostávame najčastejšie. Ak tu nenájdete, čo hľadáte, zavolajte nám.',
 		'phone'      => '+421 902 901 640',
 		'email'      => 'ilyo.kosice@gmail.com',
 		'gym'        => 'Popradská 1, Košice (oproti Orlenu)',
@@ -128,6 +131,11 @@ add_action( 'customize_register', function ( $wp ) {
 		'ilyo_prih' => array( 'Prihláška nových členov', ilyo_prih_fields() ),
 		'ilyo_gal' => array( 'Galéria', array(
 			'gal_url' => array( 'Odkaz „Všetky albumy“', 'text', 'Galéria na úvode ukazuje 5 posledných fotiek z Médií.' ),
+		) ),
+		'ilyo_faq' => array( 'Časté otázky', array(
+			'faq_kick'  => array( 'Malý nadpis', 'text' ),
+			'faq_title' => array( 'Nadpis', 'text' ),
+			'faq_text'  => array( 'Text pod nadpisom', 'textarea', 'Samotné otázky a odpovede upravíte v menu Časté otázky v administrácii.' ),
 		) ),
 		'ilyo_contact' => array( 'Kontakt', array(
 			'phone'      => array( 'Telefón', 'text' ),

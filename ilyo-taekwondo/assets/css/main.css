@@ -418,3 +418,19 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .ps small{font-family:Inter;font-weight:500;font-size:13px;opacity:.75;margin-right:8px;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:900px){.pp,.pp[data-n="3"]{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.pp,.pp[data-n]{grid-template-columns:1fr}.pl{min-height:104px;padding:14px}.pl img{max-height:76px}.ps{font-size:24px}}
+/* Časté otázky */
+.faq{border-top:1px solid var(--line)}
+.fq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.fq-h{position:sticky;top:110px}.fq-h p{color:var(--muted);margin-bottom:22px;max-width:420px}
+.fq-l{display:flex;flex-direction:column;gap:12px}
+.fq-i{background:var(--tile);border:1px solid var(--line);border-radius:16px;transition:border-color .2s,box-shadow .2s}
+.fq-i[open]{border-color:rgba(224,18,27,.35);box-shadow:0 16px 34px -24px rgba(15,20,40,.35)}
+.fq-i summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:600;font-size:17px;line-height:1.35}
+.fq-i summary::-webkit-details-marker{display:none}
+.fq-i summary:after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--red);font-family:Oswald;font-size:22px;line-height:1;transition:.2s}
+.fq-i[open] summary:after{content:"−";background:var(--red);color:#fff}
+.fq-i summary:hover{color:var(--red)}
+.fq-i summary:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:16px}
+.fq-a{padding:0 22px 20px;color:var(--muted)}.fq-a p+p{margin-top:10px}
+.fq-a a{color:var(--red);border-bottom:1px solid currentColor}
+@media(max-width:900px){.fq{grid-template-columns:1fr;gap:24px}.fq-h{position:static}.fq-i summary{padding:16px 18px;font-size:16px}.fq-a{padding:0 18px 18px}}
