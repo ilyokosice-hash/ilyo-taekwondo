@@ -11,7 +11,7 @@ while ( have_posts() ) : the_post(); ?>
 <div class="wrap ok-page">
 	<div class="ok-stats">
 		<div class="tile"><b>1993</b><span>rok založenia</span></div>
-		<?php for ( $i = 1; $i <= 3; $i++ ) : if ( ! ilyo_mod( "stat{$i}_n" ) ) { continue; } ?>
+		<?php for ( $i = 1; $i <= 4; $i++ ) : if ( ! ilyo_mod( "stat{$i}_n" ) ) { continue; } ?>
 		<div class="tile"><b><?php echo esc_html( ilyo_mod( "stat{$i}_n" ) ); ?></b><span><?php echo esc_html( ilyo_mod( "stat{$i}_t" ) ); ?></span></div>
 		<?php endfor; ?>
 	</div>

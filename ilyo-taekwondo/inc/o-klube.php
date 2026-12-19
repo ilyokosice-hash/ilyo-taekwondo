@@ -285,3 +285,10 @@ add_filter( 'template_include', function ( $tpl ) {
 	if ( $id && is_page( $id ) ) { $t = get_template_directory() . '/page-o-klube.php'; if ( file_exists( $t ) ) { return $t; } }
 	return $tpl;
 } );
+
+/* 1.31.7: 10 trénerov a 4 asistenti (čísla na stránke O klube a na úvode). */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_stat_treneri_10' ) ) { return; }
+	if ( in_array( (string) get_theme_mod( 'stat3_n', '' ), array( '8', '9' ), true ) ) { set_theme_mod( 'stat3_n', '10' ); }
+	update_option( 'ilyo_stat_treneri_10', 1 );
+}, 27 );
