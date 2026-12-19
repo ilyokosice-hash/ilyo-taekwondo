@@ -16,7 +16,16 @@ while ( have_posts() ) : the_post(); ?>
 		<?php endfor; ?>
 	</div>
 	<div class="ok-grid">
-		<div class="content ok-content"><?php the_content(); ?></div>
+		<?php
+		$obsah = apply_filters( 'the_content', get_the_content() );
+		if ( $hlavny ) {
+			// Na mobile je bočný stĺpec až pod textom, preto kartu trénera vložíme aj nad nadpis Hlavný tréner.
+			$c     = $hlavny[0];
+			$karta = '<div class="tile ok-coach ok-coach-m">' . ( has_post_thumbnail( $c ) ? get_the_post_thumbnail( $c, 'large', array( 'alt' => esc_attr( get_the_title( $c ) ), 'loading' => 'lazy' ) ) : '' ) . '<div><small>Hlavný tréner</small><b>' . esc_html( get_the_title( $c ) ) . '</b>' . ( ilyo_meta( 'dan', $c->ID ) ? '<span class="dan">' . esc_html( ilyo_meta( 'dan', $c->ID ) ) . '</span>' : '' ) . '</div></div>';
+			$obsah = preg_replace( '#(<h2[^>]*>\s*Hlavný tréner\s*</h2>)#u', $karta . '$1', $obsah, 1 );
+		}
+		?>
+		<div class="content ok-content"><?php echo $obsah; // phpcs:ignore ?></div>
 		<aside class="ok-side">
 			<?php if ( $hlavny ) : $c = $hlavny[0]; ?>
 			<div class="tile ok-coach">

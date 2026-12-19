@@ -560,3 +560,11 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .map-osm{overflow:hidden}
 .map-osm .map-nav{position:absolute;right:12px;bottom:12px;z-index:2;background:var(--red);color:#fff;font-family:Oswald;text-transform:uppercase;font-size:14px;letter-spacing:.03em;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .map-osm .map-nav:hover{filter:brightness(1.08)}
+
+/* O klube: karta trénera na mobile nad časťou Hlavný tréner (1.30.5) */
+.ok-coach-m{display:none}
+@media(max-width:900px){
+	.ok-coach-m{display:block;max-width:360px;margin:1.6em 0 0;border:1px solid var(--line);border-radius:18px;background:var(--tile);overflow:hidden}
+	.ok-coach-m img{border-radius:0}
+	.ok-side .ok-coach{display:none}
+}
