@@ -64,9 +64,11 @@ function ilyo_oklube_obsah() {
 			array( '2000 – 2008', 'tréner reprezentácie SR' ),
 			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
 			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
+			array( '2010', '5. dan taekwondo WT' ),
 			array( '2023', 'World Para Taekwondo Coach Course' ),
 			array( '2026', 'WT Kyorugi Coach Course' ),
 			array( '2026', 'WT Poomsae Coach Course' ),
+			array( '2026', '7. dan taekwondo WT' ),
 		) )
 		. $h( 'Čo je taekwondo' )
 		. $p( '<strong>Tae</strong> znamená kop, <strong>kwon</strong> päsť a <strong>do</strong> cestu, metódu či filozofiu života. Taekwondo teda znamená „umenie kopu a úderu“, „umenie neozbrojeného boja“.' )
@@ -137,6 +139,22 @@ add_action( 'init', function () {
 	}
 	update_option( 'ilyo_oklube_v3_done', 1 );
 }, 21 );
+
+/* 1.29.3: 5. dan (2010) a 7. dan (2026) do už vytvorenej stránky. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v4_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( ! $id ) { return; }
+	$c  = (string) get_post_field( 'post_content', $id );
+	$o  = $c;
+	$li = function ( $r, $t ) { return '<!-- wp:list-item --><li><strong>' . $r . '</strong> – ' . $t . '</li><!-- /wp:list-item -->'; };
+	$k1 = 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea</li><!-- /wp:list-item -->';
+	$k2 = 'WT Poomsae Coach Course</li><!-- /wp:list-item -->';
+	if ( false !== strpos( $c, $k1 ) && false === strpos( $c, '5. dan taekwondo WT' ) ) { $c = str_replace( $k1, $k1 . $li( '2010', '5. dan taekwondo WT' ), $c ); }
+	if ( false !== strpos( $c, $k2 ) && false === strpos( $c, '7. dan taekwondo WT' ) ) { $c = str_replace( $k2, $k2 . $li( '2026', '7. dan taekwondo WT' ), $c ); }
+	if ( $c !== $o ) { wp_update_post( array( 'ID' => $id, 'post_content' => $c ) ); }
+	update_option( 'ilyo_oklube_v4_done', 1 );
+}, 22 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
