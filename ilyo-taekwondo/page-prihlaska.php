@@ -72,6 +72,12 @@ while ( have_posts() ) : the_post(); ?>
 				<label class="pf-check"><input type="checkbox" name="suhlas" value="1" required<?php checked( ! empty( $v['suhlas'] ) ); ?><?php echo $ia( 'suhlas' ); // phpcs:ignore ?>>
 					<span><?php echo esc_html( ilyo_mod( 'prih_gdpr' ) ); ?><?php if ( get_privacy_policy_url() ) : ?> <a href="<?php echo esc_url( get_privacy_policy_url() ); ?>" target="_blank" rel="noopener">Viac o ochrane osobných údajov</a><?php endif; ?> *</span></label>
 				<?php echo $fe( 'suhlas' ); // phpcs:ignore ?>
+				<?php if ( ilyo_mod( 'prih_platby' ) ) : $pop_url = function_exists( 'ilyo_poplatky_url' ) ? ilyo_poplatky_url() : ''; ?>
+				<label class="pf-check"><input type="checkbox" name="platby" value="1" required<?php checked( ! empty( $v['platby'] ) ); ?><?php echo $ia( 'platby' ); // phpcs:ignore ?>>
+					<span><?php echo esc_html( ilyo_mod( 'prih_platby' ) ); ?><?php if ( $pop_url ) : ?> <a href="<?php echo esc_url( $pop_url ); ?>" target="_blank" rel="noopener">Poplatky a platobné podmienky</a><?php endif; ?> *</span></label>
+				<?php echo $fe( 'platby' ); // phpcs:ignore ?>
+				<?php endif; ?>
+				<?php if ( ilyo_mod( 'prih_zz' ) ) : ?><p class="pf-zznote"><?php echo esc_html( ilyo_mod( 'prih_zz' ) ); ?></p><?php endif; ?>
 
 				<div class="pf-send"><button class="btn" type="submit">Odoslať prihlášku</button><small>* povinné údaje</small></div>
 			</form>

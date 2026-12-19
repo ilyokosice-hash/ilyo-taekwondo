@@ -16,11 +16,18 @@ function ilyo_prih_defaults() {
 		'prih_kick'  => 'Nový člen klubu',
 		'prih_intro' => 'Vyplňte krátku prihlášku a ozveme sa vám s ďalšími informáciami. Za dieťa (osobu mladšiu ako 18 rokov) vypĺňa prihlášku rodič alebo iný zákonný zástupca.',
 		'prih_email' => '',
-		'prih_gdpr'  => 'Súhlasím so spracovaním uvedených osobných údajov Športovým klubom polície ILYO Taekwondo Košice na účely prihlásenia a evidencie člena klubu. Za osobu mladšiu ako 18 rokov udeľuje súhlas jej zákonný zástupca.',
+		'prih_gdpr'  => 'Súhlasím so spracovaním osobných údajov z tejto prihlášky Športovým klubom polície – ILYO Taekwondo Košice na účely prihlásenia a vedenia evidencie členov klubu.',
+		'prih_platby' => 'Oboznámil(a) som sa s poplatkami a platobnými podmienkami klubu a súhlasím s nimi.',
+		'prih_zz'    => 'Za osobu mladšiu ako 18 rokov udeľuje oba súhlasy jej zákonný zástupca.',
 		'prih_ok'    => 'Ďakujeme, prihláška bola odoslaná. Ozveme sa vám čo najskôr. Potvrdenie sme vám poslali aj e-mailom.',
 		'prih_mail'  => 'Ďakujeme za prihlášku do ŠKP ILYO Taekwondo Košice. Ozveme sa vám čo najskôr s ďalšími informáciami. Ak máte otázky, odpovedzte na tento e-mail.',
 	);
 }
+
+/** Nové texty súhlasov: ak bol v Prispôsobiť uložený pôvodný text bez zmien, použije sa nový. */
+add_action( 'init', function () {
+	if ( get_theme_mod( 'prih_gdpr' ) === 'Súhlasím so spracovaním uvedených osobných údajov Športovým klubom polície ILYO Taekwondo Košice na účely prihlásenia a evidencie člena klubu. Za osobu mladšiu ako 18 rokov udeľuje súhlas jej zákonný zástupca.' ) { remove_theme_mod( 'prih_gdpr' ); }
+} );
 
 /** Polia pre Prispôsobiť (pridané do panelu ILYO v customizer.php). */
 function ilyo_prih_fields() {
@@ -30,6 +37,8 @@ function ilyo_prih_fields() {
 		'prih_intro' => array( 'Úvodný text nad formulárom', 'textarea' ),
 		'prih_email' => array( 'Kam posielať prihlášky (e-mail)', 'text', 'Nechajte prázdne – použije sa e-mail z časti Kontakt. Viac adries oddeľte čiarkou. Všetky prihlášky nájdete aj v menu Prihlášky v administrácii.' ),
 		'prih_gdpr'  => array( 'Text súhlasu so spracovaním osobných údajov', 'textarea', 'Ak máte nastavenú stránku Ochrana osobných údajov (Nastavenia › Súkromie), odkaz na ňu sa pridá automaticky.' ),
+		'prih_platby' => array( 'Text súhlasu s poplatkami a platobnými podmienkami', 'textarea', 'Odkaz na stránku Poplatky sa pridá automaticky. Prázdne pole = políčko sa nezobrazí.' ),
+		'prih_zz'    => array( 'Poznámka pod súhlasmi (zákonný zástupca)', 'text' ),
 		'prih_ok'    => array( 'Poďakovanie po odoslaní', 'textarea' ),
 		'prih_mail'  => array( 'Text potvrdzujúceho e-mailu pre prihláseného', 'textarea' ),
 	);
@@ -141,6 +150,7 @@ function ilyo_prih_labels() {
 		'zz_email'  => 'E-mail zákonného zástupcu',
 		'poznamka'  => 'Poznámka',
 		'suhlas'    => 'Súhlas so spracovaním osobných údajov',
+		'platby'    => 'Súhlas s poplatkami a platobnými podmienkami',
 	);
 }
 
@@ -290,6 +300,7 @@ add_action( 'template_redirect', function () {
 		'zz_email'  => sanitize_email( $in( 'zz_email' ) ),
 		'poznamka'  => isset( $_POST['poznamka'] ) ? trim( sanitize_textarea_field( wp_unslash( $_POST['poznamka'] ) ) ) : '', // phpcs:ignore
 		'suhlas'    => ! empty( $_POST['suhlas'] ), // phpcs:ignore
+		'platby'    => ! empty( $_POST['platby'] ), // phpcs:ignore
 	);
 	$e = array();
 
@@ -323,6 +334,7 @@ add_action( 'template_redirect', function () {
 	if ( ! $kat_ok ) { $e['kategoria'] = 'Vyberte kategóriu.'; }
 	if ( mb_strlen( $d['poznamka'] ) > 2000 ) { $d['poznamka'] = mb_substr( $d['poznamka'], 0, 2000 ); }
 	if ( ! $d['suhlas'] ) { $e['suhlas'] = 'Bez súhlasu so spracovaním osobných údajov nemôžeme prihlášku prijať.'; }
+	if ( ilyo_mod( 'prih_platby' ) && ! $d['platby'] ) { $e['platby'] = 'Bez súhlasu s poplatkami a platobnými podmienkami nemôžeme prihlášku prijať.'; }
 
 	// Najviac 10 prihlášok za hodinu z jednej adresy.
 	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
@@ -339,6 +351,7 @@ add_action( 'template_redirect', function () {
 
 	$d['vek']    = $vek . ( 1 === $vek ? ' rok' : ( $vek >= 2 && $vek <= 4 ? ' roky' : ' rokov' ) );
 	$d['suhlas'] = 'áno, ' . wp_date( 'j. n. Y H:i' );
+	$d['platby'] = $d['platby'] ? 'áno, ' . wp_date( 'j. n. Y H:i' ) : '';
 	$meta        = array();
 	foreach ( array_keys( ilyo_prih_labels() ) as $k ) { $meta[ 'ilyo_' . $k ] = $d[ $k ]; }
 	if ( $spam ) { $meta['ilyo_spam'] = 1; }
