@@ -454,5 +454,6 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .rv-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#eef1f6;border:2px solid var(--blue);font-family:Oswald;font-size:15px}
 .rv-c:nth-child(3n+2) .rv-av{border-color:var(--red)}
 .rv-more{margin-top:26px;text-align:center}
+.rv-e{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--tile);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:26px 28px}.rv-e p{max-width:640px;color:var(--muted);font-size:17px}
 @media(max-width:900px){.rv-l,.rv-l[data-n]{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.rv-l,.rv-l[data-n]{grid-template-columns:1fr}.rv-g{width:100%}.rv-c{padding:20px}}
