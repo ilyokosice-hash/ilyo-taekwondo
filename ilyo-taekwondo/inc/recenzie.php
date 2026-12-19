@@ -94,7 +94,7 @@ function ilyo_rec_sekcia() {
 	$hodn  = (float) str_replace( ',', '.', $hod );
 	$pocet = (int) preg_replace( '/\D/', '', (string) ilyo_mod( 'rec_pocet' ) );
 	?>
-<section id="recenzie" class="rv">
+<section id="recenzie" class="rcz">
 	<div class="wrap">
 		<div class="sh rv-h">
 			<div>
