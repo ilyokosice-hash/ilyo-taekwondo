@@ -237,6 +237,8 @@ Na úvodnej stránke, pred Častými otázkami, je sekcia **Čo o nás hovoria r
 
 **Pridanie recenzie:** otvorte profil klubu v Mapách Google, skopírujte text recenzie a meno autora. V administrácii kliknite na **Recenzie → Pridať recenziu**. Do nadpisu napíšte meno autora (napr. „Jana K.“), do textu recenziu, nižšie vyberte počet hviezdičiek a kliknite **Publikovať**. Nepovinne vyplňte **Kto to je** (napr. „mama Šimona“) a **Kedy**. Dlhú recenziu môžete skrátiť, ale nemeňte jej zmysel a nevymýšľajte recenzie, Google to môže považovať za klamlivé.
 
+**Od verzie 1.33.0** sú v menu **Recenzie** pripravené skutočné recenzie z Google profilu klubu (skrátené): tri zverejnené (Peter L., Zuzana T., Peter Š.) a dve v koncepte (Dominika F., Dávid R.), ktoré môžete zverejniť alebo nimi niektorú vymeniť. Hodnotenie je nastavené na 5,0 z 25 recenzií.
+
 **Poradie:** pole **Poradie** vpravo (menšie číslo = skôr). Najlepšie vyzerajú 3 alebo 6 recenzií.
 
 **Hodnotenie a počet recenzií:** **Vzhľad → Prispôsobiť → ILYO – obsah stránky → Recenzie**. Vyplňte priemer z Google (napr. `4,9`) a počet recenzií (napr. `27`) a občas ich prepíšte podľa Google. Ak hodnotenie necháte prázdne, štítok s hodnotením sa nezobrazí. Tam sa dá zmeniť aj nadpis a odkaz na Google.

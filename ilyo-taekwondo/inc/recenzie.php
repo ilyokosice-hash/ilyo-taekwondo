@@ -150,3 +150,41 @@ function ilyo_rec_slovo( $n ) {
 function ilyo_rec_ma_sekciu() {
 	return ilyo_recenzie() || (float) str_replace( ',', '.', trim( (string) ilyo_mod( 'rec_hodnotenie' ) ) ) > 0;
 }
+
+/**
+ * Jednorazovo (1.33.0): pridá vybrané skutočné recenzie z Google profilu klubu
+ * (texty skrátené, zmysel nezmenený) a hodnotenie 5,0 z 25 recenzií.
+ * Tri sú zverejnené, dve kratšie sú uložené ako koncept na výmenu.
+ * Nič neprepíše: ak už nejaká recenzia existuje, nepridá nič.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_rec_seed_1330' ) ) { return; }
+	update_option( 'ilyo_rec_seed_1330', 1 );
+
+	if ( '' === trim( (string) get_theme_mod( 'rec_hodnotenie', '' ) ) ) { set_theme_mod( 'rec_hodnotenie', '5,0' ); }
+	if ( '' === trim( (string) get_theme_mod( 'rec_pocet', '' ) ) ) { set_theme_mod( 'rec_pocet', '25' ); }
+
+	$uz = get_posts( array( 'post_type' => 'recenzia', 'numberposts' => 1, 'post_status' => 'any', 'fields' => 'ids' ) );
+	if ( $uz ) { return; }
+
+	$zoznam = array(
+		array( 'Peter L.', 'rodič a člen klubu', 'publish', 'Klub Taekwondo môžem len odporučiť. Výborný klub pre deti aj dospelých. Ako rodič oceňujem trpezlivosť trénerov s deťmi, ich priateľský prístup a to, že kladú dôraz nielen na techniku, ale aj na disciplínu a slušnosť. Moje deti chodia na tréningy s radosťou a vidím, ako sa postupne zlepšujú.' ),
+		array( 'Zuzana T.', 'rodič', 'publish', 'S klubom Ilyo Taekwondo máme dlhoročné pozitívne skúsenosti. Naše deti trénujú v klube už takmer 10 rokov. Okrem zlepšovania fyzickej kondície, pravidelné tréningy výrazne prispievajú k celkovému rozvoju ich osobnosti. Veľká vďaka patrí nielen hlavnému trénerovi klubu, ale aj pomocným trénerom a asistentom. Rozhodne odporúčam.' ),
+		array( 'Peter Š.', 'rodič', 'publish', 'Náš syn navštevuje prípravku pre deti a bolo to veľmi dobré rozhodnutie prihlásiť ho do klubu. Pán tréner a jeho kolegovia to naozaj s deťmi vedia. Náš syn a aj jeho kamaráti v klube získavajú tréningom zdravú disciplínu a vzájomný rešpekt (čo v tejto dobe nie je samozrejmosť).' ),
+		array( 'Dominika F.', 'rodič', 'draft', 'Syn chodí na taekwondo už rok. Sme veľmi spokojní. Výborný tréner a trénerka, priestranné priestory na počet detí, parkovanie. Ďakujem za takýto dobrý krúžok pre naše deti.' ),
+		array( 'Dávid R.', '', 'draft', 'Klub na vysokej úrovni, čo sa týka výučby trénerov a prístupu. Kľud, aký vyžarujú tréneri, je neuveriteľný.' ),
+	);
+	foreach ( $zoznam as $i => $r ) {
+		$id = wp_insert_post( array(
+			'post_type'    => 'recenzia',
+			'post_status'  => $r[2],
+			'post_title'   => $r[0],
+			'post_content' => $r[3],
+			'menu_order'   => ( $i + 1 ) * 10,
+		) );
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, 'ilyo_hviezdy', '5' );
+			if ( $r[1] ) { update_post_meta( $id, 'ilyo_kto', $r[1] ); }
+		}
+	}
+}, 20 );
