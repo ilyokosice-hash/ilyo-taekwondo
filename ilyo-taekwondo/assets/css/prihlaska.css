@@ -44,3 +44,4 @@
 .pf-akcia b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:24px;line-height:1.1}
 .pf-akcia small{opacity:.8;font-size:14px}
 .pf-akcia .pf-err{color:#ff8a8f}
+.pf-zznote{font-size:13px;color:var(--muted);margin:-4px 0 0 32px}
