@@ -42,3 +42,4 @@
 /* Prihlásiť sa na akciu (od v1.14) */
 .kal-l li .kal-p{grid-column:2;justify-self:start;margin-top:4px;font-family:Oswald,sans-serif;font-size:13px;text-transform:uppercase;letter-spacing:.02em;border-bottom:2px solid currentColor;line-height:1.2}
 .kal-l li .kal-p:hover{opacity:.75}
+.kal-l li .kal-po{grid-column:2;margin-top:3px;font-size:12px;font-style:normal;opacity:.7}

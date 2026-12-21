@@ -16,10 +16,11 @@ while ( have_posts() ) : the_post();
 		<?php if ( ! $past && $d ) : ?><div><b data-countdown="<?php echo esc_attr( $d ); ?>">–</b>dní do štartu</div><?php endif; ?>
 		<?php if ( $has_med ) : ?><div><b><?php echo ilyo_medals( get_the_ID() ); // phpcs:ignore ?></b>zlato · striebro · bronz</div><?php endif; ?>
 	</div>
-	<?php $uz = ilyo_meta( 'uzavierka' ); $pu = ( ! $past && $d && ( ! $uz || $uz >= current_time( 'Y-m-d' ) ) && function_exists( 'ilyo_pa_url' ) ) ? ilyo_pa_url( get_the_title(), $d ) : ''; ?>
+	<?php $uz = ilyo_meta( 'uzavierka' ); $pa = ! $past && $d && ( ! $uz || $uz >= current_time( 'Y-m-d' ) ) && function_exists( 'ilyo_pa_url' ); $pu = ( $pa && ilyo_pa_otvorena( $d ) ) ? ilyo_pa_url( get_the_title(), $d ) : ''; $po = ( $pa && ! $pu ) ? ilyo_pa_info_od( $d ) : ''; ?>
 	<div class="actions">
 		<?php if ( $pu ) : ?><a class="btn" href="<?php echo esc_url( $pu ); ?>">Prihlásiť sa na akciu</a><?php endif; ?>
 		<?php if ( ilyo_meta( 'odkaz' ) ) : ?><a class="btn<?php echo $pu ? ' o' : ''; ?>" href="<?php echo esc_url( ilyo_meta( 'odkaz' ) ); ?>" target="_blank" rel="noopener">Propozície / viac informácií</a><?php endif; ?>
+		<?php if ( $po ) : ?><small class="pa-od"><?php echo esc_html( $po ); ?></small><?php endif; ?>
 	</div>
 </div></section>
 <div class="wrap" style="padding-top:40px">

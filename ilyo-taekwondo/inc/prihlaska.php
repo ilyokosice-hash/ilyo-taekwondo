@@ -94,20 +94,20 @@ function ilyo_prihlaska_url( $skupina = null ) {
 	if ( ! $id ) { return ''; }
 	$url = get_permalink( $id );
 	$s   = $skupina ? get_post( $skupina ) : null;
+	if ( $s && ilyo_prih_je_para( $s ) ) { return ''; } // Na Para taekwondo sa cez web neprihlasuje.
 	if ( $s && 'skupina' === $s->post_type ) { $url = add_query_arg( 'kategoria', $s->post_name, $url ); }
 	return $url . '#formular';
 }
 
-/** Skupina Para taekwondo (pre odkaz zo stránky Para). */
-function ilyo_prih_para_skupina() {
-	foreach ( ilyo_prih_skupiny() as $s ) {
-		if ( preg_match( '/para/iu', $s->post_title ) ) { return $s; }
-	}
-	return null;
+/** Je skupina Para taekwondo? Na Para TKD sa cez web neprihlasuje (rozhodol Pavel 21. 12. 2026). */
+function ilyo_prih_je_para( $s ) {
+	$s = get_post( $s );
+	return $s && preg_match( '/para/iu', $s->post_title );
 }
 
+/** Skupiny, do ktorých sa dá prihlásiť cez formulár (bez Para taekwondo). */
 function ilyo_prih_skupiny() {
-	return get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+	return array_values( array_filter( get_posts( array( 'post_type' => 'skupina', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ), function ( $s ) { return ! ilyo_prih_je_para( $s ); } ) );
 }
 
 /* ---------- Uloženie v administrácii ---------- */

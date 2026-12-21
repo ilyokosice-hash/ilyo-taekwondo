@@ -3,7 +3,8 @@
  * Prihláška na akciu (turnaj, seminár, tábor…).
  *
  * - Stránka „Prihláška na akciu“ (/prihlaska-na-akciu/) sa vytvorí sama, formulár je v page-prihlaska-akcia.php.
- * - Akcie sa berú z kalendára z evidencie (menu Z evidencie) aj z menu Kalendár; ponúkajú sa len nadchádzajúce.
+ * - Akcie sa berú z kalendára z evidencie (menu Z evidencie) aj z menu Kalendár; ponúkajú sa len nadchádzajúce,
+ *   a to len v tomto a budúcom kalendárnom mesiaci (ilyo_pa_hranica). Neskoršie akcie ukazujú „Prihlasovanie od …“.
  * - Prihlášky sa ukladajú v administrácii (Prihlášky › Na akcie) a prídu e-mailom na adresu z Prihlášky nových členov.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -39,7 +40,34 @@ add_action( 'template_redirect', function () {
 }, 1 );
 
 /**
- * Nadchádzajúce akcie (zatiaľ neskončené), zoradené podľa dátumu.
+ * Posledný deň, na ktorý sa dá začínajúca akcia prihlásiť: koniec nasledujúceho kalendárneho mesiaca.
+ * Prihlasovanie je otvorené len na akcie v tomto a budúcom mesiaci (21. 12. 2026 teda do 31. 1. 2027),
+ * hranica sa posúva sama 1. dňa v mesiaci.
+ */
+function ilyo_pa_hranica() {
+	$dt = new DateTime( 'first day of next month', wp_timezone() );
+	return $dt->format( 'Y-m-t' );
+}
+
+/** Dá sa na akciu so začiatkom $d už prihlásiť (podľa mesiaca)? */
+function ilyo_pa_otvorena( $d ) {
+	return $d && (string) $d <= ilyo_pa_hranica();
+}
+
+/** Odkedy sa dá na akciu so začiatkom $d prihlásiť: 1. deň mesiaca pred mesiacom akcie (Y-m-d). */
+function ilyo_pa_otvori_sa( $d ) {
+	$dt = DateTime::createFromFormat( '!Y-m-d', substr( (string) $d, 0, 7 ) . '-01', wp_timezone() );
+	return $dt ? $dt->modify( '-1 month' )->format( 'Y-m-d' ) : '';
+}
+
+/** Krátka informácia pre akciu, na ktorú sa ešte nedá prihlásiť, napr. „Prihlasovanie od 1. 2. 2027“. */
+function ilyo_pa_info_od( $d ) {
+	$od = ilyo_pa_otvori_sa( $d );
+	return $od ? 'Prihlasovanie od ' . ilyo_date( $od ) : '';
+}
+
+/**
+ * Nadchádzajúce akcie (zatiaľ neskončené) v tomto a budúcom mesiaci, zoradené podľa dátumu.
  *
  * @return array Zoznam [ 'k' => kľúč, 'n' => názov, 'd' => Y-m-d, 'd2' => Y-m-d, 'm' => miesto, 'uz' => uzávierka ].
  */
@@ -62,6 +90,8 @@ function ilyo_pa_akcie() {
 		if ( $uz && $uz < $dnes ) { unset( $out[ $k ] ); continue; }
 		$out[ $k ] = array( 'n' => get_the_title( $t ), 'd' => $d, 'd2' => ilyo_meta( 'datum_do', $t->ID ) ? ilyo_meta( 'datum_do', $t->ID ) : $d, 'm' => (string) ilyo_meta( 'miesto', $t->ID ), 'uz' => $uz );
 	}
+	$hr = ilyo_pa_hranica();
+	foreach ( $out as $k => $v ) { if ( $v['d'] > $hr ) { unset( $out[ $k ] ); } }
 	ksort( $out );
 	foreach ( $out as $k => $v ) { $out[ $k ]['k'] = $k; }
 	return array_values( $out );
