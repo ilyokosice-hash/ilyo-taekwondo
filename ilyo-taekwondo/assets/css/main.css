@@ -636,3 +636,9 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 @media(max-width:900px){.albs{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.albs{grid-template-columns:1fr;gap:12px}}
 .ph2 .pvalid-in{font-family:Inter,sans-serif;text-transform:none;font-size:13px;vertical-align:middle;margin:0 0 0 10px;position:relative;top:-3px;background:var(--red)}
+/* O klube: zvýraznený najväčší úspech klubu (1.33.1) */
+.ok-content ul li.ok-top{margin:22px 0 12px;padding:16px 18px 14px 30px;border-radius:0 14px 14px 0;background:linear-gradient(90deg,rgba(205,127,50,.2),rgba(205,127,50,.05));box-shadow:inset 3px 0 0 #cd7f32;font-weight:600}
+.ok-content ul li.ok-top:before{left:-3px;top:17px;width:20px;height:20px;border:0;background:radial-gradient(circle at 35% 35%,#f0b27a,#cd7f32 55%,#8c5420)}
+.ok-content ul li.ok-top:after{content:"Najväčší úspech klubu";position:absolute;top:-11px;left:30px;background:#cd7f32;color:#fff;font-family:Oswald;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:11px;line-height:1;padding:5px 10px;border-radius:999px}
+.ok-content ul li.ok-top strong{color:#a8611f}
+@media(max-width:600px){.ok-content ul li.ok-top{padding:18px 14px 12px 30px}.ok-content ul li.ok-top:before{top:19px}}
