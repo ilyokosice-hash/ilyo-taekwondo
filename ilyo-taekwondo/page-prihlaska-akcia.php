@@ -33,6 +33,7 @@ while ( have_posts() ) : the_post(); ?>
 			<div class="pf-ok" role="status"><b>✓</b><h2>Prihláška odoslaná</h2><p>Ďakujeme, prihlášku<?php echo isset( $_GET['akcia'] ) ? ' na akciu ' . esc_html( sanitize_text_field( rawurldecode( wp_unslash( $_GET['akcia'] ) ) ) ) : ''; // phpcs:ignore ?> sme prijali. Potvrdenie sme vám poslali e-mailom.</p>
 				<div class="actions" style="justify-content:center"><?php if ( $akt ) : ?><a class="btn" href="<?php echo esc_url( ilyo_pa_url( $akt['n'], $akt['d'] ) ); ?>">Prihlásiť ďalšieho športovca</a><?php endif; ?><?php if ( $cal ) : ?><a class="btn o" href="<?php echo esc_url( $cal ); ?>">Kalendár</a><?php endif; ?></div></div>
 		<?php elseif ( ! $akt ) : ?>
+			<?php if ( isset( $_GET['akcia'] ) ) : // phpcs:ignore ?><div class="pf-alert" role="alert">Na túto akciu sa teraz nedá prihlásiť. Prihlasovanie sa otvára 1. deň mesiaca pred akciou, napr. na februárové akcie od 1. januára.</div><?php endif; ?>
 			<p class="pf-intro">Na akciu sa prihlásite priamo z kalendára: pri akcii kliknite na <b>Prihlásiť sa</b>.<?php if ( $cal ) : ?> <a class="more" href="<?php echo esc_url( $cal ); ?>">Kalendár akcií →</a><?php endif; ?></p>
 		<?php else : ?>
 			

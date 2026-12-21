@@ -8,7 +8,10 @@
   var LEG = [["k-vp", "Vrcholové (G, ME, MS)"], ["k-ms", "Majstrovstvá SR"], ["k-li", "Extraliga a liga"], ["k-rg", "Regionálne"], ["k-in", "Medzinárodné"], ["k-sk", "Skúšky"], ["k-su", "Semináre a školenia"], ["k-ta", "Tábory"], ["k-kl", "Klubové akcie"], ["k-sc", "Schôdze"], ["k-pr", "Prázdniny"]];
   function kind(w) { w = String(w || "").toUpperCase();
     return /KLUB|PLES|BESED|OSLAV|VIANO[CČ]/.test(w) ? "k-kl" : /SCH[OÔ]DZ|PORAD[AY]|ZASADN|STRETNUT/.test(w) ? "k-sc" : /SK[UÚ][SŠ]K|DAN\b/.test(w) ? "k-sk" : /T[AÁ]BOR|CAMP/.test(w) ? "k-ta" : /S[UÚ]STRED|KEMP|SEMIN|[SŠ]KOLEN/.test(w) ? "k-su" : /REGION/.test(w) ? "k-rg" : /MSR|MAJSTROVSTV[AÁ] SLOV/.test(w) ? "k-ms" : /^G(\d|\b|-)|MAJSTR|VRCHOL|^M[ES]\b|EURO|WORLD|SVET|OLYMP|UNIVERZI/.test(w) ? "k-vp" : /EXTRA|^LIGA/.test(w) ? "k-li" : "k-in"; }
-  var PRIH = D.prih || "";
+  var PRIH = D.prih || "", PRIH_DO = D.prih_do || "9999";
+  // Prihlásiť sa dá len na akcie do konca budúceho mesiaca; neskoršie ukážu, odkedy sa prihlasovanie otvorí (1. deň mesiaca pred akciou).
+  function prihOd(e) { var y = +e.d.slice(0, 4), m = +e.d.slice(5, 7) - 1; if (m < 1) { m = 12; y--; } return "1. " + m + ". " + y; }
+  function prihHtml(e) { if (!PRIH || e.d2 < today) return ""; return e.d <= PRIH_DO ? '<a class="kal-p" href="' + esc(prihUrl(e)) + '">Prihlásiť sa →</a>' : '<em class="kal-po">Prihlasovanie od ' + prihOd(e) + "</em>"; }
   function prihUrl(e) { var u = PRIH.split("#")[0]; return u + (u.indexOf("?") < 0 ? "?" : "&") + "akcia=" + encodeURIComponent(e.n) + "&d=" + e.d + "#formular"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -43,7 +46,7 @@
       var ME = YE.filter(function (e) { return e.d.slice(0, 7) <= ym && e.d2.slice(0, 7) >= ym; });
       var past = ym < today.slice(0, 7);
       return '<div class="kal-m tile' + (past ? " pa" : "") + (ym === today.slice(0, 7) ? " now" : "") + '"><h3>' + mn + '</h3><div class="kal-d">' + DNI.map(function (x) { return "<i>" + x + "</i>"; }).join("") + cells + "</div>" +
-        (ME.length ? '<ul class="kal-l">' + ME.map(function (e) { return '<li class="' + e.c + (e.on ? " onl" : "") + (e.d2 < today ? " pa" : "") + '"><span>' + esc(rng(e)) + "</span><b>" + esc(e.n) + "</b>" + (e.m ? "<small>" + esc(e.m) + "</small>" : "") + (PRIH && e.d2 >= today ? '<a class="kal-p" href="' + esc(prihUrl(e)) + '">Prihlásiť sa →</a>' : "") + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+        (ME.length ? '<ul class="kal-l">' + ME.map(function (e) { return '<li class="' + e.c + (e.on ? " onl" : "") + (e.d2 < today ? " pa" : "") + '"><span>' + esc(rng(e)) + "</span><b>" + esc(e.n) + "</b>" + (e.m ? "<small>" + esc(e.m) + "</small>" : "") + prihHtml(e) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
     }).join("") + "</div>";
     box.innerHTML = h;
   }

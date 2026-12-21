@@ -28,7 +28,8 @@ while ( have_posts() ) : the_post();
 			<div class="actions">
 				<?php $prih = function_exists( 'ilyo_prihlaska_url' ) ? ilyo_prihlaska_url( get_the_ID() ) : ''; ?>
 				<?php if ( $prih ) : ?><a class="btn" href="<?php echo esc_url( $prih ); ?>">Prihlásiť sa</a><?php endif; ?>
-				<?php if ( $phone ) : ?><a class="btn<?php echo $prih ? ' o' : ''; ?>" href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', $phone ) ); ?>"><?php echo $prih ? 'Zavolať' : 'Prihlásiť sa'; ?> · <?php echo esc_html( $phone ); ?></a><?php elseif ( ! $prih ) : ?><a class="btn" href="<?php echo esc_url( home_url( '/#kontakt' ) ); ?>">Prihlásiť sa</a><?php endif; ?>
+				<?php $para = function_exists( 'ilyo_prih_je_para' ) && ilyo_prih_je_para( get_the_ID() ); ?>
+				<?php if ( $phone ) : ?><a class="btn<?php echo $prih ? ' o' : ''; ?>" href="tel:<?php echo esc_attr( preg_replace( '/\s+/', '', $phone ) ); ?>"><?php echo $prih || $para ? 'Zavolať' : 'Prihlásiť sa'; ?> · <?php echo esc_html( $phone ); ?></a><?php elseif ( ! $prih && ! $para ) : ?><a class="btn" href="<?php echo esc_url( home_url( '/#kontakt' ) ); ?>">Prihlásiť sa</a><?php endif; ?>
 				<a class="btn o" href="<?php echo esc_url( home_url( '/#treningy' ) ); ?>">Celý rozvrh</a>
 			</div>
 		</div>

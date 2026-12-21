@@ -132,7 +132,9 @@ $kal   = ilyo_mod( 'url_kalendar' ) ? ilyo_mod( 'url_kalendar' ) : get_post_type
 		$stub = '<div class="stub"><small>' . esc_html( ilyo_mesiac_skratka( $td ) ) . '</small><b>' . esc_html( $tm ? date( 'j', $tm ) : '' ) . '</b><em>' . esc_html( ilyo_day_name( $td ) ) . '</em></div>';
 		if ( 0 === $i ) :
 			$uz = ilyo_meta( 'uzavierka', $t->ID );
-			$pu = ( $td && ( ! $uz || $uz >= $today ) && function_exists( 'ilyo_pa_url' ) ) ? ilyo_pa_url( get_the_title( $t ), $td ) : '';
+			$pa = function_exists( 'ilyo_pa_url' ) && $td && ( ! $uz || $uz >= $today );
+			$pu = ( $pa && ilyo_pa_otvorena( $td ) ) ? ilyo_pa_url( get_the_title( $t ), $td ) : '';
+			$po = ( $pa && ! $pu ) ? ilyo_pa_info_od( $td ) : '';
 			?>
 		<div class="tk top"><?php echo $stub; // phpcs:ignore ?>
 			<div class="tbody"><small>Najbližšia akcia · <?php echo esc_html( $rng ); ?></small><h3><a href="<?php echo esc_url( get_permalink( $t ) ); ?>"><?php echo esc_html( get_the_title( $t ) ); ?></a></h3><?php if ( $mi ) : ?><div class="m"><?php echo esc_html( $mi ); ?></div><?php endif; ?>
@@ -141,7 +143,7 @@ $kal   = ilyo_mod( 'url_kalendar' ) ? ilyo_mod( 'url_kalendar' ) : get_post_type
 					<?php if ( $uz ) : ?><div><b><?php echo esc_html( ilyo_date( $uz, false ) ); ?></b>uzávierka</div><?php endif; ?>
 					<?php if ( ilyo_meta( 'cas', $t->ID ) ) : ?><div><b><?php echo esc_html( ilyo_meta( 'cas', $t->ID ) ); ?></b>program</div><?php endif; ?>
 				</div>
-				<div class="act"><?php if ( $pu ) : ?><a class="btn" href="<?php echo esc_url( $pu ); ?>">Prihlásiť sa</a><?php endif; ?><a class="btn<?php echo $pu ? ' o' : ''; ?>" href="<?php echo esc_url( get_permalink( $t ) ); ?>">Detail akcie</a></div>
+				<div class="act"><?php if ( $pu ) : ?><a class="btn" href="<?php echo esc_url( $pu ); ?>">Prihlásiť sa</a><?php endif; ?><a class="btn<?php echo $pu ? ' o' : ''; ?>" href="<?php echo esc_url( get_permalink( $t ) ); ?>">Detail akcie</a><?php if ( $po ) : ?><small class="pa-od"><?php echo esc_html( $po ); ?></small><?php endif; ?></div>
 			</div>
 		</div>
 		<?php else : ?>
