@@ -190,7 +190,7 @@ function ilyo_gal_mriezka( $ids, $alt_def = 'Fotka z klubu ILYO Taekwondo Košic
 		if ( ! $big ) { continue; }
 		$cap = trim( (string) get_post_field( 'post_excerpt', $id ) );
 		$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
-		echo '<a href="' . esc_url( $big ) . '" data-cap="' . esc_attr( $cap ) . '">' . wp_get_attachment_image( $id, 'ilyo-card', false, array( 'loading' => 'lazy', 'alt' => $alt ? $alt : ( $cap ? $cap : $alt_def ) ) ) . '</a>'; // phpcs:ignore
+		echo '<a href="' . esc_url( $big ) . '" data-cap="' . esc_attr( $cap ) . '">' . ilyo_vyrez_img( $id, '(max-width:600px) 50vw, 320px', array( 'loading' => 'lazy', 'alt' => $alt ? $alt : ( $cap ? $cap : $alt_def ) ) ) . '</a>'; // phpcs:ignore
 	}
 	echo '</div>';
 }
