@@ -292,7 +292,8 @@ function ilyo_kt_photos() {
 		$id  = attachment_url_to_postid( $url );
 		$out[] = array(
 			'full'   => $id ? wp_get_attachment_image_url( $id, 'large' ) : $url,
-			'src'    => $id ? wp_get_attachment_image_url( $id, 'ilyo-card' ) : $url,
+			'src'    => $id ? wp_get_attachment_image_url( $id, 'medium_large' ) : $url,
+			'pos'    => function_exists( 'ilyo_ohnisko_css' ) ? ilyo_ohnisko_css( $id ) : '50% 40%',
 			'srcset' => $id ? (string) wp_get_attachment_image_srcset( $id, 'large' ) : '',
 			'cap'    => $cap,
 			'alt'    => $cap ? $cap : 'Telocvičňa klubu, fotka ' . $i,

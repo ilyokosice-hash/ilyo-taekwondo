@@ -188,7 +188,7 @@ $gurl = ilyo_gal_more_url();
 					if ( $g['id'] ) {
 						$full = wp_get_attachment_image_url( $g['id'], 'large' );
 						$ia   = trim( (string) get_post_meta( $g['id'], '_wp_attachment_image_alt', true ) );
-						echo '<a href="' . esc_url( $full ) . '" data-cap="' . esc_attr( $g['cap'] ) . '">' . wp_get_attachment_image( $g['id'], 0 === $i ? 'large' : 'ilyo-card', false, array( 'loading' => 'lazy', 'alt' => $ia ? $ia : $alt ) ) . '</a>'; // phpcs:ignore
+						echo '<a href="' . esc_url( $full ) . '" data-cap="' . esc_attr( $g['cap'] ) . '">' . ilyo_vyrez_img( $g['id'], 0 === $i ? '(max-width:700px) 100vw, 700px' : '(max-width:700px) 50vw, 340px', array( 'loading' => 'lazy', 'alt' => $ia ? $ia : $alt ) ) . '</a>'; // phpcs:ignore
 					} else {
 						echo '<a href="' . esc_url( $g['url'] ) . '" data-cap="' . esc_attr( $g['cap'] ) . '"><img src="' . esc_url( $g['url'] ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy"></a>';
 					}
@@ -255,7 +255,7 @@ $gurl = ilyo_gal_more_url();
 			<div class="kt-h"><h3><?php echo esc_html( ilyo_mod( 'kt_title' ) ); ?></h3><?php if ( ilyo_mod( 'kt_text' ) ) : ?><p><?php echo esc_html( ilyo_mod( 'kt_text' ) ); ?></p><?php endif; ?></div>
 			<div class="kg" data-n="<?php echo (int) $ktn; ?>" data-lb>
 				<?php if ( $kt ) : foreach ( $kt as $i => $f ) : ?>
-				<a href="<?php echo esc_url( $f['full'] ); ?>" data-cap="<?php echo esc_attr( $f['cap'] ); ?>"><img src="<?php echo esc_url( 0 === $i ? $f['full'] : $f['src'] ); ?>"<?php echo $f['srcset'] ? ' srcset="' . esc_attr( $f['srcset'] ) . '" sizes="' . ( 0 === $i ? '(max-width:700px) 100vw, 66vw' : '(max-width:700px) 50vw, 33vw' ) . '"' : ''; ?> alt="<?php echo esc_attr( $f['alt'] ); ?>" loading="lazy"><?php if ( $f['cap'] ) : ?><span><?php echo esc_html( $f['cap'] ); ?></span><?php endif; ?></a>
+				<a href="<?php echo esc_url( $f['full'] ); ?>" data-cap="<?php echo esc_attr( $f['cap'] ); ?>"><img src="<?php echo esc_url( 0 === $i ? $f['full'] : $f['src'] ); ?>"<?php echo $f['srcset'] ? ' srcset="' . esc_attr( $f['srcset'] ) . '" sizes="' . ( 0 === $i ? '(max-width:700px) 100vw, 66vw' : '(max-width:700px) 50vw, 33vw' ) . '"' : ''; ?> style="object-position:<?php echo esc_attr( $f['pos'] ); ?>" alt="<?php echo esc_attr( $f['alt'] ); ?>" loading="lazy"><?php if ( $f['cap'] ) : ?><span><?php echo esc_html( $f['cap'] ); ?></span><?php endif; ?></a>
 				<?php endforeach; else : for ( $i = 1; $i <= 6; $i++ ) : ?>
 				<div class="ph">Fotka <?php echo (int) $i; ?><small>nahrajte ju vľavo v sekcii Kde trénujeme</small></div>
 				<?php endfor; endif; ?>

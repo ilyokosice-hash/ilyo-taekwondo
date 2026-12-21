@@ -24,7 +24,7 @@ while ( have_posts() ) : the_post(); ?>
 			$cov = $cov ? $cov : ( $af ? $af[0] : 0 );
 			?>
 		<a class="alb" href="<?php echo esc_url( get_permalink( $a ) ); ?>">
-			<span class="alb-im"><?php if ( $cov ) { echo wp_get_attachment_image( $cov, 'ilyo-card', false, array( 'loading' => 'lazy', 'alt' => '' ) ); } // phpcs:ignore ?></span>
+			<span class="alb-im"><?php if ( $cov ) { echo ilyo_vyrez_img( $cov, '(max-width:600px) 100vw, 420px', array( 'loading' => 'lazy', 'alt' => '' ) ); } // phpcs:ignore ?></span>
 			<span class="alb-tx"><b><?php echo esc_html( get_the_title( $a ) ); ?></b><small><?php echo esc_html( get_the_date( 'j. n. Y', $a ) . ( $af ? ' · ' . ilyo_pocet_fotiek( count( $af ) ) : '' ) ); ?></small></span>
 		</a>
 		<?php endforeach; ?>
@@ -37,7 +37,7 @@ while ( have_posts() ) : the_post(); ?>
 			$cap = trim( (string) get_post_field( 'post_excerpt', $id ) );
 			$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
 			?>
-		<a href="<?php echo esc_url( wp_get_attachment_image_url( $id, 'large' ) ); ?>" data-cap="<?php echo esc_attr( $cap ); ?>"><?php echo wp_get_attachment_image( $id, 'ilyo-card', false, array( 'loading' => 'lazy', 'alt' => $alt ? $alt : ( $cap ? $cap : 'Fotka z klubu ILYO Taekwondo Košice' ) ) ); // phpcs:ignore ?></a>
+		<a href="<?php echo esc_url( wp_get_attachment_image_url( $id, 'large' ) ); ?>" data-cap="<?php echo esc_attr( $cap ); ?>"><?php echo ilyo_vyrez_img( $id, '(max-width:600px) 50vw, 320px', array( 'loading' => 'lazy', 'alt' => $alt ? $alt : ( $cap ? $cap : 'Fotka z klubu ILYO Taekwondo Košice' ) ) ); // phpcs:ignore ?></a>
 		<?php endforeach; ?>
 	</div>
 	<?php if ( $strany > 1 ) : ?><div class="pager"><?php echo paginate_links( array( 'total' => $strany, 'current' => $str, 'prev_text' => '←', 'next_text' => '→' ) ); // phpcs:ignore ?></div><?php endif; ?>
