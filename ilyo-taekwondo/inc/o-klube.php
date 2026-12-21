@@ -41,11 +41,22 @@ function ilyo_oklube_trener_riadky() {
 	);
 }
 
+/**
+ * Jeden riadok časovej osi ako blok zoznamu. Trieda ok-top riadok zvýrazní
+ * (najväčší úspech klubu); v editore je v Rozšírené › Ďalšie CSS triedy.
+ */
+function ilyo_oklube_li( $rok, $text, $trieda = '' ) {
+	if ( $trieda ) {
+		return '<!-- wp:list-item {"className":"' . $trieda . '"} --><li class="' . $trieda . '"><strong>' . $rok . '</strong> – ' . $text . '</li><!-- /wp:list-item -->';
+	}
+	return '<!-- wp:list-item --><li><strong>' . $rok . '</strong> – ' . $text . '</li><!-- /wp:list-item -->';
+}
+
 /** Úvodný obsah stránky (z podkladov klubu, december 2026). */
 function ilyo_oklube_obsah() {
 	$li = function ( $rows ) {
 		$h = "<!-- wp:list -->\n<ul class=\"wp-block-list\">";
-		foreach ( $rows as $r ) { $h .= '<!-- wp:list-item --><li><strong>' . $r[0] . '</strong> – ' . $r[1] . '</li><!-- /wp:list-item -->'; }
+		foreach ( $rows as $r ) { $h .= ilyo_oklube_li( $r[0], $r[1], isset( $r[2] ) ? $r[2] : '' ); }
 		return $h . "</ul>\n<!-- /wp:list -->\n\n";
 	};
 	$p = function ( $t ) { return "<!-- wp:paragraph -->\n<p>" . $t . "</p>\n<!-- /wp:paragraph -->\n\n"; };
@@ -60,6 +71,7 @@ function ilyo_oklube_obsah() {
 			array( '2026', 'Majstrovstvá SR: 2. miesto v kyorugi tímov' ),
 			array( '2026', 'Liga a Extraliga SATKD v kyorugi: 1. miesto' ),
 			array( '2026', 'Liga SATKD v poomsae: 3. miesto' ),
+			array( '2025', 'Majstrovstvá Európy juniorov, Aigle (Švajčiarsko): Richard Hanušovský bronzová medaila', 'ok-top' ),
 			array( '2025', 'Majstrovstvá SR v kyorugi a poomsae: absolútny majster Slovenska' ),
 			array( '2025', 'Liga SATKD v kyorugi: 1. miesto' ),
 			array( '2015', 'Majstrovstvá SR: 3. miesto v celkovom hodnotení klubov' ),
@@ -279,6 +291,23 @@ add_action( 'init', function () {
 	}
 	update_option( 'ilyo_oklube_v11_done', 1 );
 }, 29 );
+
+/* 1.33.1: bronz Richarda Hanušovského z ME juniorov 2025 (najväčší úspech klubu, zvýraznený) do už vytvorenej stránky. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v12_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( $id ) {
+		$c = (string) get_post_field( 'post_content', $id );
+		if ( false === strpos( $c, 'Hanušovský' ) ) {
+			$r = ilyo_oklube_li( '2025', 'Majstrovstvá Európy juniorov, Aigle (Švajčiarsko): Richard Hanušovský bronzová medaila', 'ok-top' );
+			// Pred prvý riadok roka 2025, inak pred prvý riadok roka 2015.
+			$n = preg_replace( '#(<!-- wp:list-item -->\s*<li><strong>2025</strong>)#u', $r . '$1', $c, 1 );
+			if ( is_string( $n ) && $n === $c ) { $n = preg_replace( '#(<!-- wp:list-item -->\s*<li><strong>2015</strong>)#u', $r . '$1', $c, 1 ); }
+			if ( is_string( $n ) && $n !== $c ) { wp_update_post( array( 'ID' => $id, 'post_content' => $n ) ); }
+		}
+	}
+	update_option( 'ilyo_oklube_v12_done', 1 );
+}, 30 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
