@@ -16,12 +16,12 @@ function ilyo_oklube_trener_riadky() {
 			array( '1992', 'spoluzakladateľ taekwondo klubu v Liptovskom Mikuláši' ),
 			array( '1993', '1. Dan taekwondo' ),
 			array( '1993', 'založenie klubu a vstup do Športového klubu polície Košice' ),
-			array( '1995', 'majster SR na 1. otvorených MSR v Bratislave' ),
+			array( '1995', 'majster SR na 1. otvorených MSR v Bratislave', 'ok-hl' ),
 			array( '1996', 'rozhodcovská kvalifikácia A, národný rozhodca' ),
 			array( '1996 – 1997', 'predseda komisie rozhodcov SATKD' ),
 			array( '1997', '3. kvalifikačný stupeň Taekwondo WT' ),
 			array( '1999 – 2009', 'člen Výkonného výboru SATKD vo funkciách TMK a reprezentácie SR' ),
-			array( '2000 – 2008', 'tréner reprezentácie SR v disciplíne kyorugi' ),
+			array( '2000 – 2008', 'tréner reprezentácie SR v disciplíne kyorugi', 'ok-hl' ),
 			array( '2005', 'TKD Training Program WT, Soul, Kórea' ),
 			array( '2005', 'International Instructor, Suwon, Kórea' ),
 			array( '2009', 'účastník World Youth Taekwondo Camp, Soul a Muju, Kórea' ),
@@ -37,13 +37,14 @@ function ilyo_oklube_trener_riadky() {
 			array( '2023', 'World Para Taekwondo Coach Course' ),
 			array( '2026', 'WT Kyorugi Coach Course' ),
 			array( '2026', 'WT Poomsae Coach Course' ),
-			array( '2026', '7. Dan taekwondo WT' ),
+			array( '2026', '7. Dan taekwondo WT', 'ok-hl' ),
 	);
 }
 
 /**
  * Jeden riadok časovej osi ako blok zoznamu. Trieda ok-top riadok zvýrazní
- * (najväčší úspech klubu); v editore je v Rozšírené › Ďalšie CSS triedy.
+ * ako najväčší úspech klubu (so štítkom), ok-hl ako dôležitú udalosť.
+ * V editore je trieda v Rozšírené › Ďalšie CSS triedy.
  */
 function ilyo_oklube_li( $rok, $text, $trieda = '' ) {
 	if ( $trieda ) {
@@ -67,7 +68,7 @@ function ilyo_oklube_obsah() {
 		. $p( 'Okrem tréningov a účasti na turnajoch klub organizuje sústredenia, školenia a letné tábory.' )
 		. $h( 'Úspechy klubu' )
 		. $li( array(
-			array( '2026', 'Majstrovstvá SR: absolútny majster Slovenska (obhajoba titulu)' ),
+			array( '2026', 'Majstrovstvá SR: absolútny majster Slovenska (obhajoba titulu)', 'ok-hl' ),
 			array( '2026', 'Majstrovstvá SR: 2. miesto v kyorugi tímov' ),
 			array( '2026', 'Liga a Extraliga SATKD v kyorugi: 1. miesto' ),
 			array( '2026', 'Liga SATKD v poomsae: 3. miesto' ),
@@ -75,7 +76,7 @@ function ilyo_oklube_obsah() {
 			array( '2025', 'Majstrovstvá SR v kyorugi a poomsae: absolútny majster Slovenska' ),
 			array( '2025', 'Liga SATKD v kyorugi: 1. miesto' ),
 			array( '2015', 'Majstrovstvá SR: 3. miesto v celkovom hodnotení klubov' ),
-			array( '2015', 'Univerzitné majstrovstvá Európy, Opatija: Dávid Sajko 2. miesto, Boris Lieskovský 3. miesto' ),
+			array( '2015', 'Univerzitné majstrovstvá Európy, Opatija: Dávid Sajko 2. miesto, Boris Lieskovský 3. miesto', 'ok-hl' ),
 			array( '2015', 'Spanish Open, Castellón: Sára Sekelová 3. miesto' ),
 			array( '2014', 'Majstrovstvá SR: 1. miesto v celkovom hodnotení klubov' ),
 			array( '2014', 'Majstrovstvá Európy do 21 rokov: Gabriela Bohušová a Dávid Sajko 5. miesto' ),
@@ -308,6 +309,30 @@ add_action( 'init', function () {
 	}
 	update_option( 'ilyo_oklube_v12_done', 1 );
 }, 30 );
+
+/* 1.35.2: zvýraznenie dôležitých udalostí (ok-hl) v už vytvorenej stránke. */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v13_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( $id ) {
+		$c = (string) get_post_field( 'post_content', $id );
+		$n = $c;
+		$riadky = array(
+			array( '2026', 'Majstrovstvá SR: absolútny majster Slovenska' ),
+			array( '2015', 'Univerzitné majstrovstvá Európy' ),
+			array( '1995', 'majster SR na 1. otvorených MSR' ),
+			array( '2000 – 2008', 'tréner reprezentácie SR' ),
+			array( '2026', '7. Dan taekwondo WT' ),
+		);
+		foreach ( $riadky as $r ) {
+			$v = '#<!-- wp:list-item -->(\s*)<li><strong>(' . preg_quote( $r[0], '#' ) . ')</strong>(\s*–\s*' . preg_quote( $r[1], '#' ) . ')#u';
+			$x = preg_replace( $v, '<!-- wp:list-item {"className":"ok-hl"} -->$1<li class="ok-hl"><strong>$2</strong>$3', $n, 1 );
+			if ( is_string( $x ) ) { $n = $x; }
+		}
+		if ( $n !== $c ) { wp_update_post( array( 'ID' => $id, 'post_content' => $n ) ); }
+	}
+	update_option( 'ilyo_oklube_v13_done', 1 );
+}, 31 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
