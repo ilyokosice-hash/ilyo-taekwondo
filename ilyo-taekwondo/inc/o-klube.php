@@ -28,7 +28,7 @@ function ilyo_oklube_trener_riadky() {
 			array( '2010', '5. Dan taekwondo WT' ),
 			array( '2011', 'Taekwondo Hall of Fame member, Soul, Kórea' ),
 			array( '2011', 'viceprezident a člen Rady ŠKP Košice' ),
-			array( '2012 – 2024', 'prezident Slovenskej asociácie taekwondo WT' ),
+			array( '2012 – 2024', 'prezident Slovenskej asociácie taekwondo WT', 'ok-hl' ),
 			array( '2014', 'ETU Coach License' ),
 			array( '2014 – 2022', 'člen Rady UNITOP SR' ),
 			array( '2018', '6. Dan taekwondo WT' ),
@@ -79,7 +79,7 @@ function ilyo_oklube_obsah() {
 			array( '2015', 'Univerzitné majstrovstvá Európy, Opatija: Dávid Sajko 2. miesto, Boris Lieskovský 3. miesto', 'ok-hl' ),
 			array( '2015', 'Spanish Open, Castellón: Sára Sekelová 3. miesto' ),
 			array( '2014', 'Majstrovstvá SR: 1. miesto v celkovom hodnotení klubov' ),
-			array( '2014', 'Majstrovstvá Európy do 21 rokov: Gabriela Bohušová a Dávid Sajko 5. miesto' ),
+			array( '2014', 'Majstrovstvá Európy do 21 rokov: Gabriela Bohušová a Dávid Sajko 5. miesto', 'ok-hl' ),
 			array( '2010', 'British A-Class Open, Manchester: Boris Lieskovský 1. miesto' ),
 			array( '2009', 'Majstrovstvá Európy juniorov, Trelleborg: Boris Lieskovský postup do štvrťfinále (5. miesto)' ),
 			array( '2009', 'A-Class turnaje, Boris Lieskovský: Dutch Open 1. miesto, Austrian Open 2. miesto, Belgian Open 3. miesto' ),
@@ -333,6 +333,27 @@ add_action( 'init', function () {
 	}
 	update_option( 'ilyo_oklube_v13_done', 1 );
 }, 31 );
+
+/* 1.35.3: ďalšie zvýraznené udalosti (ME do 21 rokov 2014, prezident SATKD). */
+add_action( 'init', function () {
+	if ( get_option( 'ilyo_oklube_v14_done' ) ) { return; }
+	$id = ilyo_oklube_page_id();
+	if ( $id ) {
+		$c = (string) get_post_field( 'post_content', $id );
+		$n = $c;
+		$riadky = array(
+			array( '2014', 'Majstrovstvá Európy do 21 rokov' ),
+			array( '2012 – 2024', 'prezident Slovenskej asociácie' ),
+		);
+		foreach ( $riadky as $r ) {
+			$v = '#<!-- wp:list-item -->(\s*)<li><strong>(' . preg_quote( $r[0], '#' ) . ')</strong>(\s*–\s*' . preg_quote( $r[1], '#' ) . ')#u';
+			$x = preg_replace( $v, '<!-- wp:list-item {"className":"ok-hl"} -->$1<li class="ok-hl"><strong>$2</strong>$3', $n, 1 );
+			if ( is_string( $x ) ) { $n = $x; }
+		}
+		if ( $n !== $c ) { wp_update_post( array( 'ID' => $id, 'post_content' => $n ) ); }
+	}
+	update_option( 'ilyo_oklube_v14_done', 1 );
+}, 32 );
 
 add_filter( 'template_include', function ( $tpl ) {
 	$id = ilyo_oklube_page_id();
