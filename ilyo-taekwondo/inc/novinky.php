@@ -53,3 +53,28 @@ function ilyo_ma_oznamy() {
 	$n = wp_count_posts( 'oznam' );
 	return $n && ! empty( $n->publish );
 }
+
+/** Pribudla novinka za posledných X dní? (Prispôsobiť › Odkazy, 0 = vypnuté) */
+function ilyo_ma_nove() {
+	static $ma = null;
+	if ( null !== $ma ) { return $ma; }
+	$dni = absint( ilyo_mod( 'nove_dni' ) );
+	$ma  = $dni && get_posts( array(
+		'post_type'   => 'post',
+		'post_status' => 'publish',
+		'numberposts' => 1,
+		'fields'      => 'ids',
+		'date_query'  => array( array( 'after' => $dni . ' days ago' ) ),
+	) );
+	return $ma;
+}
+
+/** K položke Novinky v menu pridá štítok „Nové“. */
+function ilyo_nove_v_menu( $html ) {
+	if ( ! ilyo_ma_nove() ) { return $html; }
+	return preg_replace( '~(<a\b[^>]*>\s*Novinky)(\s*</a>)~', '$1 <span class="nove">Nové</span>$2', $html, 1 );
+}
+
+add_filter( 'wp_nav_menu_items', function ( $items, $args ) {
+	return isset( $args->theme_location ) && 'hlavne' === $args->theme_location ? ilyo_nove_v_menu( $items ) : $items;
+}, 99, 2 );

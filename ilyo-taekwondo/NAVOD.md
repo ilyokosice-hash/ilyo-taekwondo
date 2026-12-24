@@ -112,6 +112,8 @@ Všetky sumy a texty upravíte v **Vzhľad → Prispôsobiť → ILYO – obsah 
 
 **Vzhľad → Menu**. Téma má tri miesta: **Hlavné menu** (hore), **Päta – Pre členov** a **Päta – Klub**. Kým menu nevytvoríte, zobrazuje sa predvolené menu (v päte: Kalendár akcií, Výsledky, Oznamy, Poplatky, Prihláška; O klube, Tréningy, Tréneri, Para taekwondo, Kontakt). Stĺpec Povinné zverejňovanie v päte sa plní sám podľa kategórií dokumentov.
 
+**Štítok „Nové“ (od verzie 1.36).** Keď zverejníte novinku, pri položke **Novinky** v hlavnom menu sa sám ukáže červený štítok „Nové“. Na mobile je navyše červená bodka pri tlačidle menu. Štítok zmizne sám 14 dní po zverejnení najnovšej novinky. Počet dní zmeníte vo Vzhľad › Prispôsobiť › ILYO – obsah stránky › Odkazy „Všetky …“, hodnota 0 štítok vypne. Ak si menu skladáte sami, položka sa musí volať presne *Novinky*.
+
 ## 10. Galéria
 
 Galéria na úvode ukazuje posledných 5 fotiek nahratých do **Médiá**. Odkaz „Celá galéria“ (napr. na Facebook alebo Google Fotky) sa nastavuje v Prispôsobiť.
