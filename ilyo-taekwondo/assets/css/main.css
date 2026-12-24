@@ -649,3 +649,12 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .ok-content ul li.ok-hl:before{left:-1px;top:14px;width:16px;height:16px;border:3px solid #fff;background:var(--red);box-shadow:0 0 0 2px var(--red)}
 .ok-content ul li.ok-hl strong{color:#b00d14}
 @media(max-width:600px){.ok-content ul li.ok-top{padding:18px 14px 12px 30px}.ok-content ul li.ok-top:before{top:19px}.ok-content ul li.ok-hl{padding:10px 12px 10px 30px}.ok-content ul li.ok-hl:before{top:13px}}
+
+/* Štítok „Nové“ pri Novinkách v menu, na mobile aj bodka pri tlačidle (od 1.36) */
+.menu a{position:relative}
+.nove{position:absolute;left:50%;top:-17px;transform:translateX(-50%);background:var(--red);color:#fff;font:600 11px/1 Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:999px;white-space:nowrap;pointer-events:none}
+@media(max-width:960px){
+.nove{position:static;transform:none;display:inline-block;margin-left:5px;vertical-align:2px}
+.burger.ma-nove{position:relative}
+.burger.ma-nove:after{content:"";position:absolute;right:-8px;top:-2px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #fff}
+}

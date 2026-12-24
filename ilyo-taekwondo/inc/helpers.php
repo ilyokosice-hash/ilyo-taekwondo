@@ -247,7 +247,7 @@ function ilyo_fallback_menu() {
 	$items['Kontakt'] = home_url( '/#kontakt' );
 	echo '<ul class="menu">';
 	foreach ( $items as $label => $url ) {
-		echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+		echo ilyo_nove_v_menu( '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>' ); // phpcs:ignore
 	}
 	echo '<li><a class="btn" href="' . esc_url( home_url( '/#zacat' ) ) . '">Prvý tréning zdarma</a></li>';
 	echo '</ul>';
