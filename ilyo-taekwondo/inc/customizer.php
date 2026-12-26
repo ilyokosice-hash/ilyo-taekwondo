@@ -110,7 +110,7 @@ add_action( 'customize_register', function ( $wp ) {
 		) ),
 		'ilyo_links' => array( 'Odkazy „Všetky …“', array(
 			'url_novinky'  => array( 'Stránka so všetkými novinkami', 'text', 'Nechajte prázdne – použije sa stránka príspevkov (Nastavenia › Čítanie).' ),
-			'nove_dni'     => array( 'Štítok „Nové“ v menu – koľko dní', 'text', 'Koľko dní po zverejnení novinky má byť pri položke Novinky v menu štítok „Nové“ (na mobile aj bodka pri tlačidle menu). 0 = vypnuté.' ),
+			'nove_dni'     => array( 'Štítok „Nové“ v menu – koľko dní', 'text', 'Koľko dní po zverejnení novinky má byť pri položke Novinky v menu štítok „Nové“ (na mobile aj bodka pri tlačidle menu). Kto si novinku prečíta, tomu zmizne skôr. 0 = vypnuté.' ),
 			'url_kalendar' => array( 'Kalendár', 'text', 'Nechajte prázdne – použije sa zoznam všetkých akcií.' ),
 		) ),
 		'ilyo_tr' => array( 'Tréningy', array(

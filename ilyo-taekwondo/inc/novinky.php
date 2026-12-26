@@ -54,19 +54,56 @@ function ilyo_ma_oznamy() {
 	return $n && ! empty( $n->publish );
 }
 
-/** Pribudla novinka za posledných X dní? (Prispôsobiť › Odkazy, 0 = vypnuté) */
+/** ID najnovšej novinky, ak pribudla za posledných X dní, inak 0. (Prispôsobiť › Odkazy, 0 dní = vypnuté) */
 function ilyo_ma_nove() {
-	static $ma = null;
-	if ( null !== $ma ) { return $ma; }
+	static $id = null;
+	if ( null !== $id ) { return $id; }
 	$dni = absint( ilyo_mod( 'nove_dni' ) );
-	$ma  = $dni && get_posts( array(
+	$ids = $dni ? get_posts( array(
 		'post_type'   => 'post',
 		'post_status' => 'publish',
 		'numberposts' => 1,
 		'fields'      => 'ids',
 		'date_query'  => array( array( 'after' => $dni . ' days ago' ) ),
-	) );
-	return $ma;
+	) ) : array();
+	$id  = $ids ? (int) $ids[0] : 0;
+	return $id;
+}
+
+/**
+ * Tlačidlo mobilného menu. Čas najnovšej novinky je v data-nove. Prehliadač si
+ * pamätá čas poslednej prečítanej novinky a štítok ukáže, len keď je tu novšia.
+ * Skript je hneď za tlačidlom, aby štítok pri načítaní nepreblikol.
+ */
+function ilyo_burger() {
+	$id = ilyo_ma_nove();
+	if ( ! $id ) {
+		echo '<button class="burger" aria-label="Menu" aria-expanded="false">☰</button>';
+		return;
+	}
+	echo '<button class="burger ma-nove" aria-label="Menu, pribudla novinka" aria-expanded="false" data-nove="' . (int) get_post_time( 'U', true, $id ) . '"' . ( is_single( $id ) ? ' data-nove-otvorena' : '' ) . '>☰</button>';
+	?>
+	<script>
+	(function () {
+		var b = document.querySelector('.burger'), t = +b.getAttribute('data-nove'), K = 'ilyo_novinka', tu = false;
+		function stav() {
+			var p = tu;
+			try { p = p || +localStorage.getItem(K) >= t; } catch (e) {}
+			document.documentElement.classList.toggle('nove-precitane', p);
+			b.setAttribute('aria-label', p ? 'Menu' : 'Menu, pribudla novinka');
+			return p;
+		}
+		window.ilyoNovePrecitane = function () {
+			tu = true;
+			try { if (!(+localStorage.getItem(K) >= t)) { localStorage.setItem(K, t); } } catch (e) {}
+			stav();
+		};
+		if (b.hasAttribute('data-nove-otvorena')) { window.ilyoNovePrecitane(); } else { stav(); }
+		window.addEventListener('pageshow', stav);
+		window.addEventListener('storage', stav);
+	})();
+	</script>
+	<?php
 }
 
 /** K položke Novinky v menu pridá štítok „Nové“. */

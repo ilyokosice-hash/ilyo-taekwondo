@@ -258,7 +258,7 @@ function ilyo_post_card( $big = false ) {
 	$cat  = function_exists( 'ilyo_post_cat_name' ) ? ilyo_post_cat_name() : '';
 	$has  = has_post_thumbnail();
 	?>
-	<a class="post tile<?php echo $big ? ' big' : ''; ?>" href="<?php the_permalink(); ?>">
+	<a class="post tile<?php echo $big ? ' big' : ''; ?>" href="<?php the_permalink(); ?>"<?php echo get_the_ID() === ilyo_ma_nove() ? ' data-nove-karta' : ''; ?>>
 		<div class="im<?php echo $has ? ' has-img' : ''; ?>"><?php if ( $has ) { the_post_thumbnail( 'large', array( 'loading' => 'lazy', 'alt' => '' ) ); } ?></div>
 		<div class="tx">
 			<div class="meta"><?php if ( $cat ) : ?><span class="tag<?php echo $big ? ' r' : ''; ?>"><?php echo esc_html( $cat ); ?></span><?php endif; ?><?php echo esc_html( get_the_date( 'j. n. Y' ) ); ?></div>
