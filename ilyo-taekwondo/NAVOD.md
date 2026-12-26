@@ -20,7 +20,7 @@ Pri prvej aktivácii téma sama vytvorí 7 tréningových skupín, 8 trénerov a
 | **Turnaje** | Termíny turnajov a výsledky s medailami | Úvod: sekcia Turnaje, stránka `/turnaje/` |
 | **Tréneri** | Trénerský tím | Úvod: sekcia Tréneri |
 | **Tréningové skupiny** | Rozvrh tréningov | Úvod: sekcia Tréningy |
-| **Podporovatelia** | Kto klub podporil, logo a suma | Úvod: sekcia Podporovatelia klubu, päta |
+| **Podporovatelia** | Kto klub podporil, logo a suma | Päta: Podporovatelia klubu (rozbalia sa po kliknutí) |
 | **Recenzie** | Recenzie rodičov a členov z Google | Úvod: sekcia Čo o nás hovoria rodičia a členovia, pred Častými otázkami |
 | **Časté otázky** | Otázky a odpovede pre rodičov | Úvod: sekcia Časté otázky pred Kontaktom, odkaz v päte |
 | **Médiá** + **Prispôsobiť → Galéria** | Fotky | Úvod: Galéria (5 vybraných fotiek; kým nevyberiete, posledné nahraté fotky bez plagátov k akciám, log a fotiek trénerov) |
@@ -223,7 +223,7 @@ Stránka **/povinne-zverejnovanie/** sa vytvorí sama a odkaz na ňu je v päte 
 
 ## Podporovatelia klubu (od verzie 1.21)
 
-Na úvodnej stránke (pred Kontaktom) je sekcia **Podporovatelia klubu 2026** s logami a sumami. Mená sú aj v päte webu. Po nahratí verzie 1.21 sa pri prvom otvorení administrácie samé vytvoria štyria podporovatelia za rok 2026 (MV SR, Mesto Košice, SPP, Nadácia Tipsport) aj s logami.
+Od verzie 1.38 sú podporovatelia len v päte webu: je tam nadpis **Podporovatelia klubu 2026** s tlačidlom **Zobraziť**, po kliknutí sa rozbalia karty s logami a sumami. Na úvodnej stránke už samostatná sekcia nie je. Po nahratí verzie 1.21 sa pri prvom otvorení administrácie samé vytvoria štyria podporovatelia za rok 2026 (MV SR, Mesto Košice, SPP, Nadácia Tipsport) aj s logami.
 
 **Úprava:** v ľavom menu **Podporovatelia** kliknite na podporovateľa a zmeňte sumu, rozpis alebo logo (vpravo **Obrázok príspevku**).
 
@@ -277,7 +277,7 @@ Nadpis a text sekcie zmeníte vo **Vzhľad → Prispôsobiť → ILYO – obsah 
 
 ## Zmeny vo verzii 1.28
 
-- Poradie úvodu: úvod → tréningy → ako začať → tréneri → kalendár → rebríček → novinky → galéria → časté otázky → (recenzie) → podporovatelia → kontakt s fotkami telocvične.
+- Poradie úvodu: úvod → tréningy → ako začať → tréneri → kalendár → rebríček → novinky → galéria → časté otázky → (recenzie) → kontakt (podporovatelia sú v päte, rozbalia sa po kliknutí) s fotkami telocvične.
 - Odber noviniek e-mailom je len v päte (predtým aj pod novinkami).
 - Odkaz „Všetky novinky“ vedie na novú stránku **/novinky/**, ktorú si téma vytvorí sama.
 - Kategória „Nezaradené“ sa pri novinkách nezobrazuje.

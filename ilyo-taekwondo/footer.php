@@ -65,19 +65,14 @@
 		</div>
 	</div>
 	<?php
-	$sp  = array_filter( array_map( 'trim', explode( ',', ilyo_mod( 'sponsors' ) ) ) );
-	$spt = ilyo_mod( 'sponsors_t' );
-	if ( function_exists( 'ilyo_podporovatelia' ) && ilyo_podporovatelia() ) {
-		$sp  = wp_list_pluck( ilyo_podporovatelia(), 'post_title' );
-		$spt = 'Podporovatelia' . ( ilyo_podpor_rok() ? ' ' . ilyo_podpor_rok() : '' );
-	}
-	if ( $sp ) : ?>
+	if ( ! function_exists( 'ilyo_podpor_paticka' ) || ! ilyo_podpor_paticka() ) :
+		$sp = array_filter( array_map( 'trim', explode( ',', ilyo_mod( 'sponsors' ) ) ) );
+		if ( $sp ) : ?>
 	<div class="spons">
-		<?php $spu = ( function_exists( 'ilyo_podporovatelia' ) && ilyo_podporovatelia() ) ? home_url( '/#podporovatelia' ) : ''; ?>
-		<?php if ( $spt ) : ?><h4><?php echo $spu ? '<a href="' . esc_url( $spu ) . '">' . esc_html( $spt ) . '</a>' : esc_html( $spt ); // phpcs:ignore ?></h4><?php endif; ?>
-		<div><?php foreach ( $sp as $s ) { echo $spu ? '<a href="' . esc_url( $spu ) . '">' . esc_html( $s ) . '</a>' : '<span>' . esc_html( $s ) . '</span>'; } // phpcs:ignore ?></div>
+		<?php if ( ilyo_mod( 'sponsors_t' ) ) : ?><h4><?php echo esc_html( ilyo_mod( 'sponsors_t' ) ); ?></h4><?php endif; ?>
+		<div><?php foreach ( $sp as $s ) { echo '<span>' . esc_html( $s ) . '</span>'; } ?></div>
 	</div>
-	<?php endif; ?>
+	<?php endif; endif; ?>
 	<div class="copy">
 		<span>© <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></span>
 		<span class="clinks">

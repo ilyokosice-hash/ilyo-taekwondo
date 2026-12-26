@@ -209,8 +209,6 @@ $gurl = ilyo_gal_more_url();
 
 <?php if ( function_exists( 'ilyo_rec_sekcia' ) ) { ilyo_rec_sekcia(); } ?>
 
-<?php if ( function_exists( 'ilyo_podpor_sekcia' ) ) { ilyo_podpor_sekcia(); } ?>
-
 <!-- KONTAKT -->
 <section id="kontakt" style="background:var(--bg2);overflow:hidden">
 	<div class="frag fill red" data-p=".12" style="right:-3%;bottom:-30px;font-size:clamp(150px,26vw,360px)" aria-hidden="true">ILYO</div>
