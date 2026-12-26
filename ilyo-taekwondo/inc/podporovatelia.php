@@ -72,15 +72,16 @@ function ilyo_podpor_logo_ids() {
 	return array_values( array_unique( array_map( 'intval', $ids ) ) );
 }
 
-/** Sekcia na úvodnej stránke. */
-function ilyo_podpor_sekcia() {
+/** Podporovatelia v päte: nadpis, po kliknutí sa rozbalia karty s logami a sumami. */
+function ilyo_podpor_paticka() {
 	$pp = ilyo_podporovatelia();
-	if ( ! $pp ) { return; }
+	if ( ! $pp ) { return false; }
 	$rok = ilyo_podpor_rok();
 	?>
-<section id="podporovatelia" class="podpor">
-	<div class="wrap">
-		<div class="sh"><div><span class="kick">Ďakujeme, že stojíte pri nás</span><h2>Podporovatelia klubu<?php echo $rok ? ' ' . (int) $rok : ''; ?></h2></div></div>
+	<details class="sp-box" id="podporovatelia">
+		<summary><h4>Podporovatelia klubu<?php echo $rok ? ' ' . (int) $rok : ''; ?></h4><span class="sp-tog" aria-hidden="true"><i class="sp-o">Zobraziť</i><i class="sp-c">Skryť</i></span></summary>
+		<div class="sp-panel">
+			<p class="sp-dak">Ďakujeme, že stojíte pri nás.</p>
 		<div class="pp" data-n="<?php echo (int) count( $pp ); ?>">
 			<?php foreach ( $pp as $p ) :
 				$odkaz = ilyo_meta( 'odkaz', $p->ID );
@@ -108,9 +109,10 @@ function ilyo_podpor_sekcia() {
 			</<?php echo $tag; // phpcs:ignore ?>>
 			<?php endforeach; ?>
 		</div>
-	</div>
-</section>
+		</div>
+	</details>
 	<?php
+	return true;
 }
 
 /** Pri prvom otvorení administrácie po aktualizácii vytvorí podporovateľov za rok 2026 aj s logami. */

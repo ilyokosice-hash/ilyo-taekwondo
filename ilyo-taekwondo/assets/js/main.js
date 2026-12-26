@@ -174,3 +174,12 @@
 	window.addEventListener('scroll', upd, { passive: true });
 	upd();
 })();
+
+/* Podporovatelia v päte: odkaz #podporovatelia ich rovno rozbalí */
+(function () {
+	var d = document.getElementById('podporovatelia');
+	if (!d || d.tagName !== 'DETAILS') { return; }
+	function chk() { if (location.hash === '#podporovatelia') { d.open = true; d.scrollIntoView(); } }
+	window.addEventListener('hashchange', chk);
+	chk();
+})();
