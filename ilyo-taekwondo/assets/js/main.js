@@ -5,6 +5,15 @@
 		b.addEventListener('click', function () { var o = m.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
 		m.addEventListener('click', function (e) { if (e.target.tagName === 'A') m.classList.remove('open'); });
 	}
+	// štítok „Nové“ v menu: karta najnovšej novinky bola aspoň sekundu na obrazovke = prečítané
+	var nk = document.querySelector('[data-nove-karta]');
+	if (nk && window.ilyoNovePrecitane && 'IntersectionObserver' in window) {
+		var nt, no = new IntersectionObserver(function (en) {
+			clearTimeout(nt);
+			if (en[en.length - 1].isIntersecting) { nt = setTimeout(function () { window.ilyoNovePrecitane(); no.disconnect(); }, 1000); }
+		}, { threshold: .2 });
+		no.observe(nk);
+	}
 	// odpočet dní
 	document.querySelectorAll('[data-countdown]').forEach(function (el) {
 		var t = new Date(el.getAttribute('data-countdown') + 'T00:00:00');

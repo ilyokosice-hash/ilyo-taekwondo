@@ -21,8 +21,7 @@
 		<img src="<?php echo esc_url( ILYO_URI . '/assets/img/logo.png' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="81" height="42">
 		<span class="brandtx"><b><?php echo ilyo_accent( ilyo_mod( 'brand_big' ) ); // phpcs:ignore ?></b><small><?php echo esc_html( ilyo_mod( 'brand_small' ) ); ?></small></span>
 	</a>
-	<?php $nove = ilyo_ma_nove(); ?>
-	<button class="burger<?php echo $nove ? ' ma-nove' : ''; ?>" aria-label="<?php echo $nove ? 'Menu, pribudla novinka' : 'Menu'; ?>" aria-expanded="false">☰</button>
+	<?php ilyo_burger(); ?>
 	<?php
 	if ( has_nav_menu( 'hlavne' ) ) {
 		wp_nav_menu( array( 'theme_location' => 'hlavne', 'container' => false, 'menu_class' => 'menu', 'depth' => 1 ) );

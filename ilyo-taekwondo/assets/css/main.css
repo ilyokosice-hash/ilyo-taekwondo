@@ -658,3 +658,4 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .burger.ma-nove{position:relative}
 .burger.ma-nove:after{content:"";position:absolute;right:-8px;top:-2px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #fff}
 }
+.nove-precitane .nove,.nove-precitane .burger.ma-nove:after{display:none}
