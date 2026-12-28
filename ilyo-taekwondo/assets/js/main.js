@@ -183,3 +183,63 @@
 	window.addEventListener('hashchange', chk);
 	chk();
 })();
+
+/* Úvod: striedanie fotiek (od v1.39). Ďalšia fotka sa načíta až po zobrazení predchádzajúcej. */
+(function () {
+	var uf = document.querySelector('[data-uvod-fotky]');
+	if (!uf) { return; }
+	var CAS = 6000, imgs = [].slice.call(uf.querySelectorAll('.uf-okno img')), taby = [].slice.call(uf.querySelectorAll('.uf-t')), pauza = uf.querySelector('.uf-p');
+	var akt = 0, filter = '', stoji = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), timer = 0, ziadost = 0;
+	function nacitaj(im) {
+		if (im.dataset.src) {
+			im.srcset = im.dataset.srcset; im.src = im.dataset.src;
+			im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+		}
+		return im.decode ? im.decode() : Promise.resolve();
+	}
+	function dalsia(s) {
+		for (var i = 1; i <= imgs.length; i++) {
+			var n = (akt + i) % imgs.length;
+			if (!s || imgs[n].dataset.s === s) { return n; }
+		}
+		return akt;
+	}
+	function planuj() {
+		clearTimeout(timer);
+		if (stoji || document.hidden) { return; }
+		nacitaj(imgs[dalsia(filter)]).catch(function () {});
+		timer = setTimeout(function () { ukaz(dalsia(filter)); }, CAS);
+	}
+	function ukaz(n) {
+		var z = ++ziadost;
+		clearTimeout(timer);
+		nacitaj(imgs[n]).then(function () {
+			if (z !== ziadost) { return; }
+			imgs.forEach(function (im, i) { im.classList.toggle('on', i === n); im.setAttribute('aria-hidden', i === n ? 'false' : 'true'); });
+			akt = n; uf.dataset.skupina = imgs[n].dataset.s;
+			planuj();
+		}, function () {
+			if (z !== ziadost) { return; }
+			// fotka sa nenačítala: vynechať ju
+			if (imgs.length > 1 && n !== akt) { var a = imgs[akt]; imgs.splice(n, 1); akt = imgs.indexOf(a); }
+			planuj();
+		});
+	}
+	function stav() {
+		pauza.classList.toggle('stoji', stoji);
+		pauza.setAttribute('aria-label', stoji ? 'Spustiť striedanie fotiek' : 'Zastaviť striedanie fotiek');
+		taby.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.s === filter ? 'true' : 'false'); });
+	}
+	taby.forEach(function (t) {
+		t.addEventListener('click', function () {
+			filter = filter === t.dataset.s ? '' : t.dataset.s;
+			stav();
+			if (filter && imgs[akt].dataset.s !== filter) { ukaz(dalsia(filter)); } else { planuj(); }
+		});
+	});
+	pauza.addEventListener('click', function () { stoji = !stoji; stav(); planuj(); });
+	document.addEventListener('visibilitychange', planuj);
+	imgs.forEach(function (im, i) { if (i) { im.setAttribute('aria-hidden', 'true'); } });
+	stav();
+	if (document.readyState === 'complete') { planuj(); } else { window.addEventListener('load', planuj); }
+})();

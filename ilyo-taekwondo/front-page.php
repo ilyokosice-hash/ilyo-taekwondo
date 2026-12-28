@@ -22,11 +22,14 @@ $belt  = '<div class="belt" aria-hidden="true"><div class="b"></div></div>';
 		</div>
 	</div>
 	<?php $hi = ilyo_mod( 'hero_img' ); ?>
+	<?php if ( $hi && ilyo_mod( 'hero_striedat' ) ) : echo ilyo_uvod_fotky_html( $hi ); // phpcs:ignore ?>
+	<?php else : ?>
 	<div class="photo<?php echo $hi ? ' has-img' : ''; ?>">
 		<?php if ( $hi ) : ?><img src="<?php echo esc_url( $hi ); ?>" alt="<?php echo esc_attr( ilyo_mod( 'hero_t2' ) ); ?>"><?php else : ?><span>Hlavná fotka klubu<br>(Vzhľad › Prispôsobiť › Úvod)</span><?php endif; ?>
 		<?php if ( ilyo_mod( 'hero_chip_t' ) ) : ?><div class="chip"><b><?php echo esc_html( ilyo_mod( 'hero_chip_t' ) ); ?></b><small><?php echo esc_html( ilyo_mod( 'hero_chip_s' ) ); ?></small></div><?php endif; ?>
 		<?php if ( ilyo_mod( 'hero_badge2_t' ) ) : ?><div class="chip chip2"><b><?php echo esc_html( ilyo_mod( 'hero_badge2_t' ) ); ?></b><small style="color:#fff"><?php echo esc_html( ilyo_mod( 'hero_badge2_s' ) ); ?></small></div><?php endif; ?>
 	</div>
+	<?php endif; ?>
 </div></section>
 
 <?php

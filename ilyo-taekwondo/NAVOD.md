@@ -101,6 +101,7 @@ Všetky sumy a texty upravíte v **Vzhľad → Prispôsobiť → ILYO – obsah 
 **Vzhľad → Prispôsobiť → ILYO – obsah stránky**. Vpravo hneď vidíte náhľad zmien, uložíte tlačidlom **Publikovať**.
 
 - **Úvod (hero)**: nadpis, text, hlavná fotka, štítky, čísla (roky, členovia…), tlačidlá.
+- **Striedanie fotiek v úvode (od verzie 1.39)**: po hlavnej fotke sa každých 6 sekúnd strieda ďalších 11 fotiek detí a starších cvičencov. Ťuknutím na „Deti“ alebo „Mládež a dospelí“ sa ukazujú len fotky danej skupiny, ďalším ťuknutím znova všetky. Vypnete to políčkom **Striedať fotky v úvode**. Kým je zapnuté, nálepky na fotke sa nezobrazujú.
 - **Hlavička**: veľký text vedľa loga (predvolene „ŠKP *Košice*“) a malý text pod ním.
 - Téma obsahuje klubové fotky (tréning detí, zápasový tréning, Para taekwondo, kop). Zobrazujú sa na úvode, v Para sekcii a v galérii, kým nenahráte vlastné. Vlastnú hlavnú fotku a fotku Para zmeníte tu v Prispôsobiť, galéria sa naplní z Médií.
 - **Tréningy / Ako začať / Para taekwondo**: texty sekcií.

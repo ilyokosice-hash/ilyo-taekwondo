@@ -4,7 +4,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'ILYO_VER', '1.38.0' );
+define( 'ILYO_VER', '1.39.0' );
 define( 'ILYO_URI', get_template_directory_uri() );
 
 require_once __DIR__ . '/inc/helpers.php';
@@ -31,6 +31,7 @@ require_once __DIR__ . '/inc/o-klube.php';
 require_once __DIR__ . '/inc/galeria.php';
 require_once __DIR__ . '/inc/ohnisko.php';
 require_once __DIR__ . '/inc/socialne-siete.php';
+require_once __DIR__ . '/inc/uvod-fotky.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
