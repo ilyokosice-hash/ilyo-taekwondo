@@ -666,3 +666,25 @@ a.pc:hover{transform:translateY(-4px);box-shadow:0 16px 34px -20px rgba(15,20,40
 .burger.ma-nove:after{content:"";position:absolute;right:-8px;top:-2px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #fff}
 }
 .nove-precitane .nove,.nove-precitane .burger.ma-nove:after{display:none}
+
+/* ===== Úvod: striedanie fotiek (od v1.39) ===== */
+.uf-okno{position:absolute;inset:0 0 70px;overflow:hidden;container-type:size}
+.uf-okno img{opacity:0;transition:opacity .8s;object-position:50% var(--y,50%);--c:.54}
+/* --x drží hlavnú postavu vo výreze pri každej šírke okna; fotky sú 4:3 */
+@supports(width:1cqw){.uf-okno img[style]{object-position:min(0px,max(100cqw - 133.334cqh,var(--c)*100cqw - var(--x)*133.334cqh)) var(--y,50%)}}
+.uf-okno img.on{opacity:1}
+.uf-lista{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:stretch;background:#0c1220;color:#fff;text-align:left}
+.uf-lista button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.uf-t{padding:8px 20px;border-top:4px solid transparent!important;text-align:left;opacity:.72;transition:opacity .3s}
+.uf-t b{font-family:Oswald;text-transform:uppercase;font-size:20px;line-height:1.2;display:block}
+.uf-t small{display:block;font-size:13px;color:rgba(255,255,255,.8)}
+.uf[data-skupina=deti] .uf-t[data-s=deti]{opacity:1;border-top-color:#f2b335!important}
+.uf[data-skupina=starsi] .uf-t[data-s=starsi]{opacity:1;border-top-color:var(--red)!important}
+.uf-t[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}
+.uf-p{margin-left:auto;width:56px;display:grid;place-items:center}
+.uf-p:before{content:"";width:12px;height:16px;border:solid #fff;border-width:0 4px}
+.uf-p.stoji:before{border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;width:0;height:0}
+.uf-lista button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(min-width:901px){.uf-lista{padding-left:14px}.hero .uf{background:#0c1220;width:min(48vw,1060px)}}
+@media(max-width:900px){.hero .uf{aspect-ratio:1/1.1;width:100%}.uf-okno{bottom:58px}.uf-okno img{--c:.5}.uf-lista{height:58px}.uf-t{padding:5px 12px}.uf-t b{font-size:16px}.uf-t small{font-size:12px}.uf-p{width:48px}}
+@media(prefers-reduced-motion:reduce){.uf-okno img{transition:none}}
